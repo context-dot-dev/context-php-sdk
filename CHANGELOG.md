@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.53.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.53.0...v2.53.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **scrape:** fail and stop billing scrapes whose browser actions did not apply ([#3721](https://github.com/context-dot-dev/context-php-sdk/issues/3721)) ([f62718b](https://github.com/context-dot-dev/context-php-sdk/commit/f62718bc09d35121714bccdf0aa3491766625c32))
+
 ## [2.53.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.52.0...v2.53.0) (2026-12-07)
 
 
