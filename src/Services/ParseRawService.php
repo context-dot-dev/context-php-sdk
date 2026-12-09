@@ -38,6 +38,7 @@ final class ParseRawService implements ParseRawContract
      * @param string|FileParam $body Body param
      * @param array{
      *   client?: string,
+     *   describeFigures?: bool,
      *   extension?: value-of<Extension>,
      *   forceOcr?: bool,
      *   includeImages?: bool,

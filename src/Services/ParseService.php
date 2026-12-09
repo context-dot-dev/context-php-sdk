@@ -43,6 +43,7 @@ final class ParseService implements ParseContract
      *
      * @param string|FileParam $body Body param
      * @param string $client query param: Client identifier for usage attribution
+     * @param bool $describeFigures Query param: Describe each chart, diagram, map or picture in a PDF in words, so figures are searchable. Each description follows the figure's caption as a `> **[Figure description]**` quote, and states only what the figure shows, never values read off it. Adds 1 credit per page with a described figure.
      * @param Extension|value-of<Extension> $extension Query param: File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`, `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the `Content-Type` header is missing or generic.
      * @param bool $forceOcr Query param: OCR every PDF page in the `pdf` page range, even pages with a readable text layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit per page read.
      * @param bool $includeImages query param: Include image references in the Markdown
@@ -61,6 +62,7 @@ final class ParseService implements ParseContract
     public function handle(
         string|FileParam $body,
         ?string $client = null,
+        bool $describeFigures = false,
         Extension|string|null $extension = null,
         bool $forceOcr = false,
         bool $includeImages = false,
@@ -77,6 +79,7 @@ final class ParseService implements ParseContract
         $params = Util::removeNulls(
             [
                 'client' => $client,
+                'describeFigures' => $describeFigures,
                 'extension' => $extension,
                 'forceOcr' => $forceOcr,
                 'includeImages' => $includeImages,

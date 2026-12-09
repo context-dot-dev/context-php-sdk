@@ -21,6 +21,7 @@ use ContextDev\Parse\ParseHandleParams\Zdr;
  *
  * @phpstan-type ParseHandleParamsShape = array{
  *   client?: string|null,
+ *   describeFigures?: bool|null,
  *   extension?: null|Extension|value-of<Extension>,
  *   forceOcr?: bool|null,
  *   includeImages?: bool|null,
@@ -45,6 +46,12 @@ final class ParseHandleParams implements BaseModel
      */
     #[Optional]
     public ?string $client;
+
+    /**
+     * Describe each chart, diagram, map or picture in a PDF in words, so figures are searchable. Each description follows the figure's caption as a `> **[Figure description]**` quote, and states only what the figure shows, never values read off it. Adds 1 credit per page with a described figure.
+     */
+    #[Optional]
+    public ?bool $describeFigures;
 
     /**
      * File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`, `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the `Content-Type` header is missing or generic.
@@ -135,6 +142,7 @@ final class ParseHandleParams implements BaseModel
      */
     public static function with(
         ?string $client = null,
+        ?bool $describeFigures = null,
         Extension|string|null $extension = null,
         ?bool $forceOcr = null,
         ?bool $includeImages = null,
@@ -150,6 +158,7 @@ final class ParseHandleParams implements BaseModel
         $self = new self;
 
         null !== $client && $self['client'] = $client;
+        null !== $describeFigures && $self['describeFigures'] = $describeFigures;
         null !== $extension && $self['extension'] = $extension;
         null !== $forceOcr && $self['forceOcr'] = $forceOcr;
         null !== $includeImages && $self['includeImages'] = $includeImages;
@@ -172,6 +181,17 @@ final class ParseHandleParams implements BaseModel
     {
         $self = clone $this;
         $self['client'] = $client;
+
+        return $self;
+    }
+
+    /**
+     * Describe each chart, diagram, map or picture in a PDF in words, so figures are searchable. Each description follows the figure's caption as a `> **[Figure description]**` quote, and states only what the figure shows, never values read off it. Adds 1 credit per page with a described figure.
+     */
+    public function withDescribeFigures(bool $describeFigures): self
+    {
+        $self = clone $this;
+        $self['describeFigures'] = $describeFigures;
 
         return $self;
     }
