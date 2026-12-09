@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.54.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.53.2...v2.54.0) (2026-12-09)
+
+
+### Features
+
+* **parse:** describe pdf charts, diagrams and pictures with a vision model on request ([#3806](https://github.com/context-dot-dev/context-php-sdk/issues/3806)) ([f0f27e2](https://github.com/context-dot-dev/context-php-sdk/commit/f0f27e277eb1f4b1ea706ed930274b16abb715b6))
+
 ## [2.53.2](https://github.com/context-dot-dev/context-php-sdk/compare/v2.53.1...v2.53.2) (2026-12-09)
 
 
