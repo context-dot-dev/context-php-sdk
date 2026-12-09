@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.53.2](https://github.com/context-dot-dev/context-php-sdk/compare/v2.53.1...v2.53.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **parse:** ocr pdf pages whose text layer is garbage and add forceOcr ([#3766](https://github.com/context-dot-dev/context-php-sdk/issues/3766)) ([19c88df](https://github.com/context-dot-dev/context-php-sdk/commit/19c88df514e023441e9224839de15fe3802df8c7))
+
 ## [2.53.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.53.0...v2.53.1) (2026-12-08)
 
 
