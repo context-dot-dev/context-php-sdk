@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.55.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.54.0...v2.55.0) (2026-12-11)
+
+
+### Features
+
+* **scrape:** report whether markdown was published by the site or converted from html ([#3819](https://github.com/context-dot-dev/context-php-sdk/issues/3819)) ([358fa1f](https://github.com/context-dot-dev/context-php-sdk/commit/358fa1fbc67ca49b5e034ccbcba892c759cab08f))
+
 ## [2.54.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.53.2...v2.54.0) (2026-12-09)
 
 
