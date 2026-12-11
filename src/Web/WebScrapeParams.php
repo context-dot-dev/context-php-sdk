@@ -9,6 +9,7 @@ use ContextDev\Core\Attributes\Required;
 use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
+use ContextDev\Web\WebScrapeParams\ChangesParams;
 use ContextDev\Web\WebScrapeParams\Formats;
 use ContextDev\Web\WebScrapeParams\HighlightsParams;
 use ContextDev\Web\WebScrapeParams\ImageParams;
@@ -24,13 +25,14 @@ use ContextDev\Web\WebScrapeParams\TimeoutOpts;
 use ContextDev\Web\WebScrapeParams\Zdr;
 
 /**
- * Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed fields, product data, highlights, or schema-matched JSON in one request. Choose the outputs in `formats`; each one succeeds or fails on its own. Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
+ * Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed fields, product data, highlights, or schema-matched JSON in one request. Choose the outputs in `formats`; each one succeeds or fails on its own. Add `formats.changes` to learn whether a page changed since your last scrape. Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
  *
  * Basic Markdown and HTML scrapes also work without an API key, with rate limits. Other outputs and options need an API key.
  *
  * @see ContextDev\Services\WebService::scrape()
  *
  * @phpstan-import-type ParseParamsVariants from \ContextDev\Web\WebScrapeParams\ParseParams
+ * @phpstan-import-type ChangesParamsShape from \ContextDev\Web\WebScrapeParams\ChangesParams
  * @phpstan-import-type FormatsShape from \ContextDev\Web\WebScrapeParams\Formats
  * @phpstan-import-type HighlightsParamsShape from \ContextDev\Web\WebScrapeParams\HighlightsParams
  * @phpstan-import-type ImageParamsShape from \ContextDev\Web\WebScrapeParams\ImageParams
@@ -45,6 +47,7 @@ use ContextDev\Web\WebScrapeParams\Zdr;
  *
  * @phpstan-type WebScrapeParamsShape = array{
  *   url: string,
+ *   changesParams?: null|ChangesParams|ChangesParamsShape,
  *   formats?: null|Formats|FormatsShape,
  *   highlightsParams?: null|HighlightsParams|HighlightsParamsShape,
  *   imageParams?: null|ImageParams|ImageParamsShape,
@@ -73,6 +76,12 @@ final class WebScrapeParams implements BaseModel
      */
     #[Required]
     public string $url;
+
+    /**
+     * Options for the `changes` output. Requires `formats.changes: true`.
+     */
+    #[Optional]
+    public ?ChangesParams $changesParams;
 
     /**
      * Outputs to return. Set at least one to `true`. Defaults to Markdown only (`{ "markdown": true }`) when omitted.
@@ -196,6 +205,7 @@ final class WebScrapeParams implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param ChangesParams|ChangesParamsShape|null $changesParams
      * @param Formats|FormatsShape|null $formats
      * @param HighlightsParams|HighlightsParamsShape|null $highlightsParams
      * @param ImageParams|ImageParamsShape|null $imageParams
@@ -213,6 +223,7 @@ final class WebScrapeParams implements BaseModel
      */
     public static function with(
         string $url,
+        ChangesParams|array|null $changesParams = null,
         Formats|array|null $formats = null,
         HighlightsParams|array|null $highlightsParams = null,
         ImageParams|array|null $imageParams = null,
@@ -233,6 +244,7 @@ final class WebScrapeParams implements BaseModel
 
         $self['url'] = $url;
 
+        null !== $changesParams && $self['changesParams'] = $changesParams;
         null !== $formats && $self['formats'] = $formats;
         null !== $highlightsParams && $self['highlightsParams'] = $highlightsParams;
         null !== $imageParams && $self['imageParams'] = $imageParams;
@@ -259,6 +271,19 @@ final class WebScrapeParams implements BaseModel
     {
         $self = clone $this;
         $self['url'] = $url;
+
+        return $self;
+    }
+
+    /**
+     * Options for the `changes` output. Requires `formats.changes: true`.
+     *
+     * @param ChangesParams|ChangesParamsShape $changesParams
+     */
+    public function withChangesParams(ChangesParams|array $changesParams): self
+    {
+        $self = clone $this;
+        $self['changesParams'] = $changesParams;
 
         return $self;
     }

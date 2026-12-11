@@ -7,6 +7,7 @@ namespace ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage;
 use ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\ActionsApplied;
 use ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\Bytes;
 use ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\CacheMetadata;
+use ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\Changes;
 use ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\Highlights;
 use ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\HTML;
 use ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\Images;
@@ -29,6 +30,7 @@ use ContextDev\Core\Contracts\BaseModel;
  *
  * @phpstan-import-type BytesShape from \ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\Bytes
  * @phpstan-import-type CacheMetadataShape from \ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\CacheMetadata
+ * @phpstan-import-type ChangesShape from \ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\Changes
  * @phpstan-import-type HighlightsShape from \ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\Highlights
  * @phpstan-import-type HTMLShape from \ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\HTML
  * @phpstan-import-type ImagesShape from \ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\Images
@@ -46,6 +48,7 @@ use ContextDev\Core\Contracts\BaseModel;
  * @phpstan-type ResultShape = array{
  *   bytes: Bytes|BytesShape,
  *   cacheMetadata: CacheMetadata|CacheMetadataShape,
+ *   changes: Changes|ChangesShape,
  *   highlights: Highlights|HighlightsShape,
  *   html: HTML|HTMLShape,
  *   images: Images|ImagesShape,
@@ -80,6 +83,12 @@ final class Result implements BaseModel
      */
     #[Required('cache_metadata')]
     public CacheMetadata $cacheMetadata;
+
+    /**
+     * Whether the page changed since your last scrape of this URL. Compares the page Markdown, ignoring whitespace, with your last successful scrape that had `formats.changes` on and the same content options.
+     */
+    #[Required]
+    public Changes $changes;
 
     /**
      * Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks omitted text.
@@ -187,6 +196,7 @@ final class Result implements BaseModel
      * Result::with(
      *   bytes: ...,
      *   cacheMetadata: ...,
+     *   changes: ...,
      *   highlights: ...,
      *   html: ...,
      *   images: ...,
@@ -209,6 +219,7 @@ final class Result implements BaseModel
      * (new Result)
      *   ->withBytes(...)
      *   ->withCacheMetadata(...)
+     *   ->withChanges(...)
      *   ->withHighlights(...)
      *   ->withHTML(...)
      *   ->withImages(...)
@@ -236,6 +247,7 @@ final class Result implements BaseModel
      *
      * @param Bytes|BytesShape $bytes
      * @param CacheMetadata|CacheMetadataShape $cacheMetadata
+     * @param Changes|ChangesShape $changes
      * @param Highlights|HighlightsShape $highlights
      * @param HTML|HTMLShape $html
      * @param Images|ImagesShape $images
@@ -253,6 +265,7 @@ final class Result implements BaseModel
     public static function with(
         Bytes|array $bytes,
         CacheMetadata|array $cacheMetadata,
+        Changes|array $changes,
         Highlights|array $highlights,
         HTML|array $html,
         Images|array $images,
@@ -274,6 +287,7 @@ final class Result implements BaseModel
 
         $self['bytes'] = $bytes;
         $self['cacheMetadata'] = $cacheMetadata;
+        $self['changes'] = $changes;
         $self['highlights'] = $highlights;
         $self['html'] = $html;
         $self['images'] = $images;
@@ -317,6 +331,19 @@ final class Result implements BaseModel
     {
         $self = clone $this;
         $self['cacheMetadata'] = $cacheMetadata;
+
+        return $self;
+    }
+
+    /**
+     * Whether the page changed since your last scrape of this URL. Compares the page Markdown, ignoring whitespace, with your last successful scrape that had `formats.changes` on and the same content options.
+     *
+     * @param Changes|ChangesShape $changes
+     */
+    public function withChanges(Changes|array $changes): self
+    {
+        $self = clone $this;
+        $self['changes'] = $changes;
 
         return $self;
     }

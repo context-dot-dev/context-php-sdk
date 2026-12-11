@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data;
+
+use ContextDev\Core\Attributes\Optional;
+use ContextDev\Core\Concerns\SdkModel;
+use ContextDev\Core\Contracts\BaseModel;
+
+/**
+ * Options for the `changes` output. Requires `formats.changes: true`.
+ *
+ * @phpstan-type ChangesParamsShape = array{
+ *   diff?: bool|null, streamID?: string|null
+ * }
+ */
+final class ChangesParams implements BaseModel
+{
+    /** @use SdkModel<ChangesParamsShape> */
+    use SdkModel;
+
+    /**
+     * Also return the lines added and removed since your last scrape, as `changes.data.diff`.
+     */
+    #[Optional]
+    public ?bool $diff;
+
+    /**
+     * Keeps a separate change history for this URL. A scrape is compared only with your last scrape that used the same `streamId`.
+     */
+    #[Optional('streamId')]
+    public ?string $streamID;
+
+    public function __construct()
+    {
+        $this->initialize();
+    }
+
+    /**
+     * Construct an instance from the required parameters.
+     *
+     * You must use named parameters to construct any parameters with a default value.
+     */
+    public static function with(
+        ?bool $diff = null,
+        ?string $streamID = null
+    ): self {
+        $self = new self;
+
+        null !== $diff && $self['diff'] = $diff;
+        null !== $streamID && $self['streamID'] = $streamID;
+
+        return $self;
+    }
+
+    /**
+     * Also return the lines added and removed since your last scrape, as `changes.data.diff`.
+     */
+    public function withDiff(bool $diff): self
+    {
+        $self = clone $this;
+        $self['diff'] = $diff;
+
+        return $self;
+    }
+
+    /**
+     * Keeps a separate change history for this URL. A scrape is compared only with your last scrape that used the same `streamId`.
+     */
+    public function withStreamID(string $streamID): self
+    {
+        $self = clone $this;
+        $self['streamID'] = $streamID;
+
+        return $self;
+    }
+}

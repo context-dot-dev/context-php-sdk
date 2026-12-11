@@ -181,8 +181,10 @@ final class WebTest extends TestCase
 
         $result = $this->client->web->scrape(
             url: 'https://example.com',
+            changesParams: ['diff' => true, 'streamID' => 'x'],
             formats: [
                 'bytes' => true,
+                'changes' => true,
                 'highlights' => true,
                 'html' => true,
                 'images' => true,

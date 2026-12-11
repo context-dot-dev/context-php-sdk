@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ContextDev\Batch\BatchSubmitParams\Input\Crawl;
 
+use ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ChangesParams;
 use ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\Formats;
 use ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\HighlightsParams;
 use ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ImageParams;
@@ -32,6 +33,7 @@ use ContextDev\Core\Contracts\BaseModel;
  * @phpstan-import-type ParseParamsVariants from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ParseParams
  * @phpstan-import-type FormatsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\Formats
  * @phpstan-import-type SourceShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\Source
+ * @phpstan-import-type ChangesParamsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ChangesParams
  * @phpstan-import-type HighlightsParamsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\HighlightsParams
  * @phpstan-import-type ImageParamsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ImageParams
  * @phpstan-import-type JsonParamsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\JsonParams
@@ -46,6 +48,7 @@ use ContextDev\Core\Contracts\BaseModel;
  * @phpstan-type DataShape = array{
  *   formats: Formats|FormatsShape,
  *   source: SourceShape,
+ *   changesParams?: null|ChangesParams|ChangesParamsShape,
  *   highlightsParams?: null|HighlightsParams|HighlightsParamsShape,
  *   imageParams?: null|ImageParams|ImageParamsShape,
  *   jsonParams?: null|JsonParams|JsonParamsShape,
@@ -79,6 +82,12 @@ final class Data implements BaseModel
      */
     #[Required(union: Source::class)]
     public StartURL|Sitemap $source;
+
+    /**
+     * Options for the `changes` output. Requires `formats.changes: true`.
+     */
+    #[Optional]
+    public ?ChangesParams $changesParams;
 
     /**
      * Query for the `highlights` output. Required when `formats.highlights` is `true`, and allowed only then.
@@ -190,6 +199,7 @@ final class Data implements BaseModel
      *
      * @param Formats|FormatsShape $formats
      * @param SourceShape $source
+     * @param ChangesParams|ChangesParamsShape|null $changesParams
      * @param HighlightsParams|HighlightsParamsShape|null $highlightsParams
      * @param ImageParams|ImageParamsShape|null $imageParams
      * @param JsonParams|JsonParamsShape|null $jsonParams
@@ -206,6 +216,7 @@ final class Data implements BaseModel
     public static function with(
         Formats|array $formats,
         StartURL|array|Sitemap $source,
+        ChangesParams|array|null $changesParams = null,
         HighlightsParams|array|null $highlightsParams = null,
         ImageParams|array|null $imageParams = null,
         JsonParams|array|null $jsonParams = null,
@@ -225,6 +236,7 @@ final class Data implements BaseModel
         $self['formats'] = $formats;
         $self['source'] = $source;
 
+        null !== $changesParams && $self['changesParams'] = $changesParams;
         null !== $highlightsParams && $self['highlightsParams'] = $highlightsParams;
         null !== $imageParams && $self['imageParams'] = $imageParams;
         null !== $jsonParams && $self['jsonParams'] = $jsonParams;
@@ -264,6 +276,19 @@ final class Data implements BaseModel
     {
         $self = clone $this;
         $self['source'] = $source;
+
+        return $self;
+    }
+
+    /**
+     * Options for the `changes` output. Requires `formats.changes: true`.
+     *
+     * @param ChangesParams|ChangesParamsShape $changesParams
+     */
+    public function withChangesParams(ChangesParams|array $changesParams): self
+    {
+        $self = clone $this;
+        $self['changesParams'] = $changesParams;
 
         return $self;
     }

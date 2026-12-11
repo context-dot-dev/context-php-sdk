@@ -13,6 +13,7 @@ use ContextDev\Core\Contracts\BaseModel;
  *
  * @phpstan-type FormatsShape = array{
  *   bytes?: bool|null,
+ *   changes?: bool|null,
  *   highlights?: bool|null,
  *   html?: bool|null,
  *   images?: bool|null,
@@ -34,6 +35,12 @@ final class Formats implements BaseModel
      */
     #[Optional]
     public ?bool $bytes;
+
+    /**
+     * Report whether the page changed since your last scrape of this URL with the same content options. Always reads the live page, so `maxAgeMs` is ignored. Not available with ZDR.
+     */
+    #[Optional]
+    public ?bool $changes;
 
     /**
      * Return Markdown excerpts relevant to `highlightsParams.query`.
@@ -101,6 +108,7 @@ final class Formats implements BaseModel
      */
     public static function with(
         ?bool $bytes = null,
+        ?bool $changes = null,
         ?bool $highlights = null,
         ?bool $html = null,
         ?bool $images = null,
@@ -114,6 +122,7 @@ final class Formats implements BaseModel
         $self = new self;
 
         null !== $bytes && $self['bytes'] = $bytes;
+        null !== $changes && $self['changes'] = $changes;
         null !== $highlights && $self['highlights'] = $highlights;
         null !== $html && $self['html'] = $html;
         null !== $images && $self['images'] = $images;
@@ -134,6 +143,17 @@ final class Formats implements BaseModel
     {
         $self = clone $this;
         $self['bytes'] = $bytes;
+
+        return $self;
+    }
+
+    /**
+     * Report whether the page changed since your last scrape of this URL with the same content options. Always reads the live page, so `maxAgeMs` is ignored. Not available with ZDR.
+     */
+    public function withChanges(bool $changes): self
+    {
+        $self = clone $this;
+        $self['changes'] = $changes;
 
         return $self;
     }

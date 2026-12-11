@@ -134,6 +134,7 @@ final class BatchTest extends TestCase
                 'data' => [
                     'formats' => [
                         'bytes' => true,
+                        'changes' => true,
                         'highlights' => true,
                         'html' => true,
                         'images' => true,
@@ -156,6 +157,7 @@ final class BatchTest extends TestCase
                             'meta' => ['foo' => 'bar'],
                         ],
                     ],
+                    'changesParams' => ['diff' => true, 'streamID' => 'x'],
                     'highlightsParams' => ['query' => 'x', 'maxCharacters' => 100],
                     'imageParams' => ['dedupe' => 'none', 'enrich' => ['dimensions']],
                     'jsonParams' => [

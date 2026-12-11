@@ -11,6 +11,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\Web\WebScrapeResponse\ActionsApplied;
 use ContextDev\Web\WebScrapeResponse\Bytes;
 use ContextDev\Web\WebScrapeResponse\CacheMetadata;
+use ContextDev\Web\WebScrapeResponse\Changes;
 use ContextDev\Web\WebScrapeResponse\Highlights;
 use ContextDev\Web\WebScrapeResponse\HTML;
 use ContextDev\Web\WebScrapeResponse\Images;
@@ -27,6 +28,7 @@ use ContextDev\Web\WebScrapeResponse\Screenshot;
 /**
  * @phpstan-import-type BytesShape from \ContextDev\Web\WebScrapeResponse\Bytes
  * @phpstan-import-type CacheMetadataShape from \ContextDev\Web\WebScrapeResponse\CacheMetadata
+ * @phpstan-import-type ChangesShape from \ContextDev\Web\WebScrapeResponse\Changes
  * @phpstan-import-type HighlightsShape from \ContextDev\Web\WebScrapeResponse\Highlights
  * @phpstan-import-type HTMLShape from \ContextDev\Web\WebScrapeResponse\HTML
  * @phpstan-import-type ImagesShape from \ContextDev\Web\WebScrapeResponse\Images
@@ -44,6 +46,7 @@ use ContextDev\Web\WebScrapeResponse\Screenshot;
  * @phpstan-type WebScrapeResponseShape = array{
  *   bytes: Bytes|BytesShape,
  *   cacheMetadata: CacheMetadata|CacheMetadataShape,
+ *   changes: Changes|ChangesShape,
  *   highlights: Highlights|HighlightsShape,
  *   html: HTML|HTMLShape,
  *   images: Images|ImagesShape,
@@ -78,6 +81,12 @@ final class WebScrapeResponse implements BaseModel
      */
     #[Required('cache_metadata')]
     public CacheMetadata $cacheMetadata;
+
+    /**
+     * Whether the page changed since your last scrape of this URL. Compares the page Markdown, ignoring whitespace, with your last successful scrape that had `formats.changes` on and the same content options.
+     */
+    #[Required]
+    public Changes $changes;
 
     /**
      * Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks omitted text.
@@ -185,6 +194,7 @@ final class WebScrapeResponse implements BaseModel
      * WebScrapeResponse::with(
      *   bytes: ...,
      *   cacheMetadata: ...,
+     *   changes: ...,
      *   highlights: ...,
      *   html: ...,
      *   images: ...,
@@ -207,6 +217,7 @@ final class WebScrapeResponse implements BaseModel
      * (new WebScrapeResponse)
      *   ->withBytes(...)
      *   ->withCacheMetadata(...)
+     *   ->withChanges(...)
      *   ->withHighlights(...)
      *   ->withHTML(...)
      *   ->withImages(...)
@@ -234,6 +245,7 @@ final class WebScrapeResponse implements BaseModel
      *
      * @param Bytes|BytesShape $bytes
      * @param CacheMetadata|CacheMetadataShape $cacheMetadata
+     * @param Changes|ChangesShape $changes
      * @param Highlights|HighlightsShape $highlights
      * @param HTML|HTMLShape $html
      * @param Images|ImagesShape $images
@@ -251,6 +263,7 @@ final class WebScrapeResponse implements BaseModel
     public static function with(
         Bytes|array $bytes,
         CacheMetadata|array $cacheMetadata,
+        Changes|array $changes,
         Highlights|array $highlights,
         HTML|array $html,
         Images|array $images,
@@ -272,6 +285,7 @@ final class WebScrapeResponse implements BaseModel
 
         $self['bytes'] = $bytes;
         $self['cacheMetadata'] = $cacheMetadata;
+        $self['changes'] = $changes;
         $self['highlights'] = $highlights;
         $self['html'] = $html;
         $self['images'] = $images;
@@ -315,6 +329,19 @@ final class WebScrapeResponse implements BaseModel
     {
         $self = clone $this;
         $self['cacheMetadata'] = $cacheMetadata;
+
+        return $self;
+    }
+
+    /**
+     * Whether the page changed since your last scrape of this URL. Compares the page Markdown, ignoring whitespace, with your last successful scrape that had `formats.changes` on and the same content options.
+     *
+     * @param Changes|ChangesShape $changes
+     */
+    public function withChanges(Changes|array $changes): self
+    {
+        $self = clone $this;
+        $self['changes'] = $changes;
 
         return $self;
     }

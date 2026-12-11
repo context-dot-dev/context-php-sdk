@@ -16,6 +16,7 @@ use ContextDev\Web\WebExtractStyleguideParams\ColorScheme;
 use ContextDev\Web\WebExtractStyleguideResponse;
 use ContextDev\Web\WebMapURLsParams\CustomProxy;
 use ContextDev\Web\WebMapURLsResponse;
+use ContextDev\Web\WebScrapeParams\ChangesParams;
 use ContextDev\Web\WebScrapeParams\Formats;
 use ContextDev\Web\WebScrapeParams\HighlightsParams;
 use ContextDev\Web\WebScrapeParams\ImageParams;
@@ -48,6 +49,7 @@ use ContextDev\Web\WebWebCrawlMdResponse;
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Web\WebExtractStyleguideParams\TimeoutOpts as TimeoutOptsShape2
  * @phpstan-import-type CustomProxyShape from \ContextDev\Web\WebMapURLsParams\CustomProxy
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Web\WebMapURLsParams\TimeoutOpts as TimeoutOptsShape3
+ * @phpstan-import-type ChangesParamsShape from \ContextDev\Web\WebScrapeParams\ChangesParams
  * @phpstan-import-type FormatsShape from \ContextDev\Web\WebScrapeParams\Formats
  * @phpstan-import-type HighlightsParamsShape from \ContextDev\Web\WebScrapeParams\HighlightsParams
  * @phpstan-import-type ImageParamsShape from \ContextDev\Web\WebScrapeParams\ImageParams
@@ -189,6 +191,7 @@ interface WebContract
      * @api
      *
      * @param string $url public HTTP or HTTPS URL to scrape
+     * @param ChangesParams|ChangesParamsShape $changesParams Options for the `changes` output. Requires `formats.changes: true`.
      * @param Formats|FormatsShape $formats Outputs to return. Set at least one to `true`. Defaults to Markdown only (`{ "markdown": true }`) when omitted.
      * @param HighlightsParams|HighlightsParamsShape $highlightsParams Query for the `highlights` output. Required when `formats.highlights` is `true`, and allowed only then.
      * @param ImageParams|ImageParamsShape $imageParams Options for the `images` output. Requires `formats.images: true`.
@@ -210,6 +213,7 @@ interface WebContract
      */
     public function scrape(
         string $url,
+        ChangesParams|array|null $changesParams = null,
         Formats|array $formats = ['markdown' => true],
         HighlightsParams|array|null $highlightsParams = null,
         ImageParams|array|null $imageParams = null,

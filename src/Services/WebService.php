@@ -19,6 +19,7 @@ use ContextDev\Web\WebExtractStyleguideParams\ColorScheme;
 use ContextDev\Web\WebExtractStyleguideResponse;
 use ContextDev\Web\WebMapURLsParams\CustomProxy;
 use ContextDev\Web\WebMapURLsResponse;
+use ContextDev\Web\WebScrapeParams\ChangesParams;
 use ContextDev\Web\WebScrapeParams\Formats;
 use ContextDev\Web\WebScrapeParams\HighlightsParams;
 use ContextDev\Web\WebScrapeParams\ImageParams;
@@ -51,6 +52,7 @@ use ContextDev\Web\WebWebCrawlMdResponse;
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Web\WebExtractStyleguideParams\TimeoutOpts as TimeoutOptsShape2
  * @phpstan-import-type CustomProxyShape from \ContextDev\Web\WebMapURLsParams\CustomProxy
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Web\WebMapURLsParams\TimeoutOpts as TimeoutOptsShape3
+ * @phpstan-import-type ChangesParamsShape from \ContextDev\Web\WebScrapeParams\ChangesParams
  * @phpstan-import-type FormatsShape from \ContextDev\Web\WebScrapeParams\Formats
  * @phpstan-import-type HighlightsParamsShape from \ContextDev\Web\WebScrapeParams\HighlightsParams
  * @phpstan-import-type ImageParamsShape from \ContextDev\Web\WebScrapeParams\ImageParams
@@ -286,11 +288,12 @@ final class WebService implements WebContract
     /**
      * @api
      *
-     * Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed fields, product data, highlights, or schema-matched JSON in one request. Choose the outputs in `formats`; each one succeeds or fails on its own. Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
+     * Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed fields, product data, highlights, or schema-matched JSON in one request. Choose the outputs in `formats`; each one succeeds or fails on its own. Add `formats.changes` to learn whether a page changed since your last scrape. Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
      *
      * Basic Markdown and HTML scrapes also work without an API key, with rate limits. Other outputs and options need an API key.
      *
      * @param string $url public HTTP or HTTPS URL to scrape
+     * @param ChangesParams|ChangesParamsShape $changesParams Options for the `changes` output. Requires `formats.changes: true`.
      * @param Formats|FormatsShape $formats Outputs to return. Set at least one to `true`. Defaults to Markdown only (`{ "markdown": true }`) when omitted.
      * @param HighlightsParams|HighlightsParamsShape $highlightsParams Query for the `highlights` output. Required when `formats.highlights` is `true`, and allowed only then.
      * @param ImageParams|ImageParamsShape $imageParams Options for the `images` output. Requires `formats.images: true`.
@@ -312,6 +315,7 @@ final class WebService implements WebContract
      */
     public function scrape(
         string $url,
+        ChangesParams|array|null $changesParams = null,
         Formats|array $formats = ['markdown' => true],
         HighlightsParams|array|null $highlightsParams = null,
         ImageParams|array|null $imageParams = null,
@@ -332,6 +336,7 @@ final class WebService implements WebContract
         $params = Util::removeNulls(
             [
                 'url' => $url,
+                'changesParams' => $changesParams,
                 'formats' => $formats,
                 'highlightsParams' => $highlightsParams,
                 'imageParams' => $imageParams,
