@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.57.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.56.0...v2.57.0) (2026-12-11)
+
+
+### Features
+
+* **scrape:** report whether a page changed since the last scrape ([#3867](https://github.com/context-dot-dev/context-php-sdk/issues/3867)) ([76fec0c](https://github.com/context-dot-dev/context-php-sdk/commit/76fec0cf96ab786da0a1eb483ee3c8e02c21600f))
+
 ## [2.56.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.55.0...v2.56.0) (2026-12-11)
 
 
