@@ -8,6 +8,7 @@ use ContextDev\Core\Attributes\Optional;
 use ContextDev\Core\Attributes\Required;
 use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
+use ContextDev\Web\WebScrapeResponse\Markdown\Source;
 
 /**
  * Page content as Markdown, after content filters.
@@ -18,6 +19,7 @@ use ContextDev\Core\Contracts\BaseModel;
  *   success: bool|null,
  *   errorCode?: string|null,
  *   message?: string|null,
+ *   source?: null|Source|value-of<Source>,
  * }
  */
 final class Markdown implements BaseModel
@@ -53,6 +55,14 @@ final class Markdown implements BaseModel
     public ?string $message;
 
     /**
+     * Where the Markdown came from: `markdown-direct` when the site published it, `html-conversion` when we converted the page HTML. A page that switches source changes its Markdown without its content changing. Omitted when neither applies, such as for PDFs and other files.
+     *
+     * @var value-of<Source>|null $source
+     */
+    #[Optional(enum: Source::class)]
+    public ?string $source;
+
+    /**
      * `new Markdown()` is missing required properties by the API.
      *
      * To enforce required parameters use
@@ -75,6 +85,8 @@ final class Markdown implements BaseModel
      * Construct an instance from the required parameters.
      *
      * You must use named parameters to construct any parameters with a default value.
+     *
+     * @param Source|value-of<Source>|null $source
      */
     public static function with(
         ?string $data,
@@ -82,6 +94,7 @@ final class Markdown implements BaseModel
         ?bool $success,
         ?string $errorCode = null,
         ?string $message = null,
+        Source|string|null $source = null,
     ): self {
         $self = new self;
 
@@ -91,6 +104,7 @@ final class Markdown implements BaseModel
 
         null !== $errorCode && $self['errorCode'] = $errorCode;
         null !== $message && $self['message'] = $message;
+        null !== $source && $self['source'] = $source;
 
         return $self;
     }
@@ -143,6 +157,19 @@ final class Markdown implements BaseModel
     {
         $self = clone $this;
         $self['message'] = $message;
+
+        return $self;
+    }
+
+    /**
+     * Where the Markdown came from: `markdown-direct` when the site published it, `html-conversion` when we converted the page HTML. A page that switches source changes its Markdown without its content changing. Omitted when neither applies, such as for PDFs and other files.
+     *
+     * @param Source|value-of<Source> $source
+     */
+    public function withSource(Source|string $source): self
+    {
+        $self = clone $this;
+        $self['source'] = $source;
 
         return $self;
     }
