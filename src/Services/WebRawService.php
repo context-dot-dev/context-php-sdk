@@ -30,6 +30,7 @@ use ContextDev\Web\WebScrapeParams\HighlightsParams;
 use ContextDev\Web\WebScrapeParams\ImageParams;
 use ContextDev\Web\WebScrapeParams\JsonParams;
 use ContextDev\Web\WebScrapeParams\MarkdownParams;
+use ContextDev\Web\WebScrapeParams\NetworkParams;
 use ContextDev\Web\WebScrapeParams\ProductParams;
 use ContextDev\Web\WebScrapeParams\ScreenshotParams;
 use ContextDev\Web\WebScrapeParams\SharedParams;
@@ -62,6 +63,7 @@ use ContextDev\Web\WebWebCrawlMdResponse;
  * @phpstan-import-type ImageParamsShape from \ContextDev\Web\WebScrapeParams\ImageParams
  * @phpstan-import-type JsonParamsShape from \ContextDev\Web\WebScrapeParams\JsonParams
  * @phpstan-import-type MarkdownParamsShape from \ContextDev\Web\WebScrapeParams\MarkdownParams
+ * @phpstan-import-type NetworkParamsShape from \ContextDev\Web\WebScrapeParams\NetworkParams
  * @phpstan-import-type ParseParamsShape from \ContextDev\Web\WebScrapeParams\ParseParams
  * @phpstan-import-type ProductParamsShape from \ContextDev\Web\WebScrapeParams\ProductParams
  * @phpstan-import-type ScreenshotParamsShape from \ContextDev\Web\WebScrapeParams\ScreenshotParams
@@ -267,6 +269,7 @@ final class WebRawService implements WebRawContract
      *   jsonParams?: JsonParams|JsonParamsShape,
      *   markdownParams?: MarkdownParams|MarkdownParamsShape,
      *   maxAgeMs?: int,
+     *   networkParams?: NetworkParams|NetworkParamsShape,
      *   parseParams?: ParseParamsShape,
      *   policies?: list<string>,
      *   productParams?: ProductParams|ProductParamsShape,

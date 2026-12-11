@@ -139,6 +139,7 @@ final class BatchTest extends TestCase
                         'images' => true,
                         'json' => true,
                         'markdown' => true,
+                        'network' => true,
                         'parse' => true,
                         'product' => true,
                         'screenshot' => true,
@@ -173,6 +174,7 @@ final class BatchTest extends TestCase
                         'sourcePreference' => ['html-conversion'],
                     ],
                     'maxAgeMs' => 0,
+                    'networkParams' => ['urls' => ['https://*/api/events/*/prices*']],
                     'parseParams' => [
                         'rules' => [
                             'title' => 'h1',

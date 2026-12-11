@@ -24,6 +24,7 @@ use ContextDev\Web\WebScrapeParams\HighlightsParams;
 use ContextDev\Web\WebScrapeParams\ImageParams;
 use ContextDev\Web\WebScrapeParams\JsonParams;
 use ContextDev\Web\WebScrapeParams\MarkdownParams;
+use ContextDev\Web\WebScrapeParams\NetworkParams;
 use ContextDev\Web\WebScrapeParams\ParseParams\UnionMember0;
 use ContextDev\Web\WebScrapeParams\ParseParams\UnionMember1;
 use ContextDev\Web\WebScrapeParams\ProductParams;
@@ -55,6 +56,7 @@ use ContextDev\Web\WebWebCrawlMdResponse;
  * @phpstan-import-type ImageParamsShape from \ContextDev\Web\WebScrapeParams\ImageParams
  * @phpstan-import-type JsonParamsShape from \ContextDev\Web\WebScrapeParams\JsonParams
  * @phpstan-import-type MarkdownParamsShape from \ContextDev\Web\WebScrapeParams\MarkdownParams
+ * @phpstan-import-type NetworkParamsShape from \ContextDev\Web\WebScrapeParams\NetworkParams
  * @phpstan-import-type ParseParamsShape from \ContextDev\Web\WebScrapeParams\ParseParams
  * @phpstan-import-type ProductParamsShape from \ContextDev\Web\WebScrapeParams\ProductParams
  * @phpstan-import-type ScreenshotParamsShape from \ContextDev\Web\WebScrapeParams\ScreenshotParams
@@ -295,6 +297,7 @@ final class WebService implements WebContract
      * @param JsonParams|JsonParamsShape $jsonParams Schema and instructions for the `json` output. Required when `formats.json` is `true`, and allowed only then.
      * @param MarkdownParams|MarkdownParamsShape $markdownParams Options for the `markdown` output. Requires `formats.markdown: true`.
      * @param int $maxAgeMs Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+     * @param NetworkParams|NetworkParamsShape $networkParams URL patterns for the `network` output. Required when `formats.network` is `true`, and allowed only then.
      * @param ParseParamsShape $parseParams Custom rules or a prebuilt parser for the `parsed` output. Required when `formats.parse` is `true`, and allowed only then.
      * @param list<string> $policies Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
      * @param ProductParams|ProductParamsShape $productParams Options for the `product` output. Requires `formats.product: true`.
@@ -315,6 +318,7 @@ final class WebService implements WebContract
         JsonParams|array|null $jsonParams = null,
         MarkdownParams|array|null $markdownParams = null,
         int $maxAgeMs = 259200000,
+        NetworkParams|array|null $networkParams = null,
         UnionMember0|array|UnionMember1|null $parseParams = null,
         ?array $policies = null,
         ProductParams|array|null $productParams = null,
@@ -334,6 +338,7 @@ final class WebService implements WebContract
                 'jsonParams' => $jsonParams,
                 'markdownParams' => $markdownParams,
                 'maxAgeMs' => $maxAgeMs,
+                'networkParams' => $networkParams,
                 'parseParams' => $parseParams,
                 'policies' => $policies,
                 'productParams' => $productParams,

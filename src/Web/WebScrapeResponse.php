@@ -18,6 +18,7 @@ use ContextDev\Web\WebScrapeResponse\Json;
 use ContextDev\Web\WebScrapeResponse\KeyMetadata;
 use ContextDev\Web\WebScrapeResponse\Markdown;
 use ContextDev\Web\WebScrapeResponse\Metadata;
+use ContextDev\Web\WebScrapeResponse\Network;
 use ContextDev\Web\WebScrapeResponse\Parsed;
 use ContextDev\Web\WebScrapeResponse\Product;
 use ContextDev\Web\WebScrapeResponse\Profile;
@@ -32,6 +33,7 @@ use ContextDev\Web\WebScrapeResponse\Screenshot;
  * @phpstan-import-type JsonShape from \ContextDev\Web\WebScrapeResponse\Json
  * @phpstan-import-type MarkdownShape from \ContextDev\Web\WebScrapeResponse\Markdown
  * @phpstan-import-type MetadataShape from \ContextDev\Web\WebScrapeResponse\Metadata
+ * @phpstan-import-type NetworkShape from \ContextDev\Web\WebScrapeResponse\Network
  * @phpstan-import-type ParsedShape from \ContextDev\Web\WebScrapeResponse\Parsed
  * @phpstan-import-type ProductShape from \ContextDev\Web\WebScrapeResponse\Product
  * @phpstan-import-type ProfileShape from \ContextDev\Web\WebScrapeResponse\Profile
@@ -48,6 +50,7 @@ use ContextDev\Web\WebScrapeResponse\Screenshot;
  *   json: Json|JsonShape,
  *   markdown: Markdown|MarkdownShape,
  *   metadata: Metadata|MetadataShape,
+ *   network: Network|NetworkShape,
  *   parsed: Parsed|ParsedShape,
  *   product: Product|ProductShape,
  *   profile: null|Profile|ProfileShape,
@@ -111,6 +114,12 @@ final class WebScrapeResponse implements BaseModel
      */
     #[Required]
     public Metadata $metadata;
+
+    /**
+     * Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+     */
+    #[Required]
+    public Network $network;
 
     /**
      * Fields extracted by `parseParams`. Custom rules return each field after content filters, with `null` when nothing matches (`[]` for `list` rules). Prebuilt parsers return the record or lists described under `parseParams.parser`.
@@ -182,6 +191,7 @@ final class WebScrapeResponse implements BaseModel
      *   json: ...,
      *   markdown: ...,
      *   metadata: ...,
+     *   network: ...,
      *   parsed: ...,
      *   product: ...,
      *   profile: ...,
@@ -203,6 +213,7 @@ final class WebScrapeResponse implements BaseModel
      *   ->withJson(...)
      *   ->withMarkdown(...)
      *   ->withMetadata(...)
+     *   ->withNetwork(...)
      *   ->withParsed(...)
      *   ->withProduct(...)
      *   ->withProfile(...)
@@ -229,6 +240,7 @@ final class WebScrapeResponse implements BaseModel
      * @param Json|JsonShape $json
      * @param Markdown|MarkdownShape $markdown
      * @param Metadata|MetadataShape $metadata
+     * @param Network|NetworkShape $network
      * @param Parsed|ParsedShape $parsed
      * @param Product|ProductShape $product
      * @param Profile|ProfileShape|null $profile
@@ -245,6 +257,7 @@ final class WebScrapeResponse implements BaseModel
         Json|array $json,
         Markdown|array $markdown,
         Metadata|array $metadata,
+        Network|array $network,
         Parsed|array $parsed,
         Product|array $product,
         Profile|array|null $profile,
@@ -265,6 +278,7 @@ final class WebScrapeResponse implements BaseModel
         $self['json'] = $json;
         $self['markdown'] = $markdown;
         $self['metadata'] = $metadata;
+        $self['network'] = $network;
         $self['parsed'] = $parsed;
         $self['product'] = $product;
         $self['profile'] = $profile;
@@ -379,6 +393,19 @@ final class WebScrapeResponse implements BaseModel
     {
         $self = clone $this;
         $self['metadata'] = $metadata;
+
+        return $self;
+    }
+
+    /**
+     * Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+     *
+     * @param Network|NetworkShape $network
+     */
+    public function withNetwork(Network|array $network): self
+    {
+        $self = clone $this;
+        $self['network'] = $network;
 
         return $self;
     }

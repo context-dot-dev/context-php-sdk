@@ -18,6 +18,7 @@ use ContextDev\Core\Contracts\BaseModel;
  *   images?: bool|null,
  *   json?: bool|null,
  *   markdown?: bool|null,
+ *   network?: bool|null,
  *   parse?: bool|null,
  *   product?: bool|null,
  *   screenshot?: bool|null,
@@ -65,6 +66,12 @@ final class Formats implements BaseModel
     public ?bool $markdown;
 
     /**
+     * Return the responses from URLs matching `networkParams.urls` that finished loading before the page was captured, such as the JSON behind prices. Raise `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips the cache.
+     */
+    #[Optional]
+    public ?bool $network;
+
+    /**
      * Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
      */
     #[Optional]
@@ -99,6 +106,7 @@ final class Formats implements BaseModel
         ?bool $images = null,
         ?bool $json = null,
         ?bool $markdown = null,
+        ?bool $network = null,
         ?bool $parse = null,
         ?bool $product = null,
         ?bool $screenshot = null,
@@ -111,6 +119,7 @@ final class Formats implements BaseModel
         null !== $images && $self['images'] = $images;
         null !== $json && $self['json'] = $json;
         null !== $markdown && $self['markdown'] = $markdown;
+        null !== $network && $self['network'] = $network;
         null !== $parse && $self['parse'] = $parse;
         null !== $product && $self['product'] = $product;
         null !== $screenshot && $self['screenshot'] = $screenshot;
@@ -180,6 +189,17 @@ final class Formats implements BaseModel
     {
         $self = clone $this;
         $self['markdown'] = $markdown;
+
+        return $self;
+    }
+
+    /**
+     * Return the responses from URLs matching `networkParams.urls` that finished loading before the page was captured, such as the JSON behind prices. Raise `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips the cache.
+     */
+    public function withNetwork(bool $network): self
+    {
+        $self = clone $this;
+        $self['network'] = $network;
 
         return $self;
     }

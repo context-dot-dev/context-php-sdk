@@ -9,6 +9,7 @@ use ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\HighlightsParams;
 use ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ImageParams;
 use ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\JsonParams;
 use ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\MarkdownParams;
+use ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\NetworkParams;
 use ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ParseParams\UnionMember0;
 use ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ParseParams\UnionMember1;
 use ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ProductParams;
@@ -35,6 +36,7 @@ use ContextDev\Core\Contracts\BaseModel;
  * @phpstan-import-type ImageParamsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ImageParams
  * @phpstan-import-type JsonParamsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\JsonParams
  * @phpstan-import-type MarkdownParamsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\MarkdownParams
+ * @phpstan-import-type NetworkParamsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\NetworkParams
  * @phpstan-import-type ParseParamsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ParseParams
  * @phpstan-import-type ProductParamsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ProductParams
  * @phpstan-import-type ScreenshotParamsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ScreenshotParams
@@ -49,6 +51,7 @@ use ContextDev\Core\Contracts\BaseModel;
  *   jsonParams?: null|JsonParams|JsonParamsShape,
  *   markdownParams?: null|MarkdownParams|MarkdownParamsShape,
  *   maxAgeMs?: int|null,
+ *   networkParams?: null|NetworkParams|NetworkParamsShape,
  *   parseParams?: ParseParamsShape|null,
  *   productParams?: null|ProductParams|ProductParamsShape,
  *   screenshotParams?: null|ScreenshotParams|ScreenshotParamsShape,
@@ -106,6 +109,12 @@ final class Data implements BaseModel
      */
     #[Optional]
     public ?int $maxAgeMs;
+
+    /**
+     * URL patterns for the `network` output. Required when `formats.network` is `true`, and allowed only then.
+     */
+    #[Optional]
+    public ?NetworkParams $networkParams;
 
     /**
      * Custom rules or a prebuilt parser for the `parsed` output. Required when `formats.parse` is `true`, and allowed only then.
@@ -185,6 +194,7 @@ final class Data implements BaseModel
      * @param ImageParams|ImageParamsShape|null $imageParams
      * @param JsonParams|JsonParamsShape|null $jsonParams
      * @param MarkdownParams|MarkdownParamsShape|null $markdownParams
+     * @param NetworkParams|NetworkParamsShape|null $networkParams
      * @param ParseParamsShape|null $parseParams
      * @param ProductParams|ProductParamsShape|null $productParams
      * @param ScreenshotParams|ScreenshotParamsShape|null $screenshotParams
@@ -201,6 +211,7 @@ final class Data implements BaseModel
         JsonParams|array|null $jsonParams = null,
         MarkdownParams|array|null $markdownParams = null,
         ?int $maxAgeMs = null,
+        NetworkParams|array|null $networkParams = null,
         UnionMember0|array|UnionMember1|null $parseParams = null,
         ProductParams|array|null $productParams = null,
         ScreenshotParams|array|null $screenshotParams = null,
@@ -219,6 +230,7 @@ final class Data implements BaseModel
         null !== $jsonParams && $self['jsonParams'] = $jsonParams;
         null !== $markdownParams && $self['markdownParams'] = $markdownParams;
         null !== $maxAgeMs && $self['maxAgeMs'] = $maxAgeMs;
+        null !== $networkParams && $self['networkParams'] = $networkParams;
         null !== $parseParams && $self['parseParams'] = $parseParams;
         null !== $productParams && $self['productParams'] = $productParams;
         null !== $screenshotParams && $self['screenshotParams'] = $screenshotParams;
@@ -317,6 +329,19 @@ final class Data implements BaseModel
     {
         $self = clone $this;
         $self['maxAgeMs'] = $maxAgeMs;
+
+        return $self;
+    }
+
+    /**
+     * URL patterns for the `network` output. Required when `formats.network` is `true`, and allowed only then.
+     *
+     * @param NetworkParams|NetworkParamsShape $networkParams
+     */
+    public function withNetworkParams(NetworkParams|array $networkParams): self
+    {
+        $self = clone $this;
+        $self['networkParams'] = $networkParams;
 
         return $self;
     }

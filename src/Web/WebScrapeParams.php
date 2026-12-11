@@ -14,6 +14,7 @@ use ContextDev\Web\WebScrapeParams\HighlightsParams;
 use ContextDev\Web\WebScrapeParams\ImageParams;
 use ContextDev\Web\WebScrapeParams\JsonParams;
 use ContextDev\Web\WebScrapeParams\MarkdownParams;
+use ContextDev\Web\WebScrapeParams\NetworkParams;
 use ContextDev\Web\WebScrapeParams\ParseParams\UnionMember0;
 use ContextDev\Web\WebScrapeParams\ParseParams\UnionMember1;
 use ContextDev\Web\WebScrapeParams\ProductParams;
@@ -35,6 +36,7 @@ use ContextDev\Web\WebScrapeParams\Zdr;
  * @phpstan-import-type ImageParamsShape from \ContextDev\Web\WebScrapeParams\ImageParams
  * @phpstan-import-type JsonParamsShape from \ContextDev\Web\WebScrapeParams\JsonParams
  * @phpstan-import-type MarkdownParamsShape from \ContextDev\Web\WebScrapeParams\MarkdownParams
+ * @phpstan-import-type NetworkParamsShape from \ContextDev\Web\WebScrapeParams\NetworkParams
  * @phpstan-import-type ParseParamsShape from \ContextDev\Web\WebScrapeParams\ParseParams
  * @phpstan-import-type ProductParamsShape from \ContextDev\Web\WebScrapeParams\ProductParams
  * @phpstan-import-type ScreenshotParamsShape from \ContextDev\Web\WebScrapeParams\ScreenshotParams
@@ -49,6 +51,7 @@ use ContextDev\Web\WebScrapeParams\Zdr;
  *   jsonParams?: null|JsonParams|JsonParamsShape,
  *   markdownParams?: null|MarkdownParams|MarkdownParamsShape,
  *   maxAgeMs?: int|null,
+ *   networkParams?: null|NetworkParams|NetworkParamsShape,
  *   parseParams?: ParseParamsShape|null,
  *   policies?: list<string>|null,
  *   productParams?: null|ProductParams|ProductParamsShape,
@@ -106,6 +109,12 @@ final class WebScrapeParams implements BaseModel
      */
     #[Optional]
     public ?int $maxAgeMs;
+
+    /**
+     * URL patterns for the `network` output. Required when `formats.network` is `true`, and allowed only then.
+     */
+    #[Optional]
+    public ?NetworkParams $networkParams;
 
     /**
      * Custom rules or a prebuilt parser for the `parsed` output. Required when `formats.parse` is `true`, and allowed only then.
@@ -192,6 +201,7 @@ final class WebScrapeParams implements BaseModel
      * @param ImageParams|ImageParamsShape|null $imageParams
      * @param JsonParams|JsonParamsShape|null $jsonParams
      * @param MarkdownParams|MarkdownParamsShape|null $markdownParams
+     * @param NetworkParams|NetworkParamsShape|null $networkParams
      * @param ParseParamsShape|null $parseParams
      * @param list<string>|null $policies
      * @param ProductParams|ProductParamsShape|null $productParams
@@ -209,6 +219,7 @@ final class WebScrapeParams implements BaseModel
         JsonParams|array|null $jsonParams = null,
         MarkdownParams|array|null $markdownParams = null,
         ?int $maxAgeMs = null,
+        NetworkParams|array|null $networkParams = null,
         UnionMember0|array|UnionMember1|null $parseParams = null,
         ?array $policies = null,
         ProductParams|array|null $productParams = null,
@@ -228,6 +239,7 @@ final class WebScrapeParams implements BaseModel
         null !== $jsonParams && $self['jsonParams'] = $jsonParams;
         null !== $markdownParams && $self['markdownParams'] = $markdownParams;
         null !== $maxAgeMs && $self['maxAgeMs'] = $maxAgeMs;
+        null !== $networkParams && $self['networkParams'] = $networkParams;
         null !== $parseParams && $self['parseParams'] = $parseParams;
         null !== $policies && $self['policies'] = $policies;
         null !== $productParams && $self['productParams'] = $productParams;
@@ -325,6 +337,19 @@ final class WebScrapeParams implements BaseModel
     {
         $self = clone $this;
         $self['maxAgeMs'] = $maxAgeMs;
+
+        return $self;
+    }
+
+    /**
+     * URL patterns for the `network` output. Required when `formats.network` is `true`, and allowed only then.
+     *
+     * @param NetworkParams|NetworkParamsShape $networkParams
+     */
+    public function withNetworkParams(NetworkParams|array $networkParams): self
+    {
+        $self = clone $this;
+        $self['networkParams'] = $networkParams;
 
         return $self;
     }

@@ -14,6 +14,7 @@ use ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Json;
 use ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\KeyMetadata;
 use ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Markdown;
 use ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Metadata;
+use ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Network;
 use ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Parsed;
 use ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Product;
 use ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Profile;
@@ -34,6 +35,7 @@ use ContextDev\Core\Contracts\BaseModel;
  * @phpstan-import-type JsonShape from \ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Json
  * @phpstan-import-type MarkdownShape from \ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Markdown
  * @phpstan-import-type MetadataShape from \ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Metadata
+ * @phpstan-import-type NetworkShape from \ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Network
  * @phpstan-import-type ParsedShape from \ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Parsed
  * @phpstan-import-type ProductShape from \ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Product
  * @phpstan-import-type ProfileShape from \ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Profile
@@ -50,6 +52,7 @@ use ContextDev\Core\Contracts\BaseModel;
  *   json: Json|JsonShape,
  *   markdown: Markdown|MarkdownShape,
  *   metadata: Metadata|MetadataShape,
+ *   network: Network|NetworkShape,
  *   parsed: Parsed|ParsedShape,
  *   product: Product|ProductShape,
  *   profile: null|Profile|ProfileShape,
@@ -113,6 +116,12 @@ final class Result implements BaseModel
      */
     #[Required]
     public Metadata $metadata;
+
+    /**
+     * Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+     */
+    #[Required]
+    public Network $network;
 
     /**
      * Fields extracted by `parseParams`. Custom rules return each field after content filters, with `null` when nothing matches (`[]` for `list` rules). Prebuilt parsers return the record or lists described under `parseParams.parser`.
@@ -184,6 +193,7 @@ final class Result implements BaseModel
      *   json: ...,
      *   markdown: ...,
      *   metadata: ...,
+     *   network: ...,
      *   parsed: ...,
      *   product: ...,
      *   profile: ...,
@@ -205,6 +215,7 @@ final class Result implements BaseModel
      *   ->withJson(...)
      *   ->withMarkdown(...)
      *   ->withMetadata(...)
+     *   ->withNetwork(...)
      *   ->withParsed(...)
      *   ->withProduct(...)
      *   ->withProfile(...)
@@ -231,6 +242,7 @@ final class Result implements BaseModel
      * @param Json|JsonShape $json
      * @param Markdown|MarkdownShape $markdown
      * @param Metadata|MetadataShape $metadata
+     * @param Network|NetworkShape $network
      * @param Parsed|ParsedShape $parsed
      * @param Product|ProductShape $product
      * @param Profile|ProfileShape|null $profile
@@ -247,6 +259,7 @@ final class Result implements BaseModel
         Json|array $json,
         Markdown|array $markdown,
         Metadata|array $metadata,
+        Network|array $network,
         Parsed|array $parsed,
         Product|array $product,
         Profile|array|null $profile,
@@ -267,6 +280,7 @@ final class Result implements BaseModel
         $self['json'] = $json;
         $self['markdown'] = $markdown;
         $self['metadata'] = $metadata;
+        $self['network'] = $network;
         $self['parsed'] = $parsed;
         $self['product'] = $product;
         $self['profile'] = $profile;
@@ -381,6 +395,19 @@ final class Result implements BaseModel
     {
         $self = clone $this;
         $self['metadata'] = $metadata;
+
+        return $self;
+    }
+
+    /**
+     * Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+     *
+     * @param Network|NetworkShape $network
+     */
+    public function withNetwork(Network|array $network): self
+    {
+        $self = clone $this;
+        $self['network'] = $network;
 
         return $self;
     }
