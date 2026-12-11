@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.56.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.55.0...v2.56.0) (2026-12-11)
+
+
+### Features
+
+* **scrape:** return background network responses matching URL patterns ([#3859](https://github.com/context-dot-dev/context-php-sdk/issues/3859)) ([cc56a0f](https://github.com/context-dot-dev/context-php-sdk/commit/cc56a0f97e7a98e03432184a13808c539547700b))
+
 ## [2.55.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.54.0...v2.55.0) (2026-12-11)
 
 
