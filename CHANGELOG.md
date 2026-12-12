@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.58.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.58.0...v2.58.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **web-extract:** fetch crawled pages with their trailing slash and default to return-partial ([#3901](https://github.com/context-dot-dev/context-php-sdk/issues/3901)) ([f8b438b](https://github.com/context-dot-dev/context-php-sdk/commit/f8b438b4a0ba3ae567744e4cfc2a5ae49ac6fd04))
+
 ## [2.58.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.57.0...v2.58.0) (2026-12-12)
 
 
