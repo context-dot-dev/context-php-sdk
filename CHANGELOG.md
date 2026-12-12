@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.58.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.57.0...v2.58.0) (2026-12-12)
+
+
+### Features
+
+* **scrape:** choose which checks decide whether a page changed ([#3891](https://github.com/context-dot-dev/context-php-sdk/issues/3891)) ([9d4b226](https://github.com/context-dot-dev/context-php-sdk/commit/9d4b22672f535023c122ce3353bffc71fa445adf))
+
 ## [2.57.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.56.0...v2.57.0) (2026-12-11)
 
 
