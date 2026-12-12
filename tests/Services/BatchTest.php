@@ -157,7 +157,9 @@ final class BatchTest extends TestCase
                             'meta' => ['foo' => 'bar'],
                         ],
                     ],
-                    'changesParams' => ['diff' => true, 'streamID' => 'x'],
+                    'changesParams' => [
+                        'compareBy' => ['content'], 'diff' => true, 'streamID' => 'x',
+                    ],
                     'highlightsParams' => ['query' => 'x', 'maxCharacters' => 100],
                     'imageParams' => ['dedupe' => 'none', 'enrich' => ['dimensions']],
                     'jsonParams' => [

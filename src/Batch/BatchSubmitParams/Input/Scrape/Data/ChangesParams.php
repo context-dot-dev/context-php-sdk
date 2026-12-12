@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ContextDev\Batch\BatchSubmitParams\Input\Scrape\Data;
 
+use ContextDev\Batch\BatchSubmitParams\Input\Scrape\Data\ChangesParams\CompareBy;
 use ContextDev\Core\Attributes\Optional;
 use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
@@ -12,13 +13,23 @@ use ContextDev\Core\Contracts\BaseModel;
  * Options for the `changes` output. Requires `formats.changes: true`.
  *
  * @phpstan-type ChangesParamsShape = array{
- *   diff?: bool|null, streamID?: string|null
+ *   compareBy?: list<CompareBy|value-of<CompareBy>>|null,
+ *   diff?: bool|null,
+ *   streamID?: string|null,
  * }
  */
 final class ChangesParams implements BaseModel
 {
     /** @use SdkModel<ChangesParamsShape> */
     use SdkModel;
+
+    /**
+     * Checks that decide `changes.data.status`: `content` compares the page content, `etag` compares its `ETag` header. The page is `changed` when any listed check changed. An `etag` check falls back to `content` when the page has no `ETag`.
+     *
+     * @var list<value-of<CompareBy>>|null $compareBy
+     */
+    #[Optional(list: CompareBy::class)]
+    public ?array $compareBy;
 
     /**
      * Also return the lines added and removed since your last scrape, as `changes.data.diff`.
@@ -41,15 +52,32 @@ final class ChangesParams implements BaseModel
      * Construct an instance from the required parameters.
      *
      * You must use named parameters to construct any parameters with a default value.
+     *
+     * @param list<CompareBy|value-of<CompareBy>>|null $compareBy
      */
     public static function with(
+        ?array $compareBy = null,
         ?bool $diff = null,
         ?string $streamID = null
     ): self {
         $self = new self;
 
+        null !== $compareBy && $self['compareBy'] = $compareBy;
         null !== $diff && $self['diff'] = $diff;
         null !== $streamID && $self['streamID'] = $streamID;
+
+        return $self;
+    }
+
+    /**
+     * Checks that decide `changes.data.status`: `content` compares the page content, `etag` compares its `ETag` header. The page is `changed` when any listed check changed. An `etag` check falls back to `content` when the page has no `ETag`.
+     *
+     * @param list<CompareBy|value-of<CompareBy>> $compareBy
+     */
+    public function withCompareBy(array $compareBy): self
+    {
+        $self = clone $this;
+        $self['compareBy'] = $compareBy;
 
         return $self;
     }

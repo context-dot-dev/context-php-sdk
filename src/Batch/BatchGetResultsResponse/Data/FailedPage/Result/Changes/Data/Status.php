@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\Changes\Data;
 
 /**
- * `new` when you have not scraped this page with these content options before, `changed` when its content differs from your last scrape, `unchanged` when it is the same.
+ * `new` when you have not scraped this page with these content options before, `changed` when any check in `changesParams.compareBy` changed since your last scrape, `unchanged` otherwise.
  */
 enum Status: string
 {

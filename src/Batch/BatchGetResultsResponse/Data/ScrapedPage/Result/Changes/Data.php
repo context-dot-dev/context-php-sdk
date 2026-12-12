@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Changes;
 
+use ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Changes\Data\Checks;
 use ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Changes\Data\Status;
 use ContextDev\Core\Attributes\Required;
 use ContextDev\Core\Concerns\SdkModel;
@@ -12,7 +13,10 @@ use ContextDev\Core\Contracts\BaseModel;
 /**
  * How the page compares with your last scrape of it.
  *
+ * @phpstan-import-type ChecksShape from \ContextDev\Batch\BatchGetResultsResponse\Data\ScrapedPage\Result\Changes\Data\Checks
+ *
  * @phpstan-type DataShape = array{
+ *   checks: Checks|ChecksShape,
  *   contentHash: string,
  *   diff: string|null,
  *   previousScrapeAt: \DateTimeInterface|null,
@@ -23,6 +27,12 @@ final class Data implements BaseModel
 {
     /** @use SdkModel<DataShape> */
     use SdkModel;
+
+    /**
+     * Each check on its own, whichever ones `changesParams.compareBy` used.
+     */
+    #[Required]
+    public Checks $checks;
 
     /**
      * Fingerprint of the page content. Two scrapes with the same value returned the same content.
@@ -43,7 +53,7 @@ final class Data implements BaseModel
     public ?\DateTimeInterface $previousScrapeAt;
 
     /**
-     * `new` when you have not scraped this page with these content options before, `changed` when its content differs from your last scrape, `unchanged` when it is the same.
+     * `new` when you have not scraped this page with these content options before, `changed` when any check in `changesParams.compareBy` changed since your last scrape, `unchanged` otherwise.
      *
      * @var value-of<Status> $status
      */
@@ -55,13 +65,16 @@ final class Data implements BaseModel
      *
      * To enforce required parameters use
      * ```
-     * Data::with(contentHash: ..., diff: ..., previousScrapeAt: ..., status: ...)
+     * Data::with(
+     *   checks: ..., contentHash: ..., diff: ..., previousScrapeAt: ..., status: ...
+     * )
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
      * (new Data)
+     *   ->withChecks(...)
      *   ->withContentHash(...)
      *   ->withDiff(...)
      *   ->withPreviousScrapeAt(...)
@@ -78,9 +91,11 @@ final class Data implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Checks|ChecksShape $checks
      * @param Status|value-of<Status> $status
      */
     public static function with(
+        Checks|array $checks,
         string $contentHash,
         ?string $diff,
         ?\DateTimeInterface $previousScrapeAt,
@@ -88,10 +103,24 @@ final class Data implements BaseModel
     ): self {
         $self = new self;
 
+        $self['checks'] = $checks;
         $self['contentHash'] = $contentHash;
         $self['diff'] = $diff;
         $self['previousScrapeAt'] = $previousScrapeAt;
         $self['status'] = $status;
+
+        return $self;
+    }
+
+    /**
+     * Each check on its own, whichever ones `changesParams.compareBy` used.
+     *
+     * @param Checks|ChecksShape $checks
+     */
+    public function withChecks(Checks|array $checks): self
+    {
+        $self = clone $this;
+        $self['checks'] = $checks;
 
         return $self;
     }
@@ -131,7 +160,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * `new` when you have not scraped this page with these content options before, `changed` when its content differs from your last scrape, `unchanged` when it is the same.
+     * `new` when you have not scraped this page with these content options before, `changed` when any check in `changesParams.compareBy` changed since your last scrape, `unchanged` otherwise.
      *
      * @param Status|value-of<Status> $status
      */
