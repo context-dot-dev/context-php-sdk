@@ -283,7 +283,7 @@ interface WebContract
      * @param int|null $descriptionMaxCharacters maximum length of each result's `description`, in characters
      * @param list<string> $excludeDomains Leave out results from these domains, such as `pinterest.com`.
      * @param Freshness|value-of<Freshness> $freshness restrict results to content published within this window
-     * @param HighlightsOptions|HighlightsOptionsShape|null $highlightsOptions Return passages from each result page that are relevant to the query. Pages are read with the `markdownOptions` settings.
+     * @param HighlightsOptions|HighlightsOptionsShape|null $highlightsOptions Return passages from each result page relevant to the top-level `query`; this object only configures the output. Pages are read with the `markdownOptions` settings.
      * @param list<string> $includeDomains Only return results from these domains, such as `arxiv.org`.
      * @param LanguagesShape $languages languages to return results in, as BCP 47 codes such as `en` or `de`, or `all` for any language
      * @param MarkdownOptions|MarkdownOptionsShape|null $markdownOptions Scrape each result page to Markdown. Set `enabled` to `true` to turn it on.

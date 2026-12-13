@@ -91,7 +91,7 @@ final class WebSearchParams implements BaseModel
     public ?string $freshness;
 
     /**
-     * Return passages from each result page that are relevant to the query. Pages are read with the `markdownOptions` settings.
+     * Return passages from each result page relevant to the top-level `query`; this object only configures the output. Pages are read with the `markdownOptions` settings.
      */
     #[Optional(nullable: true)]
     public ?HighlightsOptions $highlightsOptions;
@@ -290,7 +290,7 @@ final class WebSearchParams implements BaseModel
     }
 
     /**
-     * Return passages from each result page that are relevant to the query. Pages are read with the `markdownOptions` settings.
+     * Return passages from each result page relevant to the top-level `query`; this object only configures the output. Pages are read with the `markdownOptions` settings.
      *
      * @param HighlightsOptions|HighlightsOptionsShape|null $highlightsOptions
      */
