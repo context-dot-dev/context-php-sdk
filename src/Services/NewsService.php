@@ -45,7 +45,7 @@ final class NewsService implements NewsContract
      *
      * @param SearchByShape $searchBy what to search for: news about a specific company, or a natural-language query across all news
      * @param string|null $cursor Cursor from the previous page's `next_cursor`. Omit for the first page.
-     * @param FilterBy|FilterByShape $filterBy Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date`.
+     * @param FilterBy|FilterByShape $filterBy Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date` (epoch milliseconds).
      * @param int $limit maximum number of articles to return per page
      * @param list<string> $policies Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
      * @param SortBy|SortByShape $sortBy How to order results. Company searches default to `newest`; natural-language searches always use `relevance`.

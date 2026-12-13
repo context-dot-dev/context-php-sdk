@@ -56,7 +56,7 @@ final class NewsSearchParams implements BaseModel
     public ?string $cursor;
 
     /**
-     * Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date`.
+     * Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date` (epoch milliseconds).
      */
     #[Optional]
     public ?FilterBy $filterBy;
@@ -168,7 +168,7 @@ final class NewsSearchParams implements BaseModel
     }
 
     /**
-     * Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date`.
+     * Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date` (epoch milliseconds).
      *
      * @param FilterBy|FilterByShape $filterBy
      */
