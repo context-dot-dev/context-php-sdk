@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.58.2](https://github.com/context-dot-dev/context-php-sdk/compare/v2.58.1...v2.58.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **news:** reject probable epoch-second date filters ([#3912](https://github.com/context-dot-dev/context-php-sdk/issues/3912)) ([7511b10](https://github.com/context-dot-dev/context-php-sdk/commit/7511b1063f30e2346b5588a303ab92a994586001))
+
+
+### Documentation
+
+* **web-search:** clarify highlights use the search query ([#3925](https://github.com/context-dot-dev/context-php-sdk/issues/3925)) ([58f1eb8](https://github.com/context-dot-dev/context-php-sdk/commit/58f1eb85268db83e04e5eb2791aa2c8fba65288a))
+
 ## [2.58.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.58.0...v2.58.1) (2026-12-12)
 
 
