@@ -219,6 +219,7 @@ final class WebRawService implements WebRawContract
      *   excludeURLRegex?: string,
      *   headers?: array<string,string>,
      *   includeSubdomains?: bool,
+     *   maxAgeMs?: int|null,
      *   maxLinks?: int,
      *   policies?: list<string>,
      *   search?: string,

@@ -145,6 +145,7 @@ final class WebTest extends TestCase
             excludeURLRegex: '/tag/|/author/',
             headers: ['foo' => 'J!'],
             includeSubdomains: true,
+            maxAgeMs: 0,
             maxLinks: 1,
             policies: ['string'],
             search: 'help center and troubleshooting articles',

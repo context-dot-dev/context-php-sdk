@@ -156,8 +156,9 @@ interface WebContract
      * @param string $domain Domain to map, such as `stripe.com`.
      * @param CustomProxy|CustomProxyShape $customProxy Your own HTTP proxy. The site is fetched only through it and skips the cache.
      * @param string $excludeURLRegex leave out URLs matching this regex, even when they match `urlRegex`
-     * @param array<string,string> $headers HTTP headers to send to the target site. Requests with headers skip the cache.
+     * @param array<string,string> $headers HTTP headers to send to the target site. Headers that carry credentials, such as `Cookie` or `Authorization`, skip the cache.
      * @param bool $includeSubdomains include URLs on subdomains
+     * @param int|null $maxAgeMs Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1 year (31536000000 ms). `0` fetches fresh.
      * @param int $maxLinks maximum number of URLs to return
      * @param list<string> $policies Comma-separated access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
      * @param string $search filter URLs by a topic or phrase, most relevant first
@@ -176,6 +177,7 @@ interface WebContract
         ?string $excludeURLRegex = null,
         ?array $headers = null,
         bool $includeSubdomains = false,
+        ?int $maxAgeMs = 172800000,
         int $maxLinks = 10000,
         ?array $policies = null,
         ?string $search = null,

@@ -27,6 +27,7 @@ use ContextDev\Web\WebMapURLsParams\Zdr;
  *   excludeURLRegex?: string|null,
  *   headers?: array<string,string>|null,
  *   includeSubdomains?: bool|null,
+ *   maxAgeMs?: int|null,
  *   maxLinks?: int|null,
  *   policies?: list<string>|null,
  *   search?: string|null,
@@ -62,7 +63,7 @@ final class WebMapURLsParams implements BaseModel
     public ?string $excludeURLRegex;
 
     /**
-     * HTTP headers to send to the target site. Requests with headers skip the cache.
+     * HTTP headers to send to the target site. Headers that carry credentials, such as `Cookie` or `Authorization`, skip the cache.
      *
      * @var array<string,string>|null $headers
      */
@@ -74,6 +75,12 @@ final class WebMapURLsParams implements BaseModel
      */
     #[Optional]
     public ?bool $includeSubdomains;
+
+    /**
+     * Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1 year (31536000000 ms). `0` fetches fresh.
+     */
+    #[Optional(nullable: true)]
+    public ?int $maxAgeMs;
 
     /**
      * Maximum number of URLs to return.
@@ -166,6 +173,7 @@ final class WebMapURLsParams implements BaseModel
         ?string $excludeURLRegex = null,
         ?array $headers = null,
         ?bool $includeSubdomains = null,
+        ?int $maxAgeMs = null,
         ?int $maxLinks = null,
         ?array $policies = null,
         ?string $search = null,
@@ -183,6 +191,7 @@ final class WebMapURLsParams implements BaseModel
         null !== $excludeURLRegex && $self['excludeURLRegex'] = $excludeURLRegex;
         null !== $headers && $self['headers'] = $headers;
         null !== $includeSubdomains && $self['includeSubdomains'] = $includeSubdomains;
+        null !== $maxAgeMs && $self['maxAgeMs'] = $maxAgeMs;
         null !== $maxLinks && $self['maxLinks'] = $maxLinks;
         null !== $policies && $self['policies'] = $policies;
         null !== $search && $self['search'] = $search;
@@ -231,7 +240,7 @@ final class WebMapURLsParams implements BaseModel
     }
 
     /**
-     * HTTP headers to send to the target site. Requests with headers skip the cache.
+     * HTTP headers to send to the target site. Headers that carry credentials, such as `Cookie` or `Authorization`, skip the cache.
      *
      * @param array<string,string> $headers
      */
@@ -250,6 +259,17 @@ final class WebMapURLsParams implements BaseModel
     {
         $self = clone $this;
         $self['includeSubdomains'] = $includeSubdomains;
+
+        return $self;
+    }
+
+    /**
+     * Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1 year (31536000000 ms). `0` fetches fresh.
+     */
+    public function withMaxAgeMs(?int $maxAgeMs): self
+    {
+        $self = clone $this;
+        $self['maxAgeMs'] = $maxAgeMs;
 
         return $self;
     }

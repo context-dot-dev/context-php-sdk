@@ -8,14 +8,17 @@ use ContextDev\Core\Attributes\Optional;
 use ContextDev\Core\Attributes\Required;
 use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
+use ContextDev\Web\WebMapURLsResponse\CacheMetadata;
 use ContextDev\Web\WebMapURLsResponse\KeyMetadata;
 use ContextDev\Web\WebMapURLsResponse\URL;
 
 /**
+ * @phpstan-import-type CacheMetadataShape from \ContextDev\Web\WebMapURLsResponse\CacheMetadata
  * @phpstan-import-type URLShape from \ContextDev\Web\WebMapURLsResponse\URL
  * @phpstan-import-type KeyMetadataShape from \ContextDev\Web\WebMapURLsResponse\KeyMetadata
  *
  * @phpstan-type WebMapURLsResponseShape = array{
+ *   cacheMetadata: CacheMetadata|CacheMetadataShape,
  *   domain: string,
  *   requestID: string,
  *   success: bool,
@@ -28,6 +31,12 @@ final class WebMapURLsResponse implements BaseModel
 {
     /** @use SdkModel<WebMapURLsResponseShape> */
     use SdkModel;
+
+    /**
+     * Cache status of this response.
+     */
+    #[Required('cache_metadata')]
+    public CacheMetadata $cacheMetadata;
 
     /**
      * Normalized domain that was mapped.
@@ -72,13 +81,16 @@ final class WebMapURLsResponse implements BaseModel
      *
      * To enforce required parameters use
      * ```
-     * WebMapURLsResponse::with(domain: ..., requestID: ..., success: ..., urls: ...)
+     * WebMapURLsResponse::with(
+     *   cacheMetadata: ..., domain: ..., requestID: ..., success: ..., urls: ...
+     * )
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
      * (new WebMapURLsResponse)
+     *   ->withCacheMetadata(...)
      *   ->withDomain(...)
      *   ->withRequestID(...)
      *   ->withSuccess(...)
@@ -95,10 +107,12 @@ final class WebMapURLsResponse implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param CacheMetadata|CacheMetadataShape $cacheMetadata
      * @param list<URL|URLShape> $urls
      * @param KeyMetadata|KeyMetadataShape|null $keyMetadata
      */
     public static function with(
+        CacheMetadata|array $cacheMetadata,
         string $domain,
         string $requestID,
         bool $success,
@@ -108,6 +122,7 @@ final class WebMapURLsResponse implements BaseModel
     ): self {
         $self = new self;
 
+        $self['cacheMetadata'] = $cacheMetadata;
         $self['domain'] = $domain;
         $self['requestID'] = $requestID;
         $self['success'] = $success;
@@ -115,6 +130,19 @@ final class WebMapURLsResponse implements BaseModel
 
         null !== $keyMetadata && $self['keyMetadata'] = $keyMetadata;
         null !== $partial && $self['partial'] = $partial;
+
+        return $self;
+    }
+
+    /**
+     * Cache status of this response.
+     *
+     * @param CacheMetadata|CacheMetadataShape $cacheMetadata
+     */
+    public function withCacheMetadata(CacheMetadata|array $cacheMetadata): self
+    {
+        $self = clone $this;
+        $self['cacheMetadata'] = $cacheMetadata;
 
         return $self;
     }
