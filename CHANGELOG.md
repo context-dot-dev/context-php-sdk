@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.59.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.58.2...v2.59.0) (2026-12-14)
+
+
+### Features
+
+* **web-urls:** serve a site's URL list from a shared cache with maxAgeMs ([#3965](https://github.com/context-dot-dev/context-php-sdk/issues/3965)) ([20e1b8a](https://github.com/context-dot-dev/context-php-sdk/commit/20e1b8a4540ce2e40f489b17084f3276d0d14dbe))
+
 ## [2.58.2](https://github.com/context-dot-dev/context-php-sdk/compare/v2.58.1...v2.58.2) (2026-12-13)
 
 
