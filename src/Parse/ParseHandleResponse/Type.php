@@ -11,21 +11,17 @@ enum Type: string
 {
     case WARC = 'warc';
 
+    case TEXT = 'text';
+
+    case MARKDOWN = 'markdown';
+
     case HTML = 'html';
 
     case XML = 'xml';
 
-    case JSON = 'json';
-
-    case JSONL = 'jsonl';
-
-    case TEXT = 'text';
-
     case CSV = 'csv';
 
     case TSV = 'tsv';
-
-    case MARKDOWN = 'markdown';
 
     case YAML = 'yaml';
 
@@ -34,6 +30,10 @@ enum Type: string
     case JAVA = 'java';
 
     case JAVASCRIPT = 'javascript';
+
+    case JSON = 'json';
+
+    case JSONL = 'jsonl';
 
     case PHP = 'php';
 
