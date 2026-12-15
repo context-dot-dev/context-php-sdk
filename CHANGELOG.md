@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.60.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.59.1...v2.60.0) (2026-12-15)
+
+
+### Features
+
+* **search:** add POST /search for web, news, scholar, people and companies ([#4024](https://github.com/context-dot-dev/context-php-sdk/issues/4024)) ([215074f](https://github.com/context-dot-dev/context-php-sdk/commit/215074fda75f6f33176c2cc65fb7ac5b652847ac))
+
 ## [2.59.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.59.0...v2.59.1) (2026-12-15)
 
 
