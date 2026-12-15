@@ -4,12 +4,23 @@ declare(strict_types=1);
 
 namespace ContextDev;
 
+use ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse;
+use ContextDev\ContextDevSearchParams\Index\SearchCompaniesIndex;
+use ContextDev\ContextDevSearchParams\Index\SearchNewsIndex;
+use ContextDev\ContextDevSearchParams\Index\SearchPeopleIndex;
+use ContextDev\ContextDevSearchParams\Index\SearchScholarIndex;
+use ContextDev\ContextDevSearchParams\Index\SearchWebIndex;
+use ContextDev\ContextDevSearchParams\TimeoutOpts;
+use ContextDev\ContextDevSearchParams\Zdr;
 use ContextDev\Core\BaseClient;
+use ContextDev\Core\Exceptions\APIException;
 use ContextDev\Core\Implementation\StreamingHttpClient;
 use ContextDev\Core\Util;
 use ContextDev\Services\BatchService;
 use ContextDev\Services\BrandService;
 use ContextDev\Services\BrowserService;
+use ContextDev\Services\ContextDevClientRawService;
+use ContextDev\Services\ContextDevClientService;
 use ContextDev\Services\FeedbackService;
 use ContextDev\Services\IndustryService;
 use ContextDev\Services\LogsService;
@@ -26,6 +37,8 @@ use Http\Discovery\Psr18ClientDiscovery;
 
 /**
  * @phpstan-import-type NormalizedRequest from \ContextDev\Core\BaseClient
+ * @phpstan-import-type IndexShape from \ContextDev\ContextDevSearchParams\Index
+ * @phpstan-import-type TimeoutOptsShape from \ContextDev\ContextDevSearchParams\TimeoutOpts
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
  */
 class Client extends BaseClient
@@ -103,6 +116,16 @@ class Client extends BaseClient
     public FeedbackService $feedback;
 
     /**
+     * @api
+     */
+    public ContextDevClientRawService $raw;
+
+    /**
+     * @api
+     */
+    private ContextDevClientService $contextDevClientService;
+
+    /**
      * @param RequestOpts|null $requestOptions
      */
     public function __construct(
@@ -174,6 +197,57 @@ class Client extends BaseClient
         $this->logs = new LogsService($this);
         $this->browser = new BrowserService($this);
         $this->feedback = new FeedbackService($this);
+        $this->raw = new ContextDevClientRawService($this);
+        $this->contextDevClientService = new ContextDevClientService($this);
+    }
+
+    /**
+     * @api
+     *
+     * One endpoint for the web, news, research papers, people, and companies. Pick where to search with `index.id`, add that index's filters, and get ranked links back. Each result can include company, person, and paper records. A `self` record describes the result. A `mention` describes a person, company, or paper it references.
+     *
+     * Each 10 results cost 1 credit on `web`, `news`, and `scholar`, 10 on `people` (50 in `ultra` mode), and 2 on `companies` (10 in `ultra` mode). Highlights add 1 credit per 10 results.
+     *
+     * Page with `cursor` and `next_cursor` on every index but `web`, which returns up to 100 results in one page.
+     *
+     * Basic `web` searches, up to 10 results without highlights, also work without an API key, with rate limits. The other indexes and highlights need an API key.
+     *
+     * @param string $query what to search for, in plain language
+     * @param string $cursor send the previous page's `next_cursor` with the same `query`, `index`, and `limit` to fetch the next page
+     * @param IndexShape $index Where to search. `id` picks the index; the other fields are that index's filters. Defaults to `{ "id": "web" }`.
+     * @param int $limit results per page
+     * @param list<string> $policies Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * @param list<string> $tags Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts Request deadline. The request fails with 408 when it passes.
+     * @param Zdr|value-of<Zdr> $zdr `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function search(
+        string $query,
+        ?string $cursor = null,
+        SearchWebIndex|array|SearchNewsIndex|SearchScholarIndex|SearchPeopleIndex|SearchCompaniesIndex $index = [
+            'id' => 'web',
+        ],
+        int $limit = 10,
+        ?array $policies = null,
+        ?array $tags = null,
+        TimeoutOpts|array|null $timeoutOpts = null,
+        Zdr|string $zdr = 'disabled',
+        RequestOptions|array|null $requestOptions = null,
+    ): ContextDevClientServiceSearchResponse {
+        return $this->contextDevClientService->search(
+            $query,
+            $cursor,
+            $index,
+            $limit,
+            $policies,
+            $tags,
+            $timeoutOpts,
+            $zdr,
+            $requestOptions,
+        );
     }
 
     /** @return array<string,string> */

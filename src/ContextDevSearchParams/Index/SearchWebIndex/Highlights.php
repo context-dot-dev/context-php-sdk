@@ -1,0 +1,56 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ContextDev\ContextDevSearchParams\Index\SearchWebIndex;
+
+use ContextDev\Core\Attributes\Optional;
+use ContextDev\Core\Concerns\SdkModel;
+use ContextDev\Core\Contracts\BaseModel;
+
+/**
+ * Also return the passages of each result that best match your query. Send `{}` for the defaults.
+ *
+ * @phpstan-type HighlightsShape = array{maxCharacters?: int|null}
+ */
+final class Highlights implements BaseModel
+{
+    /** @use SdkModel<HighlightsShape> */
+    use SdkModel;
+
+    /**
+     * Maximum combined length of the passages per result, in characters.
+     */
+    #[Optional]
+    public ?int $maxCharacters;
+
+    public function __construct()
+    {
+        $this->initialize();
+    }
+
+    /**
+     * Construct an instance from the required parameters.
+     *
+     * You must use named parameters to construct any parameters with a default value.
+     */
+    public static function with(?int $maxCharacters = null): self
+    {
+        $self = new self;
+
+        null !== $maxCharacters && $self['maxCharacters'] = $maxCharacters;
+
+        return $self;
+    }
+
+    /**
+     * Maximum combined length of the passages per result, in characters.
+     */
+    public function withMaxCharacters(int $maxCharacters): self
+    {
+        $self = clone $this;
+        $self['maxCharacters'] = $maxCharacters;
+
+        return $self;
+    }
+}

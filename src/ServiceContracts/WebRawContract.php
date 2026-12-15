@@ -120,6 +120,8 @@ interface WebRawContract
     ): BaseResponse;
 
     /**
+     * @deprecated Use client.search() instead.
+     *
      * @api
      *
      * @param array<string,mixed>|WebSearchParams $params

@@ -436,6 +436,8 @@ final class WebService implements WebContract
     }
 
     /**
+     * @deprecated Use client.search() instead.
+     *
      * @api
      *
      * Search the web and get ranked results, with optional page Markdown or query-relevant passages for each one. Supports search operators and filters for domain, freshness, country, and language.

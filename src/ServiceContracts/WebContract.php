@@ -278,6 +278,8 @@ interface WebContract
     ): WebScreenshotResponse;
 
     /**
+     * @deprecated Use client.search() instead.
+     *
      * @api
      *
      * @param string $query Search query. Accepts natural language and search operators such as `site:`, `-site:`, `inurl:`, `intitle:`, quoted phrases, and `OR`.

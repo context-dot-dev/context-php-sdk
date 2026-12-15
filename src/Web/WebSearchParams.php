@@ -23,6 +23,7 @@ use ContextDev\Web\WebSearchParams\Zdr;
  *
  * Basic searches also work without an API key, with rate limits. Markdown and highlights need an API key.
  *
+ * @deprecated Use client.search() instead.
  * @see ContextDev\Services\WebService::search()
  *
  * @phpstan-import-type LanguagesVariants from \ContextDev\Web\WebSearchParams\Languages
