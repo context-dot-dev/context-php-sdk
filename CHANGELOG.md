@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.59.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.59.0...v2.59.1) (2026-12-15)
+
+
+### Refactors
+
+* **parse:** declare each parse format once and derive the extension, MIME and response-type tables from it ([#4007](https://github.com/context-dot-dev/context-php-sdk/issues/4007)) ([860ec72](https://github.com/context-dot-dev/context-php-sdk/commit/860ec722e7349221f9eb561737421eabdfdbbbce))
+
 ## [2.59.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.58.2...v2.59.0) (2026-12-14)
 
 
