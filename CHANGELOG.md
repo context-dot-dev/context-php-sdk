@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.61.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.60.0...v2.61.0) (2026-12-16)
+
+
+### Features
+
+* **brand:** add POST /brand returning a brand with its styleguide ([#4038](https://github.com/context-dot-dev/context-php-sdk/issues/4038)) ([e1f07cc](https://github.com/context-dot-dev/context-php-sdk/commit/e1f07ccdce5b35d3a5b4eeaa33115ea6f3e7b7d9))
+
 ## [2.60.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.59.1...v2.60.0) (2026-12-15)
 
 
