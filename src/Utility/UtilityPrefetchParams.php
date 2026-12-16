@@ -15,7 +15,7 @@ use ContextDev\Utility\UtilityPrefetchParams\TimeoutOpts;
 use ContextDev\Utility\UtilityPrefetchParams\Type;
 
 /**
- * Start fetching a domain's brand or styleguide data in the background so a later lookup returns faster. Accepts a domain or a work email.
+ * Start fetching a domain's brand data in the background so a later lookup returns faster. Accepts a domain or a work email.
  *
  * @see ContextDev\Services\UtilityService::prefetch()
  *
@@ -46,7 +46,7 @@ final class UtilityPrefetchParams implements BaseModel
     public UtilityPrefetchDomainIdentifier|UtilityPrefetchEmailIdentifier $identifier;
 
     /**
-     * Data to prefetch.
+     * Data to prefetch. `brand` prepares everything `POST /brand` returns; `styleguide` prepares only the styleguide.
      *
      * @var value-of<Type> $type
      */
@@ -139,7 +139,7 @@ final class UtilityPrefetchParams implements BaseModel
     }
 
     /**
-     * Data to prefetch.
+     * Data to prefetch. `brand` prepares everything `POST /brand` returns; `styleguide` prepares only the styleguide.
      *
      * @param Type|value-of<Type> $type
      */

@@ -60,6 +60,8 @@ interface WebRawContract
     ): BaseResponse;
 
     /**
+     * @deprecated Use client.brand.lookup() instead.
+     *
      * @api
      *
      * @param array<string,mixed>|WebExtractStyleguideParams $params

@@ -124,6 +124,8 @@ interface WebContract
     ): WebExtractCompetitorsResponse;
 
     /**
+     * @deprecated Use client.brand.lookup() instead.
+     *
      * @api
      *
      * @param ColorScheme|value-of<ColorScheme> $colorScheme Emulate a light or dark color scheme. Each scheme is cached separately.

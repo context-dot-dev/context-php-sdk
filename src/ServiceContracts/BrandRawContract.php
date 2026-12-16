@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace ContextDev\ServiceContracts;
 
 use ContextDev\Brand\BrandGetResponse;
+use ContextDev\Brand\BrandLookupParams;
+use ContextDev\Brand\BrandLookupResponse;
 use ContextDev\Brand\BrandRetrieveParams;
 use ContextDev\Brand\BrandSearchParams;
 use ContextDev\Brand\BrandSearchResponse;
@@ -18,6 +20,8 @@ use ContextDev\RequestOptions;
 interface BrandRawContract
 {
     /**
+     * @deprecated Use client.brand.lookup() instead.
+     *
      * @api
      *
      * @param array<string,mixed>|BrandRetrieveParams $params
@@ -29,6 +33,21 @@ interface BrandRawContract
      */
     public function retrieve(
         array|BrandRetrieveParams $params,
+        RequestOptions|array|null $requestOptions = null,
+    ): BaseResponse;
+
+    /**
+     * @api
+     *
+     * @param array<string,mixed>|BrandLookupParams $params
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<BrandLookupResponse>
+     *
+     * @throws APIException
+     */
+    public function lookup(
+        array|BrandLookupParams $params,
         RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 

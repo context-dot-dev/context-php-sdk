@@ -177,6 +177,8 @@ final class WebService implements WebContract
     }
 
     /**
+     * @deprecated Use client.brand.lookup() instead.
+     *
      * @api
      *
      * Extract a website's design system: colors, typography, spacing, shadows, button and card styles, and downloadable font files. Every component style includes ready-to-use CSS.

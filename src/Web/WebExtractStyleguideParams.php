@@ -15,6 +15,7 @@ use ContextDev\Web\WebExtractStyleguideParams\Zdr;
 /**
  * Extract a website's design system: colors, typography, spacing, shadows, button and card styles, and downloadable font files. Every component style includes ready-to-use CSS.
  *
+ * @deprecated Use client.brand.lookup() instead.
  * @see ContextDev\Services\WebService::extractStyleguide()
  *
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Web\WebExtractStyleguideParams\TimeoutOpts

@@ -32,7 +32,7 @@ final class UtilityRawService implements UtilityRawContract
     /**
      * @api
      *
-     * Start fetching a domain's brand or styleguide data in the background so a later lookup returns faster. Accepts a domain or a work email.
+     * Start fetching a domain's brand data in the background so a later lookup returns faster. Accepts a domain or a work email.
      *
      * @param array{
      *   identifier: IdentifierShape,

@@ -19,6 +19,7 @@ use ContextDev\Core\Contracts\BaseModel;
 /**
  * Look up a brand by domain, company name, work email, stock ticker, page URL, or card transaction descriptor. Returns logos, colors, backdrops, description, industries, address, stock listing, and social links. A `by_direct_url` lookup reads only that page.
  *
+ * @deprecated Use client.brand.lookup() instead.
  * @see ContextDev\Services\BrandService::retrieve()
  *
  * @phpstan-import-type MccVariants from \ContextDev\Brand\BrandRetrieveParams\Mcc

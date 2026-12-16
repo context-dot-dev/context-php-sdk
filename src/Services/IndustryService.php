@@ -16,7 +16,7 @@ use ContextDev\RequestOptions;
 use ContextDev\ServiceContracts\IndustryContract;
 
 /**
- * Extract structured data, competitors, styleguides, and fonts from any website.
+ * Extract structured data, competitors, and fonts from any website.
  *
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Industry\IndustryRetrieveNaicsParams\TimeoutOpts
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Industry\IndustryRetrieveSicParams\TimeoutOpts as TimeoutOptsShape1

@@ -1,0 +1,210 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ContextDev\Brand\BrandLookupResponse\Brand\Styleguide\Components;
+
+use ContextDev\Core\Attributes\Required;
+use ContextDev\Core\Concerns\SdkModel;
+use ContextDev\Core\Contracts\BaseModel;
+
+/**
+ * Card style.
+ *
+ * @phpstan-type CardShape = array{
+ *   backgroundColor: string,
+ *   borderColor: string,
+ *   borderRadius: string,
+ *   borderStyle: string,
+ *   borderWidth: string,
+ *   boxShadow: string,
+ *   color: string,
+ *   css: string,
+ *   padding: string,
+ * }
+ */
+final class Card implements BaseModel
+{
+    /** @use SdkModel<CardShape> */
+    use SdkModel;
+
+    #[Required('background_color')]
+    public string $backgroundColor;
+
+    #[Required('border_color')]
+    public string $borderColor;
+
+    #[Required('border_radius')]
+    public string $borderRadius;
+
+    #[Required('border_style')]
+    public string $borderStyle;
+
+    #[Required('border_width')]
+    public string $borderWidth;
+
+    #[Required('box_shadow')]
+    public string $boxShadow;
+
+    /**
+     * Text color.
+     */
+    #[Required]
+    public string $color;
+
+    /**
+     * Ready-to-use CSS declarations for this style.
+     */
+    #[Required]
+    public string $css;
+
+    #[Required]
+    public string $padding;
+
+    /**
+     * `new Card()` is missing required properties by the API.
+     *
+     * To enforce required parameters use
+     * ```
+     * Card::with(
+     *   backgroundColor: ...,
+     *   borderColor: ...,
+     *   borderRadius: ...,
+     *   borderStyle: ...,
+     *   borderWidth: ...,
+     *   boxShadow: ...,
+     *   color: ...,
+     *   css: ...,
+     *   padding: ...,
+     * )
+     * ```
+     *
+     * Otherwise ensure the following setters are called
+     *
+     * ```
+     * (new Card)
+     *   ->withBackgroundColor(...)
+     *   ->withBorderColor(...)
+     *   ->withBorderRadius(...)
+     *   ->withBorderStyle(...)
+     *   ->withBorderWidth(...)
+     *   ->withBoxShadow(...)
+     *   ->withColor(...)
+     *   ->withCss(...)
+     *   ->withPadding(...)
+     * ```
+     */
+    public function __construct()
+    {
+        $this->initialize();
+    }
+
+    /**
+     * Construct an instance from the required parameters.
+     *
+     * You must use named parameters to construct any parameters with a default value.
+     */
+    public static function with(
+        string $backgroundColor,
+        string $borderColor,
+        string $borderRadius,
+        string $borderStyle,
+        string $borderWidth,
+        string $boxShadow,
+        string $color,
+        string $css,
+        string $padding,
+    ): self {
+        $self = new self;
+
+        $self['backgroundColor'] = $backgroundColor;
+        $self['borderColor'] = $borderColor;
+        $self['borderRadius'] = $borderRadius;
+        $self['borderStyle'] = $borderStyle;
+        $self['borderWidth'] = $borderWidth;
+        $self['boxShadow'] = $boxShadow;
+        $self['color'] = $color;
+        $self['css'] = $css;
+        $self['padding'] = $padding;
+
+        return $self;
+    }
+
+    public function withBackgroundColor(string $backgroundColor): self
+    {
+        $self = clone $this;
+        $self['backgroundColor'] = $backgroundColor;
+
+        return $self;
+    }
+
+    public function withBorderColor(string $borderColor): self
+    {
+        $self = clone $this;
+        $self['borderColor'] = $borderColor;
+
+        return $self;
+    }
+
+    public function withBorderRadius(string $borderRadius): self
+    {
+        $self = clone $this;
+        $self['borderRadius'] = $borderRadius;
+
+        return $self;
+    }
+
+    public function withBorderStyle(string $borderStyle): self
+    {
+        $self = clone $this;
+        $self['borderStyle'] = $borderStyle;
+
+        return $self;
+    }
+
+    public function withBorderWidth(string $borderWidth): self
+    {
+        $self = clone $this;
+        $self['borderWidth'] = $borderWidth;
+
+        return $self;
+    }
+
+    public function withBoxShadow(string $boxShadow): self
+    {
+        $self = clone $this;
+        $self['boxShadow'] = $boxShadow;
+
+        return $self;
+    }
+
+    /**
+     * Text color.
+     */
+    public function withColor(string $color): self
+    {
+        $self = clone $this;
+        $self['color'] = $color;
+
+        return $self;
+    }
+
+    /**
+     * Ready-to-use CSS declarations for this style.
+     */
+    public function withCss(string $css): self
+    {
+        $self = clone $this;
+        $self['css'] = $css;
+
+        return $self;
+    }
+
+    public function withPadding(string $padding): self
+    {
+        $self = clone $this;
+        $self['padding'] = $padding;
+
+        return $self;
+    }
+}
