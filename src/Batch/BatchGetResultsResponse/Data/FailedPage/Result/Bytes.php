@@ -11,7 +11,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * The original HTTP response body, unchanged by waits, actions, and filters.
+ * The original response body, untouched by waits, actions, and filters.
  *
  * @phpstan-import-type DataShape from \ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\Bytes\Data
  *

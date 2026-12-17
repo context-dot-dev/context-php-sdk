@@ -15,7 +15,7 @@ use ContextDev\Web\WebAnswersParams\TimeoutOpts;
 use ContextDev\Web\WebAnswersParams\Zdr;
 
 /**
- * Research a task across the live web and Context.dev's company and people data, and get the answer in the JSON shape you provide, with the URLs it used. `fast` (10 credits) suits short lookups; `ultra` (100 credits, the default) reads more sources for deeper research.
+ * Ask anything and get a researched answer in the exact JSON shape you want, with sources. Draws on the live web, 1 billion people, and 100 million companies.
  *
  * @see ContextDev\Services\WebService::answers()
  *
@@ -40,19 +40,19 @@ final class WebAnswersParams implements BaseModel
     use SdkParams;
 
     /**
-     * What to research, in plain language, up to 2000 characters. Include domains or URLs to focus the research.
+     * What to research, in plain language, up to 2000 characters. Add domains or URLs to focus the research.
      */
     #[Required]
     public string $task;
 
     /**
-     * Limit which sites the research can search, read, and cite.
+     * Choose which sites the research can use.
      */
     #[Optional]
     public ?Controls $controls;
 
     /**
-     * Example of the answer object to return, not a JSON Schema. Up to 8 levels deep, 500 values, and 16,000 characters. Values that cannot be found come back as `null`. Defaults to `{ "result": "" }`.
+     * Example of the answer you want back, not a JSON Schema. Values that can't be found come back as `null`. Up to 8 levels deep, 500 values, and 16,000 characters. Defaults to `{ "result": "" }`.
      *
      * @var array<string,mixed>|null $jsonFormat
      */
@@ -60,7 +60,7 @@ final class WebAnswersParams implements BaseModel
     public ?array $jsonFormat;
 
     /**
-     * `fast` prioritizes speed and adds extra verification for people and companies; `ultra` searches and reads more sources for deeper research. Defaults to `ultra`.
+     * `fast` (10 credits) answers quickly, in up to 30 seconds. `ultra` (100 credits, the default) reads more sources for deeper research, in up to 50 seconds.
      *
      * @var value-of<Mode>|null $mode
      */
@@ -68,7 +68,7 @@ final class WebAnswersParams implements BaseModel
     public ?string $mode;
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -76,7 +76,7 @@ final class WebAnswersParams implements BaseModel
     public ?array $policies;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -84,7 +84,7 @@ final class WebAnswersParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
@@ -155,7 +155,7 @@ final class WebAnswersParams implements BaseModel
     }
 
     /**
-     * What to research, in plain language, up to 2000 characters. Include domains or URLs to focus the research.
+     * What to research, in plain language, up to 2000 characters. Add domains or URLs to focus the research.
      */
     public function withTask(string $task): self
     {
@@ -166,7 +166,7 @@ final class WebAnswersParams implements BaseModel
     }
 
     /**
-     * Limit which sites the research can search, read, and cite.
+     * Choose which sites the research can use.
      *
      * @param Controls|ControlsShape $controls
      */
@@ -179,7 +179,7 @@ final class WebAnswersParams implements BaseModel
     }
 
     /**
-     * Example of the answer object to return, not a JSON Schema. Up to 8 levels deep, 500 values, and 16,000 characters. Values that cannot be found come back as `null`. Defaults to `{ "result": "" }`.
+     * Example of the answer you want back, not a JSON Schema. Values that can't be found come back as `null`. Up to 8 levels deep, 500 values, and 16,000 characters. Defaults to `{ "result": "" }`.
      *
      * @param array<string,mixed> $jsonFormat
      */
@@ -192,7 +192,7 @@ final class WebAnswersParams implements BaseModel
     }
 
     /**
-     * `fast` prioritizes speed and adds extra verification for people and companies; `ultra` searches and reads more sources for deeper research. Defaults to `ultra`.
+     * `fast` (10 credits) answers quickly, in up to 30 seconds. `ultra` (100 credits, the default) reads more sources for deeper research, in up to 50 seconds.
      *
      * @param Mode|value-of<Mode> $mode
      */
@@ -205,7 +205,7 @@ final class WebAnswersParams implements BaseModel
     }
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -218,7 +218,7 @@ final class WebAnswersParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */
@@ -231,7 +231,7 @@ final class WebAnswersParams implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */

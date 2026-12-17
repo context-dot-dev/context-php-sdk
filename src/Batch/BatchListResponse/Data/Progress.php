@@ -25,7 +25,7 @@ final class Progress implements BaseModel
     public int $failed;
 
     /**
-     * Accepted pages not yet attempted. A link-following crawl reports `0` once it finishes, since its unused page budget is not counted.
+     * Pages not attempted yet. A link-following crawl reports `0` once it finishes.
      */
     #[Required]
     public int $pending;
@@ -83,7 +83,7 @@ final class Progress implements BaseModel
     }
 
     /**
-     * Accepted pages not yet attempted. A link-following crawl reports `0` once it finishes, since its unused page budget is not counted.
+     * Pages not attempted yet. A link-following crawl reports `0` once it finishes.
      */
     public function withPending(int $pending): self
     {

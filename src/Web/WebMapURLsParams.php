@@ -14,7 +14,9 @@ use ContextDev\Web\WebMapURLsParams\TimeoutOpts;
 use ContextDev\Web\WebMapURLsParams\Zdr;
 
 /**
- * Map up to 100,000 URLs on a domain, with titles, descriptions, keywords, and language when available. Filter with regex patterns, or rank by topic with `search` for 1 extra credit. Newly discovered URLs can lack metadata.
+ * Map up to 100,000 URLs on a site in one call, with titles, descriptions, keywords, and language. Filter by regex or rank by topic.
+ *
+ * Newly discovered URLs can lack metadata.
  *
  * @see ContextDev\Services\WebService::mapUrls()
  *
@@ -51,7 +53,7 @@ final class WebMapURLsParams implements BaseModel
     public string $domain;
 
     /**
-     * Your own HTTP proxy. The site is fetched only through it and skips the cache.
+     * Your own HTTP proxy. The site is fetched only through it, uncached.
      */
     #[Optional]
     public ?CustomProxy $customProxy;
@@ -63,7 +65,7 @@ final class WebMapURLsParams implements BaseModel
     public ?string $excludeURLRegex;
 
     /**
-     * HTTP headers to send to the target site. Headers that carry credentials, such as `Cookie` or `Authorization`, skip the cache.
+     * HTTP headers to send to the site. Credentials such as `Cookie` or `Authorization` skip the cache.
      *
      * @var array<string,string>|null $headers
      */
@@ -77,7 +79,7 @@ final class WebMapURLsParams implements BaseModel
     public ?bool $includeSubdomains;
 
     /**
-     * Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1 year (31536000000 ms). `0` fetches fresh.
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 2 days.
      */
     #[Optional(nullable: true)]
     public ?int $maxAgeMs;
@@ -89,7 +91,7 @@ final class WebMapURLsParams implements BaseModel
     public ?int $maxLinks;
 
     /**
-     * Comma-separated access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * Comma-separated IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -97,19 +99,19 @@ final class WebMapURLsParams implements BaseModel
     public ?array $policies;
 
     /**
-     * Filter URLs by a topic or phrase, most relevant first.
+     * Topic or phrase to look for. Returns matching URLs, most relevant first. Adds 1 credit.
      */
     #[Optional]
     public ?string $search;
 
     /**
-     * Fetch this sitemap instead of discovering sitemaps. Must belong to the domain or a subdomain.
+     * Use this sitemap instead of discovering one. Must be on the domain or a subdomain.
      */
     #[Optional]
     public ?string $sitemapURL;
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @var list<string>|null $tags
      */
@@ -117,7 +119,7 @@ final class WebMapURLsParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
@@ -216,7 +218,7 @@ final class WebMapURLsParams implements BaseModel
     }
 
     /**
-     * Your own HTTP proxy. The site is fetched only through it and skips the cache.
+     * Your own HTTP proxy. The site is fetched only through it, uncached.
      *
      * @param CustomProxy|CustomProxyShape $customProxy
      */
@@ -240,7 +242,7 @@ final class WebMapURLsParams implements BaseModel
     }
 
     /**
-     * HTTP headers to send to the target site. Headers that carry credentials, such as `Cookie` or `Authorization`, skip the cache.
+     * HTTP headers to send to the site. Credentials such as `Cookie` or `Authorization` skip the cache.
      *
      * @param array<string,string> $headers
      */
@@ -264,7 +266,7 @@ final class WebMapURLsParams implements BaseModel
     }
 
     /**
-     * Maximum cache age in milliseconds. Defaults to 2 days (172800000 ms). Maximum: 1 year (31536000000 ms). `0` fetches fresh.
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 2 days.
      */
     public function withMaxAgeMs(?int $maxAgeMs): self
     {
@@ -286,7 +288,7 @@ final class WebMapURLsParams implements BaseModel
     }
 
     /**
-     * Comma-separated access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * Comma-separated IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -299,7 +301,7 @@ final class WebMapURLsParams implements BaseModel
     }
 
     /**
-     * Filter URLs by a topic or phrase, most relevant first.
+     * Topic or phrase to look for. Returns matching URLs, most relevant first. Adds 1 credit.
      */
     public function withSearch(string $search): self
     {
@@ -310,7 +312,7 @@ final class WebMapURLsParams implements BaseModel
     }
 
     /**
-     * Fetch this sitemap instead of discovering sitemaps. Must belong to the domain or a subdomain.
+     * Use this sitemap instead of discovering one. Must be on the domain or a subdomain.
      */
     public function withSitemapURL(string $sitemapURL): self
     {
@@ -321,7 +323,7 @@ final class WebMapURLsParams implements BaseModel
     }
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @param list<string> $tags
      */
@@ -334,7 +336,7 @@ final class WebMapURLsParams implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */

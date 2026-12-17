@@ -68,13 +68,13 @@ final class UnionMember1 implements BaseModel
     public string $parser;
 
     /**
-     * Maximum number of reviews (`google-maps-reviews`, default 100), comments (`reddit-post`, default 100), or results (`reddit-search`, `reddit-subreddit`, and `reddit-user`, default 100) to return. Only these parsers accept it.
+     * Maximum number of reviews, comments, or posts to return. Defaults to 100. Works with `google-maps-reviews` and the Reddit parsers.
      */
     #[Optional]
     public ?int $limit;
 
     /**
-     * Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`, `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the earliest reviews first. Only this parser accepts it.
+     * Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`, `relevant`, `highest`, or `lowest`. Only this parser accepts it.
      *
      * @var value-of<Sort>|null $sort
      */
@@ -177,7 +177,7 @@ final class UnionMember1 implements BaseModel
     }
 
     /**
-     * Maximum number of reviews (`google-maps-reviews`, default 100), comments (`reddit-post`, default 100), or results (`reddit-search`, `reddit-subreddit`, and `reddit-user`, default 100) to return. Only these parsers accept it.
+     * Maximum number of reviews, comments, or posts to return. Defaults to 100. Works with `google-maps-reviews` and the Reddit parsers.
      */
     public function withLimit(int $limit): self
     {
@@ -188,7 +188,7 @@ final class UnionMember1 implements BaseModel
     }
 
     /**
-     * Order of `data.reviews` for `google-maps-reviews`, default `newest`. `newest`, `relevant`, `highest`, and `lowest` use the same orders as Google Maps; `oldest` returns the earliest reviews first. Only this parser accepts it.
+     * Order of reviews for `google-maps-reviews`: `newest` (default), `oldest`, `relevant`, `highest`, or `lowest`. Only this parser accepts it.
      *
      * @param Sort|value-of<Sort> $sort
      */

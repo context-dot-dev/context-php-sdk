@@ -11,7 +11,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\Web\WebScrapeResponse\Changes\Data;
 
 /**
- * Whether the page changed since your last scrape of this URL. Compares the page Markdown, ignoring whitespace, with your last successful scrape that had `formats.changes` on and the same content options.
+ * Whether the page's content changed since your last scrape with the same content options.
  *
  * @phpstan-import-type DataShape from \ContextDev\Web\WebScrapeResponse\Changes\Data
  *

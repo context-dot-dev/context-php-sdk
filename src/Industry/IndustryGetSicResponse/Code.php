@@ -26,13 +26,13 @@ final class Code implements BaseModel
     use SdkModel;
 
     /**
-     * SIC code (4-digit).
+     * Four-digit SIC code.
      */
     #[Required]
     public string $code;
 
     /**
-     * Confidence level for how well this SIC code matches the company description.
+     * How well this code fits the company.
      *
      * @var value-of<Confidence> $confidence
      */
@@ -40,25 +40,25 @@ final class Code implements BaseModel
     public string $confidence;
 
     /**
-     * SIC industry title.
+     * Title of the SIC code.
      */
     #[Required]
     public string $name;
 
     /**
-     * 2-digit major group identifier (the leading two digits of the code). Only present when `classification` is `original_sic`.
+     * Two-digit major group, from the first two digits of the code. Only with `original_sic`.
      */
     #[Optional]
     public ?string $majorGroup;
 
     /**
-     * Description of the 2-digit major group. Only present when `classification` is `original_sic`.
+     * Name of the major group. Only with `original_sic`.
      */
     #[Optional]
     public ?string $majorGroupName;
 
     /**
-     * SEC review office responsible for filings under this code. Only present when `classification` is `latest_sec`.
+     * SEC office that reviews filings under this code. Only with `latest_sec`.
      */
     #[Optional]
     public ?string $office;
@@ -111,7 +111,7 @@ final class Code implements BaseModel
     }
 
     /**
-     * SIC code (4-digit).
+     * Four-digit SIC code.
      */
     public function withCode(string $code): self
     {
@@ -122,7 +122,7 @@ final class Code implements BaseModel
     }
 
     /**
-     * Confidence level for how well this SIC code matches the company description.
+     * How well this code fits the company.
      *
      * @param Confidence|value-of<Confidence> $confidence
      */
@@ -135,7 +135,7 @@ final class Code implements BaseModel
     }
 
     /**
-     * SIC industry title.
+     * Title of the SIC code.
      */
     public function withName(string $name): self
     {
@@ -146,7 +146,7 @@ final class Code implements BaseModel
     }
 
     /**
-     * 2-digit major group identifier (the leading two digits of the code). Only present when `classification` is `original_sic`.
+     * Two-digit major group, from the first two digits of the code. Only with `original_sic`.
      */
     public function withMajorGroup(string $majorGroup): self
     {
@@ -157,7 +157,7 @@ final class Code implements BaseModel
     }
 
     /**
-     * Description of the 2-digit major group. Only present when `classification` is `original_sic`.
+     * Name of the major group. Only with `original_sic`.
      */
     public function withMajorGroupName(string $majorGroupName): self
     {
@@ -168,7 +168,7 @@ final class Code implements BaseModel
     }
 
     /**
-     * SEC review office responsible for filings under this code. Only present when `classification` is `latest_sec`.
+     * SEC office that reviews filings under this code. Only with `latest_sec`.
      */
     public function withOffice(string $office): self
     {

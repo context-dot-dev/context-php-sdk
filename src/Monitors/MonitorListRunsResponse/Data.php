@@ -52,7 +52,7 @@ final class Data implements BaseModel
     public string $id;
 
     /**
-     * `true` when this run captured the monitor's baseline instead of checking for changes.
+     * `true` when this run recorded the baseline instead of checking for changes.
      */
     #[Required('baseline_created')]
     public bool $baselineCreated;
@@ -84,7 +84,7 @@ final class Data implements BaseModel
     public string $monitorID;
 
     /**
-     * `baseline` runs capture a fresh baseline after creation or a target or detection change. `scheduled` runs, including on-demand ones, check for changes.
+     * `baseline` runs record a fresh starting point. `scheduled` runs, including on-demand ones, check for changes.
      *
      * @var value-of<RunType> $runType
      */
@@ -92,7 +92,7 @@ final class Data implements BaseModel
     public string $runType;
 
     /**
-     * Run status. `skipped` runs never executed; `skip_reason` says why.
+     * Run status. `skipped` runs never started; `skip_reason` says why.
      *
      * @var value-of<Status> $status
      */
@@ -123,7 +123,7 @@ final class Data implements BaseModel
     public ?Error $error;
 
     /**
-     * Why the run was skipped; `superseded` means a concurrent run took its place or the monitor was deleted. `null` unless `status` is `skipped`.
+     * Why the run was skipped. `superseded` means another run took its place or the monitor was deleted. `null` unless `status` is `skipped`.
      *
      * @var value-of<SkipReason>|null $skipReason
      */
@@ -137,7 +137,7 @@ final class Data implements BaseModel
     public ?\DateTimeInterface $startedAt;
 
     /**
-     * Webhook deliveries for this run, one per subscribed event that fired. Omitted when no delivery was attempted.
+     * Webhook deliveries for this run, one per event. Omitted when none were attempted.
      *
      * @var list<WebhookDelivery>|null $webhookDeliveries
      */
@@ -268,7 +268,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * `true` when this run captured the monitor's baseline instead of checking for changes.
+     * `true` when this run recorded the baseline instead of checking for changes.
      */
     public function withBaselineCreated(bool $baselineCreated): self
     {
@@ -326,7 +326,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * `baseline` runs capture a fresh baseline after creation or a target or detection change. `scheduled` runs, including on-demand ones, check for changes.
+     * `baseline` runs record a fresh starting point. `scheduled` runs, including on-demand ones, check for changes.
      *
      * @param RunType|value-of<RunType> $runType
      */
@@ -339,7 +339,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Run status. `skipped` runs never executed; `skip_reason` says why.
+     * Run status. `skipped` runs never started; `skip_reason` says why.
      *
      * @param Status|value-of<Status> $status
      */
@@ -398,7 +398,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Why the run was skipped; `superseded` means a concurrent run took its place or the monitor was deleted. `null` unless `status` is `skipped`.
+     * Why the run was skipped. `superseded` means another run took its place or the monitor was deleted. `null` unless `status` is `skipped`.
      *
      * @param SkipReason|value-of<SkipReason>|null $skipReason
      */
@@ -422,7 +422,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Webhook deliveries for this run, one per subscribed event that fired. Omitted when no delivery was attempted.
+     * Webhook deliveries for this run, one per event. Omitted when none were attempted.
      *
      * @param list<WebhookDelivery|WebhookDeliveryShape> $webhookDeliveries
      */

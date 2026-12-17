@@ -25,19 +25,19 @@ final class Pdf implements BaseModel
     use SdkModel;
 
     /**
-     * Last page to parse. Defaults to the last page. Must be at least `startPage`.
+     * Last page to parse. Defaults to the end of the document.
      */
     #[Optional]
     public ?int $endPage;
 
     /**
-     * Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is the original 1-based page number. These responses are never served from cache.
+     * Start each PDF page with a `<!-- page N -->` marker, where `N` is the original page number. Skips the cache.
      */
     #[Optional]
     public ?bool $includeNumberedPages;
 
     /**
-     * Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+     * `auto` reads scanned pages with OCR. Adds 1 credit per page read.
      *
      * @var value-of<Ocr>|null $ocr
      */
@@ -79,7 +79,7 @@ final class Pdf implements BaseModel
     }
 
     /**
-     * Last page to parse. Defaults to the last page. Must be at least `startPage`.
+     * Last page to parse. Defaults to the end of the document.
      */
     public function withEndPage(int $endPage): self
     {
@@ -90,7 +90,7 @@ final class Pdf implements BaseModel
     }
 
     /**
-     * Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is the original 1-based page number. These responses are never served from cache.
+     * Start each PDF page with a `<!-- page N -->` marker, where `N` is the original page number. Skips the cache.
      */
     public function withIncludeNumberedPages(bool $includeNumberedPages): self
     {
@@ -101,7 +101,7 @@ final class Pdf implements BaseModel
     }
 
     /**
-     * Set to `auto` to read scanned pages with OCR. Adds 1 credit per page read.
+     * `auto` reads scanned pages with OCR. Adds 1 credit per page read.
      *
      * @param Ocr|value-of<Ocr> $ocr
      */

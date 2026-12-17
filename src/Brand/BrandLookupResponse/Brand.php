@@ -23,7 +23,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * The brand's identity, visual assets, website styles, and company details. Every field is always present: unknown values are `null` and empty lists are `[]`.
+ * The brand's identity, visuals, website styles, and company details. Unknown values are `null`; empty lists are `[]`.
  *
  * @phpstan-import-type AddressShape from \ContextDev\Brand\BrandLookupResponse\Brand\Address
  * @phpstan-import-type BackdropShape from \ContextDev\Brand\BrandLookupResponse\Brand\Backdrop
@@ -205,7 +205,7 @@ final class Brand implements BaseModel
     public ?Stock $stock;
 
     /**
-     * Styles measured on the website. A style the website does not use is `null`, and so is the whole styleguide when the website could not be read.
+     * Styles measured on the live website. `null` when the website couldn't be read, or for any style it doesn't use.
      */
     #[Required]
     public ?Styleguide $styleguide;
@@ -604,7 +604,7 @@ final class Brand implements BaseModel
     }
 
     /**
-     * Styles measured on the website. A style the website does not use is `null`, and so is the whole styleguide when the website could not be read.
+     * Styles measured on the live website. `null` when the website couldn't be read, or for any style it doesn't use.
      *
      * @param Styleguide|StyleguideShape|null $styleguide
      */

@@ -13,7 +13,7 @@ use ContextDev\RequestOptions;
 use ContextDev\ServiceContracts\FeedbackContract;
 
 /**
- * Report bugs, wrong results, and docs mismatches to the Context.dev team.
+ * Report bugs, wrong results, and docs mismatches straight to the Context.dev team.
  *
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
  */
@@ -35,13 +35,15 @@ final class FeedbackService implements FeedbackContract
     /**
      * @api
      *
-     * Report a bug, docs mismatch, or wrong result to the Context.dev team. Send `request_id`, `url`, or both. Any API key can submit, and a repeat report for the same `request_id` returns the original feedback.
+     * Found a bug, a wrong result, or a docs mismatch? Report it straight to the Context.dev team from your code or agent.
      *
-     * @param Category|value-of<Category> $category Kind of issue. Use `quality_degradation` for wrong or incomplete results and `bad_brand` for wrong or outdated brand data, such as a logo or colors.
+     * Send `request_id`, `url`, or both. Any API key can submit.
+     *
+     * @param Category|value-of<Category> $category Kind of issue. Use `quality_degradation` for wrong or incomplete results and `bad_brand` for wrong or outdated brand data.
      * @param string $note What went wrong and what you expected instead. Leave out API keys and personal data.
-     * @param string $requestID ID of the API call the feedback is about, from its `request_id` or `X-Request-Id` header. Send this, `url`, or both.
-     * @param list<string> $tags Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
-     * @param string $url URL the feedback is about, such as one page of a crawl or a docs page. Send this, `request_id`, or both.
+     * @param string $requestID ID of the API call you're reporting, from its `request_id` or `X-Request-Id` header. Send this, `url`, or both.
+     * @param list<string> $tags Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
+     * @param string $url URL you're reporting, such as a crawled page or a docs page. Send this, `request_id`, or both.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

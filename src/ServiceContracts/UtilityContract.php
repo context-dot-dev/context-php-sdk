@@ -23,10 +23,10 @@ interface UtilityContract
      * @api
      *
      * @param IdentifierShape $identifier Domain or work email to prefetch. Provide exactly one.
-     * @param Type|value-of<Type> $type Data to prefetch. `brand` prepares everything `POST /brand` returns; `styleguide` prepares only the styleguide.
-     * @param list<string> $policies Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
-     * @param list<string> $tags Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
-     * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts Request deadline. The request fails with 408 when it passes.
+     * @param Type|value-of<Type> $type What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide` covers only the styleguide.
+     * @param list<string> $policies IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
+     * @param list<string> $tags Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
+     * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts Time limit for the request. It fails with 408 when time runs out.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

@@ -11,7 +11,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+ * Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20, 2 MiB each.
  *
  * @phpstan-import-type DataShape from \ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result\Network\Data
  *

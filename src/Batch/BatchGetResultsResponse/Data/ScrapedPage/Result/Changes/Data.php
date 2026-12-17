@@ -29,19 +29,19 @@ final class Data implements BaseModel
     use SdkModel;
 
     /**
-     * Each check on its own, whichever ones `changesParams.compareBy` used.
+     * Each check on its own, whether or not `changesParams.compareBy` used it.
      */
     #[Required]
     public Checks $checks;
 
     /**
-     * Fingerprint of the page content. Two scrapes with the same value returned the same content.
+     * Fingerprint of the page content. The same value means the same content.
      */
     #[Required]
     public string $contentHash;
 
     /**
-     * Lines added (`+`) and removed (`-`) since your last scrape. `null` unless `changesParams.diff` is set, `status` is `changed`, and the change is small enough to diff: at most 400 changed lines on a page of up to 200,000 characters.
+     * Lines added (`+`) and removed (`-`) since your last scrape. Needs `changesParams.diff`. `null` when nothing changed, or above 400 changed lines or 200,000 characters.
      */
     #[Required]
     public ?string $diff;
@@ -53,7 +53,7 @@ final class Data implements BaseModel
     public ?\DateTimeInterface $previousScrapeAt;
 
     /**
-     * `new` when you have not scraped this page with these content options before, `changed` when any check in `changesParams.compareBy` changed since your last scrape, `unchanged` otherwise.
+     * `new` on your first scrape of this page with these content options, `changed` when it differs from your last scrape, `unchanged` otherwise.
      *
      * @var value-of<Status> $status
      */
@@ -113,7 +113,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Each check on its own, whichever ones `changesParams.compareBy` used.
+     * Each check on its own, whether or not `changesParams.compareBy` used it.
      *
      * @param Checks|ChecksShape $checks
      */
@@ -126,7 +126,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Fingerprint of the page content. Two scrapes with the same value returned the same content.
+     * Fingerprint of the page content. The same value means the same content.
      */
     public function withContentHash(string $contentHash): self
     {
@@ -137,7 +137,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Lines added (`+`) and removed (`-`) since your last scrape. `null` unless `changesParams.diff` is set, `status` is `changed`, and the change is small enough to diff: at most 400 changed lines on a page of up to 200,000 characters.
+     * Lines added (`+`) and removed (`-`) since your last scrape. Needs `changesParams.diff`. `null` when nothing changed, or above 400 changed lines or 200,000 characters.
      */
     public function withDiff(?string $diff): self
     {
@@ -160,7 +160,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * `new` when you have not scraped this page with these content options before, `changed` when any check in `changesParams.compareBy` changed since your last scrape, `unchanged` otherwise.
+     * `new` on your first scrape of this page with these content options, `changed` when it differs from your last scrape, `unchanged` otherwise.
      *
      * @param Status|value-of<Status> $status
      */

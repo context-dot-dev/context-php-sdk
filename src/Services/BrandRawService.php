@@ -25,7 +25,7 @@ use ContextDev\RequestOptions;
 use ContextDev\ServiceContracts\BrandRawContract;
 
 /**
- * Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
+ * Get a company's logos, colors, fonts, website styles, and social links from a single identifier.
  *
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Brand\BrandRetrieveParams\TimeoutOpts
  * @phpstan-import-type MccShape from \ContextDev\Brand\BrandRetrieveParams\Mcc
@@ -48,7 +48,7 @@ final class BrandRawService implements BrandRawContract
      *
      * @api
      *
-     * Look up a brand by domain, company name, work email, stock ticker, page URL, or card transaction descriptor. Returns logos, colors, backdrops, description, industries, address, stock listing, and social links. A `by_direct_url` lookup reads only that page.
+     * Turn a domain, name, email, ticker, URL, or card transaction into a brand: logos, colors, backdrops, social links, and company details.
      *
      * @param array{
      *   domain: string,
@@ -100,7 +100,7 @@ final class BrandRawService implements BrandRawContract
     /**
      * @api
      *
-     * Look up a brand by domain, company name, work email, stock ticker, page URL, or card transaction descriptor. Returns logos, colors, fonts, backdrops, description, industries, address, stock listing, and social links, plus the website's styleguide: typography, spacing, shadows, and button and card styles. A `by_direct_url` lookup reads only that page.
+     * Turn a domain, name, email, ticker, URL, or card transaction into a complete brand: logos, colors, fonts, website styles, social links, and company details.
      *
      * @param array{
      *   domain: string,
@@ -152,7 +152,9 @@ final class BrandRawService implements BrandRawContract
     /**
      * @api
      *
-     * Autocomplete brand names and domains as a user types, with up to 10 brands ranked by popularity and a ready-to-use logo URL for each. Filter by country and primary language. Pass a returned `domain` to `POST /brand` for the full brand profile.
+     * Add brand autocomplete to any search box. Get up to 10 brands as your user types, ranked by popularity, each with a ready-to-use logo.
+     *
+     * Pass a result's `domain` to `POST /brand` for the complete brand.
      *
      * @param array{
      *   query: string,

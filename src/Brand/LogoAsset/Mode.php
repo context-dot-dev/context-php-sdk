@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Brand\LogoAsset;
 
 /**
- * Background the image suits. `has_opaque_background` suits both, because the image has its own.
+ * Background the image suits. `has_opaque_background` works on both.
  */
 enum Mode: string
 {

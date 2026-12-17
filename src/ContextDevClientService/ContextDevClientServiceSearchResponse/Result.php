@@ -35,7 +35,7 @@ final class Result implements BaseModel
     public string $description;
 
     /**
-     * Records describing the result (`self`) or referenced by it (`mention`). Multiple records can share a type. Omitted details were not provided, `null` means unknown, and an empty list means no known entries. Skip types you do not recognize.
+     * Company, person, and paper details: for the result itself (`self`) or anything it references (`mention`). `null` means unknown. Skip types you don't recognize.
      *
      * @var list<EntityVariants> $entities
      */
@@ -135,7 +135,7 @@ final class Result implements BaseModel
     }
 
     /**
-     * Records describing the result (`self`) or referenced by it (`mention`). Multiple records can share a type. Omitted details were not provided, `null` means unknown, and an empty list means no known entries. Skip types you do not recognize.
+     * Company, person, and paper details: for the result itself (`self`) or anything it references (`mention`). `null` means unknown. Skip types you don't recognize.
      *
      * @param list<EntityShape> $entities
      */

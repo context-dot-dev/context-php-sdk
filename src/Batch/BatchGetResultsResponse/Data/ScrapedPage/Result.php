@@ -73,7 +73,7 @@ final class Result implements BaseModel
     use SdkModel;
 
     /**
-     * The original HTTP response body, unchanged by waits, actions, and filters.
+     * The original response body, untouched by waits, actions, and filters.
      */
     #[Required]
     public Bytes $bytes;
@@ -85,13 +85,13 @@ final class Result implements BaseModel
     public CacheMetadata $cacheMetadata;
 
     /**
-     * Whether the page changed since your last scrape of this URL. Compares the page Markdown, ignoring whitespace, with your last successful scrape that had `formats.changes` on and the same content options.
+     * Whether the page's content changed since your last scrape with the same content options.
      */
     #[Required]
     public Changes $changes;
 
     /**
-     * Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks omitted text.
+     * Excerpts that best match your query, in page order. `[Heading]` adds context; `…` marks skipped text.
      */
     #[Required]
     public Highlights $highlights;
@@ -127,7 +127,7 @@ final class Result implements BaseModel
     public Metadata $metadata;
 
     /**
-     * Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+     * Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20, 2 MiB each.
      */
     #[Required]
     public Network $network;
@@ -163,13 +163,13 @@ final class Result implements BaseModel
     public Screenshot $screenshot;
 
     /**
-     * Final URL after redirects and browser actions. When the site blocks the request, the URL the request reached before the block.
+     * Final URL after redirects and browser actions, or the last one reached when the site blocks the request.
      */
     #[Required]
     public string $url;
 
     /**
-     * One outcome per action in `sharedParams.actions`, in request order. Present when actions ran. When any action is not `applied`, every requested output fails with `ACTION_FAILED` and the request is not billed.
+     * One outcome per browser action, in order. If any action isn't `applied`, every output fails with `ACTION_FAILED` and the request is free.
      *
      * @var list<ActionsApplied>|null $actionsApplied
      */
@@ -177,7 +177,7 @@ final class Result implements BaseModel
     public ?array $actionsApplied;
 
     /**
-     * `true` when at least one requested output succeeded but others failed or are incomplete. Absent otherwise.
+     * `true` when some outputs succeeded and others failed or are incomplete. Absent otherwise.
      */
     #[Optional]
     public ?bool $isPartial;
@@ -310,7 +310,7 @@ final class Result implements BaseModel
     }
 
     /**
-     * The original HTTP response body, unchanged by waits, actions, and filters.
+     * The original response body, untouched by waits, actions, and filters.
      *
      * @param Bytes|BytesShape $bytes
      */
@@ -336,7 +336,7 @@ final class Result implements BaseModel
     }
 
     /**
-     * Whether the page changed since your last scrape of this URL. Compares the page Markdown, ignoring whitespace, with your last successful scrape that had `formats.changes` on and the same content options.
+     * Whether the page's content changed since your last scrape with the same content options.
      *
      * @param Changes|ChangesShape $changes
      */
@@ -349,7 +349,7 @@ final class Result implements BaseModel
     }
 
     /**
-     * Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks omitted text.
+     * Excerpts that best match your query, in page order. `[Heading]` adds context; `…` marks skipped text.
      *
      * @param Highlights|HighlightsShape $highlights
      */
@@ -427,7 +427,7 @@ final class Result implements BaseModel
     }
 
     /**
-     * Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20 responses of up to 2 MiB each. `[]` when none matched.
+     * Responses the page loaded from URLs matching `networkParams.urls`, in arrival order. Up to 20, 2 MiB each.
      *
      * @param Network|NetworkShape $network
      */
@@ -503,7 +503,7 @@ final class Result implements BaseModel
     }
 
     /**
-     * Final URL after redirects and browser actions. When the site blocks the request, the URL the request reached before the block.
+     * Final URL after redirects and browser actions, or the last one reached when the site blocks the request.
      */
     public function withURL(string $url): self
     {
@@ -514,7 +514,7 @@ final class Result implements BaseModel
     }
 
     /**
-     * One outcome per action in `sharedParams.actions`, in request order. Present when actions ran. When any action is not `applied`, every requested output fails with `ACTION_FAILED` and the request is not billed.
+     * One outcome per browser action, in order. If any action isn't `applied`, every output fails with `ACTION_FAILED` and the request is free.
      *
      * @param list<ActionsApplied|ActionsAppliedShape> $actionsApplied
      */
@@ -527,7 +527,7 @@ final class Result implements BaseModel
     }
 
     /**
-     * `true` when at least one requested output succeeded but others failed or are incomplete. Absent otherwise.
+     * `true` when some outputs succeeded and others failed or are incomplete. Absent otherwise.
      */
     public function withIsPartial(bool $isPartial): self
     {

@@ -11,7 +11,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Limits and filters for the sitemap URLs. Links on sitemap pages are never followed.
+ * Limits and filters for the sitemap URLs.
  *
  * @phpstan-import-type ExcludeVariants from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\Source\Sitemap\Controls\Exclude
  * @phpstan-import-type ScrapeVariants from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\Source\Sitemap\Controls\Scrape
@@ -39,7 +39,7 @@ final class Controls implements BaseModel
     public ?array $exclude;
 
     /**
-     * Path fragments that exclude a sitemap URL. Applies in addition to `scrape` and `exclude`; pass `[]` to keep every listed URL.
+     * Skip sitemap URLs that contain these path fragments, on top of `scrape` and `exclude`. `[]` keeps every URL.
      *
      * @var list<string>|null $excludePaths
      */
@@ -47,7 +47,7 @@ final class Controls implements BaseModel
     public ?array $excludePaths;
 
     /**
-     * Maximum number of pages to fetch, up to 100,000. Credits are reserved for this many pages and the unused part is refunded.
+     * Maximum number of pages to fetch, up to 100,000. Credits are reserved for this many pages, and unused ones are refunded.
      */
     #[Optional('maxUrls')]
     public ?int $maxURLs;
@@ -104,7 +104,7 @@ final class Controls implements BaseModel
     }
 
     /**
-     * Path fragments that exclude a sitemap URL. Applies in addition to `scrape` and `exclude`; pass `[]` to keep every listed URL.
+     * Skip sitemap URLs that contain these path fragments, on top of `scrape` and `exclude`. `[]` keeps every URL.
      *
      * @param list<string> $excludePaths
      */
@@ -117,7 +117,7 @@ final class Controls implements BaseModel
     }
 
     /**
-     * Maximum number of pages to fetch, up to 100,000. Credits are reserved for this many pages and the unused part is refunded.
+     * Maximum number of pages to fetch, up to 100,000. Credits are reserved for this many pages, and unused ones are refunded.
      */
     public function withMaxURLs(int $maxURLs): self
     {

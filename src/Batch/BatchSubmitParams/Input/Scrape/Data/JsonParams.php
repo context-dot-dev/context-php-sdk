@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Schema and instructions for the `json` output. Required when `formats.json` is `true`, and allowed only then.
+ * Schema and instructions for the `json` output. Required with `formats.json: true`.
  *
  * @phpstan-type JsonParamsShape = array{
  *   schema: array<string,mixed>, instructions?: string|null
@@ -22,7 +22,7 @@ final class JsonParams implements BaseModel
     use SdkModel;
 
     /**
-     * JSON Schema for the object to extract, not an example object. Must describe a top-level object, up to 50 KB. Make fields optional or nullable when the page may not state them.
+     * JSON Schema for the object you want back, not an example. Must describe a top-level object, up to 50 KB. Make fields nullable when a page may not state them.
      *
      * @var array<string,mixed> $schema
      */
@@ -30,7 +30,7 @@ final class JsonParams implements BaseModel
     public array $schema;
 
     /**
-     * Extra guidance, such as which facts to prefer or how to read a field.
+     * Extra guidance, such as which facts to prefer.
      */
     #[Optional]
     public ?string $instructions;
@@ -75,7 +75,7 @@ final class JsonParams implements BaseModel
     }
 
     /**
-     * JSON Schema for the object to extract, not an example object. Must describe a top-level object, up to 50 KB. Make fields optional or nullable when the page may not state them.
+     * JSON Schema for the object you want back, not an example. Must describe a top-level object, up to 50 KB. Make fields nullable when a page may not state them.
      *
      * @param array<string,mixed> $schema
      */
@@ -88,7 +88,7 @@ final class JsonParams implements BaseModel
     }
 
     /**
-     * Extra guidance, such as which facts to prefer or how to read a field.
+     * Extra guidance, such as which facts to prefer.
      */
     public function withInstructions(string $instructions): self
     {

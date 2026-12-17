@@ -10,7 +10,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\Monitors\MonitorUpdateResponse\Baseline\MonitorsSearchBaseline\Result;
 
 /**
- * Baseline for a `search` target: the results from the last capture.
+ * The search results from the last capture.
  *
  * @phpstan-import-type ResultShape from \ContextDev\Monitors\MonitorUpdateResponse\Baseline\MonitorsSearchBaseline\Result
  *

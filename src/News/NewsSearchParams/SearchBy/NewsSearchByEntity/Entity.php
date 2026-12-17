@@ -13,7 +13,7 @@ use ContextDev\News\NewsSearchParams\SearchBy\NewsSearchByEntity\Entity\NewsSear
 use ContextDev\News\NewsSearchParams\SearchBy\NewsSearchByEntity\Entity\NewsSearchEntityByTicker;
 
 /**
- * The company to search news for, identified by name, domain, ticker, or ISIN.
+ * Company to search for, by name, domain, ticker, or ISIN.
  *
  * @phpstan-import-type NewsSearchEntityByNameShape from \ContextDev\News\NewsSearchParams\SearchBy\NewsSearchByEntity\Entity\NewsSearchEntityByName
  * @phpstan-import-type NewsSearchEntityByDomainShape from \ContextDev\News\NewsSearchParams\SearchBy\NewsSearchByEntity\Entity\NewsSearchEntityByDomain

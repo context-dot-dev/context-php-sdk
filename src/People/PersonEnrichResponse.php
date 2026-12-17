@@ -51,7 +51,7 @@ final class PersonEnrichResponse implements BaseModel
     public ?KeyMetadata $keyMetadata;
 
     /**
-     * `true` when the `timeoutOpts` deadline ended processing early. The response holds the data completed so far; unfinished fields are omitted.
+     * `true` when time ran out, so only the fields that finished are included.
      */
     #[Optional]
     public ?bool $partial;
@@ -139,7 +139,7 @@ final class PersonEnrichResponse implements BaseModel
     }
 
     /**
-     * `true` when the `timeoutOpts` deadline ended processing early. The response holds the data completed so far; unfinished fields are omitted.
+     * `true` when time ran out, so only the fields that finished are included.
      */
     public function withPartial(bool $partial): self
     {

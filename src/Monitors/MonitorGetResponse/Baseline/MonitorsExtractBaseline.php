@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Baseline for an `extract` target: the tracked pages and the data last extracted from them.
+ * The pages being tracked and the data last extracted from them.
  *
  * @phpstan-type MonitorsExtractBaselineShape = array{
  *   capturedAt: \DateTimeInterface, data: mixed, urlsAnalyzed: list<string>
@@ -27,7 +27,7 @@ final class MonitorsExtractBaseline implements BaseModel
     public \DateTimeInterface $capturedAt;
 
     /**
-     * Latest extracted data, matching the target's `schema`. Refreshed at most once a day; `null` before the first capture.
+     * Latest extracted data, in the shape of your `schema`. Refreshed at most once a day. `null` before the first capture.
      */
     #[Required]
     public mixed $data;
@@ -95,7 +95,7 @@ final class MonitorsExtractBaseline implements BaseModel
     }
 
     /**
-     * Latest extracted data, matching the target's `schema`. Refreshed at most once a day; `null` before the first capture.
+     * Latest extracted data, in the shape of your `schema`. Refreshed at most once a day. `null` before the first capture.
      */
     public function withData(mixed $data): self
     {

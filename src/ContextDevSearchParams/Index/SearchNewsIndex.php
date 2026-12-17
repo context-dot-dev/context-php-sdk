@@ -15,7 +15,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Use at most one of `includeDomains`, `countries`, `languages`, or `types`, optionally with `date`.
+ * Filter by one of `includeDomains`, `countries`, `languages`, or `types`, plus an optional `date`.
  *
  * @phpstan-import-type DateShape from \ContextDev\ContextDevSearchParams\Index\SearchNewsIndex\Date
  * @phpstan-import-type HighlightsShape from \ContextDev\ContextDevSearchParams\Index\SearchNewsIndex\Highlights
@@ -36,7 +36,7 @@ final class SearchNewsIndex implements BaseModel
     use SdkModel;
 
     /**
-     * News articles from publishers worldwide. Queries up to 500 characters.
+     * News articles from publishers worldwide. 1 credit per 10 results.
      *
      * @var 'news' $id
      */
@@ -58,7 +58,7 @@ final class SearchNewsIndex implements BaseModel
     public ?Date $date;
 
     /**
-     * Also return the passages of each result that best match your query. Send `{}` for the defaults.
+     * Also return the passages that best match your query. Send `{}` for the defaults. Adds 1 credit per 10 results.
      */
     #[Optional]
     public ?Highlights $highlights;
@@ -125,7 +125,7 @@ final class SearchNewsIndex implements BaseModel
     }
 
     /**
-     * News articles from publishers worldwide. Queries up to 500 characters.
+     * News articles from publishers worldwide. 1 credit per 10 results.
      *
      * @param 'news' $id
      */
@@ -164,7 +164,7 @@ final class SearchNewsIndex implements BaseModel
     }
 
     /**
-     * Also return the passages of each result that best match your query. Send `{}` for the defaults.
+     * Also return the passages that best match your query. Send `{}` for the defaults. Adds 1 credit per 10 results.
      *
      * @param Highlights|HighlightsShape $highlights
      */

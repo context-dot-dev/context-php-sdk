@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Options for the `product` output. Requires `formats.product: true`.
+ * Options for the `product` output. Use with `formats.product: true`.
  *
  * @phpstan-type ProductParamsShape = array{
  *   dedupeImages?: bool|null, useAIFallback?: bool|null
@@ -21,7 +21,7 @@ final class ProductParams implements BaseModel
     use SdkModel;
 
     /**
-     * Drop visually duplicate product images, keeping the largest copy.
+     * Drop duplicate product images and keep the largest copy.
      */
     #[Optional]
     public ?bool $dedupeImages;
@@ -57,7 +57,7 @@ final class ProductParams implements BaseModel
     }
 
     /**
-     * Drop visually duplicate product images, keeping the largest copy.
+     * Drop duplicate product images and keep the largest copy.
      */
     public function withDedupeImages(bool $dedupeImages): self
     {

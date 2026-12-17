@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Utility\UtilityPrefetchParams;
 
 /**
- * Data to prefetch. `brand` prepares everything `POST /brand` returns; `styleguide` prepares only the styleguide.
+ * What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide` covers only the styleguide.
  */
 enum Type: string
 {

@@ -11,7 +11,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\Industry\IndustryRetrieveSicParams\TimeoutOpts\Behavior;
 
 /**
- * Request deadline and what to return when it passes.
+ * How long to wait, and what to return when time runs out.
  *
  * @phpstan-type TimeoutOptsShape = array{
  *   milliseconds: int, behavior?: null|Behavior|value-of<Behavior>
@@ -23,13 +23,13 @@ final class TimeoutOpts implements BaseModel
     use SdkModel;
 
     /**
-     * Deadline in milliseconds.
+     * Time limit in milliseconds.
      */
     #[Required]
     public int $milliseconds;
 
     /**
-     * `fail` returns 408 at the deadline. `return-partial` returns the results collected so far and marks the response as partial.
+     * `fail` returns 408 at the deadline. `return-partial` returns whatever finished in time.
      *
      * @var value-of<Behavior>|null $behavior
      */
@@ -76,7 +76,7 @@ final class TimeoutOpts implements BaseModel
     }
 
     /**
-     * Deadline in milliseconds.
+     * Time limit in milliseconds.
      */
     public function withMilliseconds(int $milliseconds): self
     {
@@ -87,7 +87,7 @@ final class TimeoutOpts implements BaseModel
     }
 
     /**
-     * `fail` returns 408 at the deadline. `return-partial` returns the results collected so far and marks the response as partial.
+     * `fail` returns 408 at the deadline. `return-partial` returns whatever finished in time.
      *
      * @param Behavior|value-of<Behavior> $behavior
      */

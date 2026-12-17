@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * URL patterns for the `network` output. Required when `formats.network` is `true`, and allowed only then.
+ * URL patterns for the `network` output. Required with `formats.network: true`.
  *
  * @phpstan-type NetworkParamsShape = array{urls: list<string>}
  */

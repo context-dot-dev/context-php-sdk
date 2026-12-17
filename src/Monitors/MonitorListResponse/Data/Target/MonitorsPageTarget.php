@@ -11,7 +11,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\Monitors\MonitorListResponse\Data\Target\MonitorsPageTarget\Action;
 
 /**
- * Watch one web page. `exact` detection reports any change to the visible text; `semantic` detection reports only confirmed changes that match `instructions`.
+ * Watch one web page. `exact` reports any text change; `semantic` reports only changes that match your `instructions`.
  *
  * @phpstan-import-type ActionVariants from \ContextDev\Monitors\MonitorListResponse\Data\Target\MonitorsPageTarget\Action
  * @phpstan-import-type ActionShape from \ContextDev\Monitors\MonitorListResponse\Data\Target\MonitorsPageTarget\Action
@@ -46,7 +46,7 @@ final class MonitorsPageTarget implements BaseModel
     public string $url;
 
     /**
-     * Browser actions to run in order after the page loads and before each capture. Requires a paid plan. Changing it resets the baseline.
+     * Browser actions to run, in order, before each check. Requires a paid plan. Changing it resets the baseline.
      *
      * @var list<ActionVariants>|null $actions
      */
@@ -54,7 +54,7 @@ final class MonitorsPageTarget implements BaseModel
     public ?array $actions;
 
     /**
-     * CSS selectors for regions to ignore, applied after `include_selectors`. Changing it resets the baseline.
+     * CSS selectors for the parts of the page to ignore. Changing it resets the baseline.
      *
      * @var list<string>|null $excludeSelectors
      */
@@ -62,7 +62,7 @@ final class MonitorsPageTarget implements BaseModel
     public ?array $excludeSelectors;
 
     /**
-     * CSS selectors for the regions to watch. Omit or leave empty to watch the main content. Changing it resets the baseline.
+     * CSS selectors for the parts of the page to watch. Defaults to the main content. Changing it resets the baseline.
      *
      * @var list<string>|null $includeSelectors
      */
@@ -70,13 +70,13 @@ final class MonitorsPageTarget implements BaseModel
     public ?array $includeSelectors;
 
     /**
-     * Plain-language description of the changes that matter. Requires `semantic` detection, which is selected when `change_detection` is omitted.
+     * Describe the changes you care about, in plain language. Uses `semantic` detection.
      */
     #[Optional]
     public ?string $instructions;
 
     /**
-     * Collapse whitespace before comparing text, so spacing-only edits are not reported.
+     * Ignore edits that only change spacing.
      */
     #[Optional('normalize_whitespace')]
     public ?bool $normalizeWhitespace;
@@ -155,7 +155,7 @@ final class MonitorsPageTarget implements BaseModel
     }
 
     /**
-     * Browser actions to run in order after the page loads and before each capture. Requires a paid plan. Changing it resets the baseline.
+     * Browser actions to run, in order, before each check. Requires a paid plan. Changing it resets the baseline.
      *
      * @param list<ActionShape>|null $actions
      */
@@ -168,7 +168,7 @@ final class MonitorsPageTarget implements BaseModel
     }
 
     /**
-     * CSS selectors for regions to ignore, applied after `include_selectors`. Changing it resets the baseline.
+     * CSS selectors for the parts of the page to ignore. Changing it resets the baseline.
      *
      * @param list<string> $excludeSelectors
      */
@@ -181,7 +181,7 @@ final class MonitorsPageTarget implements BaseModel
     }
 
     /**
-     * CSS selectors for the regions to watch. Omit or leave empty to watch the main content. Changing it resets the baseline.
+     * CSS selectors for the parts of the page to watch. Defaults to the main content. Changing it resets the baseline.
      *
      * @param list<string> $includeSelectors
      */
@@ -194,7 +194,7 @@ final class MonitorsPageTarget implements BaseModel
     }
 
     /**
-     * Plain-language description of the changes that matter. Requires `semantic` detection, which is selected when `change_detection` is omitted.
+     * Describe the changes you care about, in plain language. Uses `semantic` detection.
      */
     public function withInstructions(string $instructions): self
     {
@@ -205,7 +205,7 @@ final class MonitorsPageTarget implements BaseModel
     }
 
     /**
-     * Collapse whitespace before comparing text, so spacing-only edits are not reported.
+     * Ignore edits that only change spacing.
      */
     public function withNormalizeWhitespace(bool $normalizeWhitespace): self
     {

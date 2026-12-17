@@ -17,7 +17,7 @@ use ContextDev\RequestOptions;
 use ContextDev\ServiceContracts\ParseRawContract;
 
 /**
- * Convert uploaded files, such as PDFs and Office documents, into Markdown.
+ * Turn PDFs, Word, Excel, PowerPoint, and 40+ other file types into clean Markdown.
  *
  * @phpstan-import-type PdfShape from \ContextDev\Parse\ParseHandleParams\Pdf
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
@@ -33,7 +33,9 @@ final class ParseRawService implements ParseRawContract
     /**
      * @api
      *
-     * Convert a file to Markdown. Handles PDF, Word, Excel, PowerPoint, HTML, XML, CSV, JSON, YAML, source code, subtitles, images, and WARC archives. Send the raw bytes as the request body; set `ocr=true` to read scanned pages and images.
+     * Turn PDFs, Word, Excel, PowerPoint, images, and 40+ other file types into clean Markdown. Set `ocr=true` to read scanned pages and images.
+     *
+     * Send the raw file bytes as the request body.
      *
      * @param string|FileParam $body Body param
      * @param array{

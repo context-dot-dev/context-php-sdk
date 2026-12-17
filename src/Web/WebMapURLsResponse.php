@@ -71,7 +71,7 @@ final class WebMapURLsResponse implements BaseModel
     public ?KeyMetadata $keyMetadata;
 
     /**
-     * `true` when the deadline passed with `timeoutOpts.behavior` set to `return-partial`. Only results finished in time are included.
+     * `true` when time ran out with `return-partial`, so only the results that finished are included.
      */
     #[Optional]
     public ?bool $partial;
@@ -207,7 +207,7 @@ final class WebMapURLsResponse implements BaseModel
     }
 
     /**
-     * `true` when the deadline passed with `timeoutOpts.behavior` set to `return-partial`. Only results finished in time are included.
+     * `true` when time ran out with `return-partial`, so only the results that finished are included.
      */
     public function withPartial(bool $partial): self
     {

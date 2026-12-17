@@ -44,7 +44,7 @@ use ContextDev\RequestOptions;
 use ContextDev\ServiceContracts\MonitorsRawContract;
 
 /**
- * Watch websites on a schedule for exact or meaningful changes.
+ * Watch pages, sitemaps, searches, and site data, and get alerted when something changes.
  *
  * @phpstan-import-type TargetShape from \ContextDev\Monitors\MonitorCreateParams\Target
  * @phpstan-import-type ChangeDetectionShape from \ContextDev\Monitors\MonitorCreateParams\ChangeDetection
@@ -67,7 +67,9 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * Watch a web page, a sitemap, data extracted from a site, or web search results on a schedule, and get a webhook when something changes. Creating a monitor queues its baseline run right away.
+     * Get alerted when a page, a sitemap, search results, or data on a site changes. Check as often as every 10 minutes and get a webhook for every change.
+     *
+     * Pass `webhook` to get notified. The first run starts right away and records a baseline.
      *
      * @param array{
      *   name: string,
@@ -107,7 +109,7 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * Retrieve a monitor's configuration, status, and current baseline.
+     * See what a monitor is watching, whether it's healthy, and the baseline it compares against.
      *
      * @param string $monitorID ID of the monitor
      * @param RequestOpts|null $requestOptions
@@ -132,7 +134,9 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * Change a monitor's settings, or pause and resume it. Changing the target or change detection replaces the baseline and queues a new baseline run.
+     * Change what you watch, how often, or who gets alerted. Pause and resume any time.
+     *
+     * Changing the target or change detection replaces the baseline and queues a new baseline run.
      *
      * @param string $monitorID ID of the monitor
      * @param array{
@@ -174,7 +178,7 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * List your monitors, newest first. Search by name, URL, or instructions, and filter by status, target type, detection type, or tags.
+     * See everything you're watching, newest first. Search by name, URL, or instructions, and filter by status, type, or tag.
      *
      * @param array{
      *   changeDetectionType?: ChangeDetectionType|value-of<ChangeDetectionType>,
@@ -248,7 +252,9 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * List credits charged per monitor, highest first, from up to the 10,000 most recent runs in the time window. Pass `tag` to report on one group of monitors, such as a single customer's.
+     * See which monitors use the most credits. Filter by tag to split costs by customer, team, or project.
+     *
+     * Covers up to the 10,000 most recent runs in the time window.
      *
      * @param array{
      *   since?: \DateTimeInterface, tag?: string, until?: \DateTimeInterface
@@ -281,7 +287,7 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * Retrieve how many monitors your organization has and how many your plan allows.
+     * See how many monitors you have and how many your plan allows.
      *
      * @param RequestOpts|null $requestOptions
      *
@@ -304,7 +310,7 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * List detected changes across all your monitors, newest first. Filter by monitor, target type, detection type, tag, or time range.
+     * See every change across all your monitors in one feed, newest first. Filter by monitor, type, tag, or time.
      *
      * @param array{
      *   changeDetectionType?: MonitorListAccountChangesParams\ChangeDetectionType|value-of<MonitorListAccountChangesParams\ChangeDetectionType>,
@@ -351,7 +357,7 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * List runs across all your monitors, newest first.
+     * See every run across all your monitors in one feed, newest first.
      *
      * @param array{
      *   cursor?: string,
@@ -386,7 +392,7 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * List a monitor's detected changes, newest first. Each change includes its full diff and evidence.
+     * See every change a monitor has caught, newest first, with the full diff and evidence.
      *
      * @param string $monitorID ID of the monitor
      * @param array{
@@ -425,7 +431,7 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * List a monitor's runs, newest first.
+     * See every check a monitor has run, newest first, with its status, timing, and credits.
      *
      * @param string $monitorID ID of the monitor
      * @param array{
@@ -462,7 +468,7 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * Retrieve a detected change with its summary, diff, URLs, and evidence.
+     * See exactly what changed: a plain-language summary, the diff, the URLs, and the evidence behind it.
      *
      * @param string $changeID ID of the change
      * @param RequestOpts|null $requestOptions
@@ -487,7 +493,7 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * Retrieve a run's status, timing, credit charge, and webhook deliveries. If the run found a change, `change_id` points to it.
+     * See how a run went: status, timing, credits, webhook deliveries, and the change it found, if any.
      *
      * @param string $runID ID of the run
      * @param array{monitorID: string}|MonitorRetrieveRunParams $params
@@ -521,7 +527,7 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * Replace the monitor's webhook signing secret. The new secret signs every delivery attempt from now on, including retries.
+     * Replace a monitor's webhook signing secret. The new one signs every delivery from now on, including retries.
      *
      * @param string $monitorID ID of the monitor
      * @param RequestOpts|null $requestOptions
@@ -546,7 +552,9 @@ final class MonitorsRawService implements MonitorsRawContract
     /**
      * @api
      *
-     * Queue a run now without changing the monitor's schedule. Returns the run ID to poll. Paused monitors return `409`.
+     * Check for changes right now, without touching the schedule. Returns a run ID to poll.
+     *
+     * Paused monitors return `409`.
      *
      * @param string $monitorID ID of the monitor
      * @param RequestOpts|null $requestOptions

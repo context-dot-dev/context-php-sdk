@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Monitors\MonitorGetRunResponse;
 
 /**
- * Run status. `skipped` runs never executed; `skip_reason` says why.
+ * Run status. `skipped` runs never started; `skip_reason` says why.
  */
 enum Status: string
 {

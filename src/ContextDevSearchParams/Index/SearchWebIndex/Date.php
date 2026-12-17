@@ -24,7 +24,7 @@ final class Date implements BaseModel
     use SdkModel;
 
     /**
-     * Earliest publish date, inclusive, as an ISO 8601 date or date-time such as `2026-11-01`.
+     * Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or date-time.
      *
      * @var FromVariants|null $from
      */
@@ -32,7 +32,7 @@ final class Date implements BaseModel
     public string|\DateTimeInterface|null $from;
 
     /**
-     * Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone includes that whole day (UTC).
+     * Latest publish date, such as `2026-11-30`. A date alone includes that whole day (UTC).
      *
      * @var ToVariants|null $to
      */
@@ -65,7 +65,7 @@ final class Date implements BaseModel
     }
 
     /**
-     * Earliest publish date, inclusive, as an ISO 8601 date or date-time such as `2026-11-01`.
+     * Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or date-time.
      *
      * @param FromShape $from
      */
@@ -78,7 +78,7 @@ final class Date implements BaseModel
     }
 
     /**
-     * Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone includes that whole day (UTC).
+     * Latest publish date, such as `2026-11-30`. A date alone includes that whole day (UTC).
      *
      * @param ToShape $to
      */

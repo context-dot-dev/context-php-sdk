@@ -94,7 +94,7 @@ final class WebRawService implements WebRawContract
     /**
      * @api
      *
-     * Research a task across the live web and Context.dev's company and people data, and get the answer in the JSON shape you provide, with the URLs it used. `fast` (10 credits) suits short lookups; `ultra` (100 credits, the default) reads more sources for deeper research.
+     * Ask anything and get a researched answer in the exact JSON shape you want, with sources. Draws on the live web, 1 billion people, and 100 million companies.
      *
      * @param array{
      *   task: string,
@@ -134,7 +134,7 @@ final class WebRawService implements WebRawContract
     /**
      * @api
      *
-     * Find a company's direct competitors from its website and web search results. Each competitor comes with a confidence level and the search results behind it.
+     * Find a company's direct competitors in one call, each with a confidence level and the search results behind it.
      *
      * @param array{
      *   domain: string,
@@ -173,7 +173,7 @@ final class WebRawService implements WebRawContract
      *
      * @api
      *
-     * Extract a website's design system: colors, typography, spacing, shadows, button and card styles, and downloadable font files. Every component style includes ready-to-use CSS.
+     * Turn any website into a design system: colors, typography, spacing, shadows, buttons, cards, and font files, with ready-to-use CSS.
      *
      * @param array{
      *   colorScheme?: ColorScheme|value-of<ColorScheme>,
@@ -213,7 +213,9 @@ final class WebRawService implements WebRawContract
     /**
      * @api
      *
-     * Map up to 100,000 URLs on a domain, with titles, descriptions, keywords, and language when available. Filter with regex patterns, or rank by topic with `search` for 1 extra credit. Newly discovered URLs can lack metadata.
+     * Map up to 100,000 URLs on a site in one call, with titles, descriptions, keywords, and language. Filter by regex or rank by topic.
+     *
+     * Newly discovered URLs can lack metadata.
      *
      * @param array{
      *   domain: string,
@@ -262,9 +264,9 @@ final class WebRawService implements WebRawContract
     /**
      * @api
      *
-     * Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed fields, product data, highlights, or schema-matched JSON in one request. Choose the outputs in `formats`; each one succeeds or fails on its own. Add `formats.changes` to learn whether a page changed since your last scrape. Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
+     * Get HTML, Markdown, screenshots, images, bytes, and structured fields in one request. PDFs, DOCX, Excel, and 40+ other file types supported.
      *
-     * Basic Markdown and HTML scrapes also work without an API key, with rate limits. Other outputs and options need an API key.
+     * Basic HTML and Markdown scrapes work without an API key, with rate limits.
      *
      * @param array{
      *   url: string,
@@ -313,7 +315,7 @@ final class WebRawService implements WebRawContract
     /**
      * @api
      *
-     * Capture a screenshot of a website's home page, a page type such as pricing, or an exact URL. Returns the visible viewport, a scroll slice, or the full page.
+     * Screenshot any website: its home page, a page type such as pricing, or an exact URL. Capture the viewport, a slice, or the full page.
      *
      * @param array{
      *   clearPopups?: bool,
@@ -363,9 +365,9 @@ final class WebRawService implements WebRawContract
      *
      * @api
      *
-     * Search the web and get ranked results, with optional page Markdown or query-relevant passages for each one. Supports search operators and filters for domain, freshness, country, and language.
+     * Search the entire internet and get ranked results, with full-page Markdown or just the passages that match your query. Filter by domain, freshness, country, and language.
      *
-     * Basic searches also work without an API key, with rate limits. Markdown and highlights need an API key.
+     * Basic searches work without an API key, with rate limits. Markdown and highlights need an API key.
      *
      * @param array{
      *   query: string,
@@ -411,7 +413,7 @@ final class WebRawService implements WebRawContract
     /**
      * @api
      *
-     * Crawl up to 500 pages from a start URL and get each page back as Markdown with metadata. Control scope with depth limits, regex patterns, and subdomain rules. For larger crawls, use a batch.
+     * Give it one URL and get up to 500 pages back as clean Markdown. Control the crawl by depth, path, and subdomain. Need more? Batches crawl up to 100,000.
      *
      * @param array{
      *   url: string,

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Industry\IndustryRetrieveSicParams;
 
 /**
- * SIC dataset: `original_sic` (1987) or `latest_sec` (current SEC list).
+ * SIC list to use: `original_sic` (1987) or `latest_sec` (the current SEC list).
  */
 enum Type: string
 {

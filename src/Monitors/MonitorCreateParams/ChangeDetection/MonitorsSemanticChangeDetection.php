@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Report only changes that matter, judged against the target's `instructions` and, for extract targets, its `schema`.
+ * Report only the changes that matter, judged against your `instructions` and `schema`.
  *
  * @phpstan-type MonitorsSemanticChangeDetectionShape = array{
  *   type: 'semantic', confidenceThreshold?: float|null
@@ -30,7 +30,7 @@ final class MonitorsSemanticChangeDetection implements BaseModel
     public string $type = 'semantic';
 
     /**
-     * Minimum confidence a change needs to be reported. Higher values mean fewer, more certain alerts.
+     * Minimum confidence a change needs to be reported. Raise it for fewer, more certain alerts.
      */
     #[Optional('confidence_threshold')]
     public ?float $confidenceThreshold;
@@ -68,7 +68,7 @@ final class MonitorsSemanticChangeDetection implements BaseModel
     }
 
     /**
-     * Minimum confidence a change needs to be reported. Higher values mean fewer, more certain alerts.
+     * Minimum confidence a change needs to be reported. Raise it for fewer, more certain alerts.
      */
     public function withConfidenceThreshold(float $confidenceThreshold): self
     {

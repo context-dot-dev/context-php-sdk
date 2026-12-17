@@ -15,7 +15,7 @@ use ContextDev\Scholar\ScholarSearchResponse;
 use ContextDev\ServiceContracts\ScholarRawContract;
 
 /**
- * Search full-text academic papers from arXiv and Europe PMC.
+ * Search the full text of research papers from arXiv and Europe PMC.
  *
  * @phpstan-import-type FilterByShape from \ContextDev\Scholar\ScholarSearchParams\FilterBy
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
@@ -31,7 +31,7 @@ final class ScholarRawService implements ScholarRawContract
     /**
      * @api
      *
-     * Search the full text of papers from arXiv and Europe PMC by topic or question. Each result includes the matching passage and a direct link to the full text. Page through up to 250 matches, ranked by relevance or newest first.
+     * Search the full text of research papers from arXiv and Europe PMC. Get the passage that matches your question and a direct link to the full paper.
      *
      * @param array{
      *   query: string,

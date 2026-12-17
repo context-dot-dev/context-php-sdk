@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Your own HTTP proxy. The site is fetched only through it and skips the cache.
+ * Your own HTTP proxy. The site is fetched only through it, uncached.
  *
  * @phpstan-type CustomProxyShape = array{
  *   host: string, port: int, password?: string|null, username?: string|null

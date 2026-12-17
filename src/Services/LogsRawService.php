@@ -15,7 +15,7 @@ use ContextDev\RequestOptions;
 use ContextDev\ServiceContracts\LogsRawContract;
 
 /**
- * Inspect your organization's API requests, including retained inputs and responses.
+ * See what your organization sent, what came back, and what it cost.
  *
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
  */
@@ -30,7 +30,9 @@ final class LogsRawService implements LogsRawContract
     /**
      * @api
      *
-     * Retrieve a request's metadata, retained input, and response. A request that just finished can return 404 `NOT_FOUND` for a few seconds, so retry shortly.
+     * Open any request to see what you sent, what came back, how long it took, and what it cost.
+     *
+     * New requests take a few seconds to appear. If you get a 404 `NOT_FOUND` right after a request, retry shortly.
      *
      * @param string $requestID ID of the request, from its response's `request_id` or `X-Request-Id` header
      * @param RequestOpts|null $requestOptions
@@ -55,7 +57,7 @@ final class LogsRawService implements LogsRawContract
     /**
      * @api
      *
-     * List your organization's API requests, newest first. Filter by time, endpoint, API key, status, error code, tags, or text. Includes batch settlements and monitor runs.
+     * See your organization's API requests in one searchable feed, newest first. Filter by endpoint, key, status, error, tag, or text. Includes batches and monitor runs.
      *
      * @param array{
      *   errorCode?: string,

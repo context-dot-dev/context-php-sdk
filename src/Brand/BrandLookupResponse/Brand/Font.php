@@ -41,7 +41,7 @@ final class Font implements BaseModel
     public string $family;
 
     /**
-     * `google` for Google Fonts, `custom` for any other font file. `null` when the font has no file, such as a system font.
+     * `google` for Google Fonts, `custom` for other font files. `null` when there is no file, such as for a system font.
      *
      * @var value-of<Source>|null $source
      */
@@ -125,7 +125,7 @@ final class Font implements BaseModel
     }
 
     /**
-     * `google` for Google Fonts, `custom` for any other font file. `null` when the font has no file, such as a system font.
+     * `google` for Google Fonts, `custom` for other font files. `null` when there is no file, such as for a system font.
      *
      * @param Source|value-of<Source>|null $source
      */

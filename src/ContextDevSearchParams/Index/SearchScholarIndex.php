@@ -24,7 +24,7 @@ final class SearchScholarIndex implements BaseModel
     use SdkModel;
 
     /**
-     * Research papers. Queries up to 500 characters.
+     * Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results.
      *
      * @var 'scholar' $id
      */
@@ -38,7 +38,7 @@ final class SearchScholarIndex implements BaseModel
     public ?Date $date;
 
     /**
-     * `relevance` puts the closest matches first; `date_desc` puts the newest papers first, with undated papers last. Both orders apply to the top 250 matches.
+     * `relevance` puts the closest matches first. `date_desc` puts the newest first and undated papers last. Both cover the top 250 matches.
      *
      * @var value-of<Sort>|null $sort
      */
@@ -71,7 +71,7 @@ final class SearchScholarIndex implements BaseModel
     }
 
     /**
-     * Research papers. Queries up to 500 characters.
+     * Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results.
      *
      * @param 'scholar' $id
      */
@@ -97,7 +97,7 @@ final class SearchScholarIndex implements BaseModel
     }
 
     /**
-     * `relevance` puts the closest matches first; `date_desc` puts the newest papers first, with undated papers last. Both orders apply to the top 250 matches.
+     * `relevance` puts the closest matches first. `date_desc` puts the newest first and undated papers last. Both cover the top 250 matches.
      *
      * @param Sort|value-of<Sort> $sort
      */

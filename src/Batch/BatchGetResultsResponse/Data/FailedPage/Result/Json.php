@@ -49,7 +49,7 @@ final class Json implements BaseModel
     public ?string $errorCode;
 
     /**
-     * `true` when the page was too long to read in full, so values that appear only in the unread part may be missing.
+     * `true` when the page was too long to read in full, so some values may be missing.
      */
     #[Optional]
     public ?bool $isTruncated;
@@ -152,7 +152,7 @@ final class Json implements BaseModel
     }
 
     /**
-     * `true` when the page was too long to read in full, so values that appear only in the unread part may be missing.
+     * `true` when the page was too long to read in full, so some values may be missing.
      */
     public function withIsTruncated(bool $isTruncated): self
     {

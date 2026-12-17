@@ -39,7 +39,7 @@ final class ScrapedPage implements BaseModel
     public string $status = 'ok';
 
     /**
-     * Credits charged for this page, including OCR. Cached results are priced the same as in `POST /web/scrape`.
+     * Credits charged for this page, including OCR.
      */
     #[Required('credits_used')]
     public int $creditsUsed;
@@ -125,7 +125,7 @@ final class ScrapedPage implements BaseModel
     }
 
     /**
-     * Credits charged for this page, including OCR. Cached results are priced the same as in `POST /web/scrape`.
+     * Credits charged for this page, including OCR.
      */
     public function withCreditsUsed(int $creditsUsed): self
     {

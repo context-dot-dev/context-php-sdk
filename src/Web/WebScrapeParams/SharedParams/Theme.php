@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Web\WebScrapeParams\SharedParams;
 
 /**
- * Emulate a light or dark color scheme.
+ * View the page in light or dark mode.
  */
 enum Theme: string
 {

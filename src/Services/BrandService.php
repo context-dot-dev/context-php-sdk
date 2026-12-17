@@ -22,7 +22,7 @@ use ContextDev\RequestOptions;
 use ContextDev\ServiceContracts\BrandContract;
 
 /**
- * Get a brand's logos, colors, styleguide, company details, and social links, or find brands by name or domain.
+ * Get a company's logos, colors, fonts, website styles, and social links from a single identifier.
  *
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Brand\BrandRetrieveParams\TimeoutOpts
  * @phpstan-import-type MccShape from \ContextDev\Brand\BrandRetrieveParams\Mcc
@@ -52,26 +52,26 @@ final class BrandService implements BrandContract
      *
      * @api
      *
-     * Look up a brand by domain, company name, work email, stock ticker, page URL, or card transaction descriptor. Returns logos, colors, backdrops, description, industries, address, stock listing, and social links. A `by_direct_url` lookup reads only that page.
+     * Turn a domain, name, email, ticker, URL, or card transaction into a brand: logos, colors, backdrops, social links, and company details.
      *
      * @param string $domain Domain of the brand, such as `stripe.com`.
      * @param Type|value-of<Type> $type set to `by_transaction` to identify the merchant behind a transaction descriptor
      * @param string $name company name, such as `Apple Inc`
      * @param string $email Work email address, such as `jane@stripe.com`. The brand is looked up from its domain.
      * @param string $ticker stock ticker symbol, such as `AAPL`
-     * @param string $directURL Full `http` or `https` URL of the page to read, such as `https://stripe.com/enterprise`. Only this page is fetched.
+     * @param string $directURL Full `http` or `https` URL of the page to read, such as `https://stripe.com/enterprise`.
      * @param string $transactionInfo transaction descriptor from a card or bank statement, such as `SQ *COFFEE SHOP`
      * @param ForceLanguage|value-of<ForceLanguage>|null $forceLanguage translate the brand's `title`, `description`, and `slogan` into this language
-     * @param int $maxAgeMs Maximum age of cached brand data, in milliseconds. `0` always fetches fresh. Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are capped at 1 year.
-     * @param bool $maxSpeed skip slower enrichment steps for a faster, less detailed response
-     * @param list<string> $policies Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
-     * @param list<string> $tags Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
-     * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts request deadline and what to return when it passes
-     * @param Zdr|value-of<Zdr> $zdr `enabled` turns off request logs and traces and keeps request and response content out of usage logs. Brand data and hosted assets may still be stored. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+     * @param int $maxAgeMs Maximum age of cached brand data, in milliseconds. `0` always fetches fresh. Defaults to 90 days, capped at 1 year.
+     * @param bool $maxSpeed skip slower enrichment for a faster, less detailed response
+     * @param list<string> $policies IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
+     * @param list<string> $tags Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
+     * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts how long to wait, and what to return when time runs out
+     * @param Zdr|value-of<Zdr> $zdr `enabled` keeps this request out of logs and traces, and its content out of usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your organization, or returns 403 `ZDR_NOT_ENABLED`.
      * @param Country|value-of<Country> $country lowercase ISO 3166-1 alpha-2 country code, such as `us`
      * @param TickerExchange|value-of<TickerExchange> $tickerExchange stock exchange code, such as `NASDAQ` or `LSE`
      * @param string $city City where the transaction took place. Brands in this city are preferred.
-     * @param bool $highConfidenceOnly run extra verification so the returned brand matches the transaction with high confidence
+     * @param bool $highConfidenceOnly run extra checks so you only get a brand that matches with high confidence
      * @param MccShape $mcc Merchant Category Code (MCC) from the transaction. Helps identify the type of business.
      * @param PhoneShape $phone Merchant phone number from the transaction. Helps confirm the match.
      * @param RequestOpts|null $requestOptions
@@ -135,26 +135,26 @@ final class BrandService implements BrandContract
     /**
      * @api
      *
-     * Look up a brand by domain, company name, work email, stock ticker, page URL, or card transaction descriptor. Returns logos, colors, fonts, backdrops, description, industries, address, stock listing, and social links, plus the website's styleguide: typography, spacing, shadows, and button and card styles. A `by_direct_url` lookup reads only that page.
+     * Turn a domain, name, email, ticker, URL, or card transaction into a complete brand: logos, colors, fonts, website styles, social links, and company details.
      *
      * @param string $domain Domain of the brand, such as `stripe.com`.
      * @param \ContextDev\Brand\BrandLookupParams\Type|value-of<\ContextDev\Brand\BrandLookupParams\Type> $type set to `by_transaction` to identify the merchant behind a transaction descriptor
      * @param string $name company name, such as `Apple Inc`
      * @param string $email Work email address, such as `jane@stripe.com`. The brand is looked up from its domain.
      * @param string $ticker stock ticker symbol, such as `AAPL`
-     * @param string $directURL Full `http` or `https` URL of the page to read, such as `https://stripe.com/enterprise`. Only this page is fetched.
+     * @param string $directURL Full `http` or `https` URL of the page to read, such as `https://stripe.com/enterprise`.
      * @param string $transactionInfo transaction descriptor from a card or bank statement, such as `SQ *COFFEE SHOP`
      * @param \ContextDev\Brand\BrandLookupParams\ForceLanguage|value-of<\ContextDev\Brand\BrandLookupParams\ForceLanguage>|null $forceLanguage translate the brand's `title`, `description`, and `slogan` into this language
-     * @param int $maxAgeMs Maximum age of cached brand data, in milliseconds. `0` always fetches fresh. Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are capped at 1 year.
-     * @param bool $maxSpeed skip slower enrichment steps for a faster, less detailed response
-     * @param list<string> $policies Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
-     * @param list<string> $tags Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
-     * @param \ContextDev\Brand\BrandLookupParams\TimeoutOpts|TimeoutOptsShape1 $timeoutOpts request deadline and what to return when it passes
-     * @param \ContextDev\Brand\BrandLookupParams\Zdr|value-of<\ContextDev\Brand\BrandLookupParams\Zdr> $zdr `enabled` turns off request logs and traces and keeps request and response content out of usage logs. Brand data and hosted assets may still be stored. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+     * @param int $maxAgeMs Maximum age of cached brand data, in milliseconds. `0` always fetches fresh. Defaults to 90 days, capped at 1 year.
+     * @param bool $maxSpeed skip slower enrichment for a faster, less detailed response
+     * @param list<string> $policies IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
+     * @param list<string> $tags Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
+     * @param \ContextDev\Brand\BrandLookupParams\TimeoutOpts|TimeoutOptsShape1 $timeoutOpts how long to wait, and what to return when time runs out
+     * @param \ContextDev\Brand\BrandLookupParams\Zdr|value-of<\ContextDev\Brand\BrandLookupParams\Zdr> $zdr `enabled` keeps this request out of logs and traces, and its content out of usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your organization, or returns 403 `ZDR_NOT_ENABLED`.
      * @param \ContextDev\Brand\BrandLookupParams\Country|value-of<\ContextDev\Brand\BrandLookupParams\Country> $country lowercase ISO 3166-1 alpha-2 country code, such as `us`
      * @param \ContextDev\Brand\BrandLookupParams\TickerExchange|value-of<\ContextDev\Brand\BrandLookupParams\TickerExchange> $tickerExchange stock exchange code, such as `NASDAQ` or `LSE`
      * @param string $city City where the transaction took place. Brands in this city are preferred.
-     * @param bool $highConfidenceOnly run extra verification so the returned brand matches the transaction with high confidence
+     * @param bool $highConfidenceOnly run extra checks so you only get a brand that matches with high confidence
      * @param MccShape1 $mcc Merchant Category Code (MCC) from the transaction. Helps identify the type of business.
      * @param PhoneShape1 $phone Merchant phone number from the transaction. Helps confirm the match.
      * @param RequestOpts|null $requestOptions
@@ -218,15 +218,17 @@ final class BrandService implements BrandContract
     /**
      * @api
      *
-     * Autocomplete brand names and domains as a user types, with up to 10 brands ranked by popularity and a ready-to-use logo URL for each. Filter by country and primary language. Pass a returned `domain` to `POST /brand` for the full brand profile.
+     * Add brand autocomplete to any search box. Get up to 10 brands as your user types, ranked by popularity, each with a ready-to-use logo.
      *
-     * @param string $query Search term, matched against the fields in `queryBy`, such as `nike`, `nike.com`, or `nik`.
-     * @param bool $autocomplete Match the search term as a prefix, so `nik` matches Nike while the user is still typing. Set to `false` to match whole words only.
+     * Pass a result's `domain` to `POST /brand` for the complete brand.
+     *
+     * @param string $query Text the user has typed so far, such as `stri`, `stripe`, or `stripe.com`.
+     * @param bool $autocomplete Match as the user types, so `stri` finds Stripe. Set to `false` to match whole words only.
      * @param \ContextDev\Brand\BrandSearchParams\Country|value-of<\ContextDev\Brand\BrandSearchParams\Country> $country only return brands in this country, as an uppercase ISO 3166-1 alpha-2 code such as `US` or `GB`
      * @param Language|value-of<Language> $language only return brands with this primary language, such as `english` or `french`
-     * @param list<QueryBy|value-of<QueryBy>> $queryBy Fields to match the search term against: `name`, `domain`, or both. Send a comma-separated list or repeat the parameter.
-     * @param list<string> $tags Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
-     * @param int $typoTolerance Maximum number of typos to tolerate when matching. `0` requires exact spelling.
+     * @param list<QueryBy|value-of<QueryBy>> $queryBy fields to search: `name`, `domain`, or both, as a comma-separated list
+     * @param list<string> $tags Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
+     * @param int $typoTolerance How many typos to allow. `0` requires exact spelling.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

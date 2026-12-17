@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Retrieve a run's status, timing, credit charge, and webhook deliveries. If the run found a change, `change_id` points to it.
+ * See how a run went: status, timing, credits, webhook deliveries, and the change it found, if any.
  *
  * @see ContextDev\Services\MonitorsService::retrieveRun()
  *

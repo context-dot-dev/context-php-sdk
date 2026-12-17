@@ -21,7 +21,7 @@ final class Pdf implements BaseModel
     use SdkModel;
 
     /**
-     * Last page to parse. Defaults to the last page. Must be at least `start`.
+     * Last page to parse. Defaults to the end of the document.
      */
     #[Optional]
     public ?int $end;
@@ -33,7 +33,7 @@ final class Pdf implements BaseModel
     public ?bool $ocr;
 
     /**
-     * Parse PDF pages. When `false`, PDFs are left out of the results and not counted as failures.
+     * Parse PDFs. When `false`, PDFs are left out of the results and don't count as failures.
      */
     #[Optional]
     public ?bool $shouldParse;
@@ -71,7 +71,7 @@ final class Pdf implements BaseModel
     }
 
     /**
-     * Last page to parse. Defaults to the last page. Must be at least `start`.
+     * Last page to parse. Defaults to the end of the document.
      */
     public function withEnd(int $end): self
     {
@@ -93,7 +93,7 @@ final class Pdf implements BaseModel
     }
 
     /**
-     * Parse PDF pages. When `false`, PDFs are left out of the results and not counted as failures.
+     * Parse PDFs. When `false`, PDFs are left out of the results and don't count as failures.
      */
     public function withShouldParse(bool $shouldParse): self
     {

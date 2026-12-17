@@ -19,7 +19,7 @@ final class Source implements BaseModel
     use SdkModel;
 
     /**
-     * Whether the article came directly from the publisher's own feed rather than through an aggregator.
+     * Whether the article came straight from the publisher's own feed instead of an aggregator.
      */
     #[Required]
     public bool $direct;
@@ -75,7 +75,7 @@ final class Source implements BaseModel
     }
 
     /**
-     * Whether the article came directly from the publisher's own feed rather than through an aggregator.
+     * Whether the article came straight from the publisher's own feed instead of an aggregator.
      */
     public function withDirect(bool $direct): self
     {

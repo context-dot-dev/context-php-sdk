@@ -15,7 +15,7 @@ use ContextDev\Monitors\MonitorListParams\Status;
 use ContextDev\Monitors\MonitorListParams\TargetType;
 
 /**
- * List your monitors, newest first. Search by name, URL, or instructions, and filter by status, target type, detection type, or tags.
+ * See everything you're watching, newest first. Search by name, URL, or instructions, and filter by status, type, or tag.
  *
  * @see ContextDev\Services\MonitorsService::list()
  *
@@ -64,7 +64,7 @@ final class MonitorListParams implements BaseModel
     public ?string $q;
 
     /**
-     * Comma-separated fields to search with `q`. Defaults to all fields. For search targets, `url` matches the target's `query`.
+     * Comma-separated fields to search with `q`. Defaults to all. For search monitors, `url` matches the query.
      *
      * @var list<value-of<SearchBy>>|null $searchBy
      */
@@ -72,7 +72,7 @@ final class MonitorListParams implements BaseModel
     public ?array $searchBy;
 
     /**
-     * How `q` matches. `prefix` matches the start of words and tolerates one typo, for search as you type; `exact` matches whole words only. Defaults to `prefix`.
+     * How `q` matches. `prefix` (default) matches the start of words and allows one typo. `exact` matches whole words.
      *
      * @var value-of<SearchType>|null $searchType
      */
@@ -194,7 +194,7 @@ final class MonitorListParams implements BaseModel
     }
 
     /**
-     * Comma-separated fields to search with `q`. Defaults to all fields. For search targets, `url` matches the target's `query`.
+     * Comma-separated fields to search with `q`. Defaults to all. For search monitors, `url` matches the query.
      *
      * @param list<SearchBy|value-of<SearchBy>>|null $searchBy
      */
@@ -207,7 +207,7 @@ final class MonitorListParams implements BaseModel
     }
 
     /**
-     * How `q` matches. `prefix` matches the start of words and tolerates one typo, for search as you type; `exact` matches whole words only. Defaults to `prefix`.
+     * How `q` matches. `prefix` (default) matches the start of words and allows one typo. `exact` matches whole words.
      *
      * @param SearchType|value-of<SearchType> $searchType
      */

@@ -70,7 +70,7 @@ final class Data implements BaseModel
     use SdkModel;
 
     /**
-     * Outputs to return. Set at least one to `true`.
+     * Outputs to return. Turn on as many as you need in one request.
      */
     #[Required]
     public Formats $formats;
@@ -84,49 +84,49 @@ final class Data implements BaseModel
     public StartURL|Sitemap $source;
 
     /**
-     * Options for the `changes` output. Requires `formats.changes: true`.
+     * Options for the `changes` output. Use with `formats.changes: true`.
      */
     #[Optional]
     public ?ChangesParams $changesParams;
 
     /**
-     * Query for the `highlights` output. Required when `formats.highlights` is `true`, and allowed only then.
+     * Query for the `highlights` output. Required with `formats.highlights: true`.
      */
     #[Optional]
     public ?HighlightsParams $highlightsParams;
 
     /**
-     * Options for the `images` output. Requires `formats.images: true`.
+     * Options for the `images` output. Use with `formats.images: true`.
      */
     #[Optional]
     public ?ImageParams $imageParams;
 
     /**
-     * Schema and instructions for the `json` output. Required when `formats.json` is `true`, and allowed only then.
+     * Schema and instructions for the `json` output. Required with `formats.json: true`.
      */
     #[Optional]
     public ?JsonParams $jsonParams;
 
     /**
-     * Options for the `markdown` output. Requires `formats.markdown: true`.
+     * Options for the `markdown` output. Use with `formats.markdown: true`.
      */
     #[Optional]
     public ?MarkdownParams $markdownParams;
 
     /**
-     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 3 days.
      */
     #[Optional]
     public ?int $maxAgeMs;
 
     /**
-     * URL patterns for the `network` output. Required when `formats.network` is `true`, and allowed only then.
+     * URL patterns for the `network` output. Required with `formats.network: true`.
      */
     #[Optional]
     public ?NetworkParams $networkParams;
 
     /**
-     * Custom rules or a prebuilt parser for the `parsed` output. Required when `formats.parse` is `true`, and allowed only then.
+     * Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with `formats.parse: true`.
      *
      * @var ParseParamsVariants|null $parseParams
      */
@@ -134,25 +134,25 @@ final class Data implements BaseModel
     public UnionMember0|UnionMember1|null $parseParams;
 
     /**
-     * Options for the `product` output. Requires `formats.product: true`.
+     * Options for the `product` output. Use with `formats.product: true`.
      */
     #[Optional]
     public ?ProductParams $productParams;
 
     /**
-     * Options for the `screenshot` output. Requires `formats.screenshot: true`.
+     * Options for the `screenshot` output. Use with `formats.screenshot: true`.
      */
     #[Optional]
     public ?ScreenshotParams $screenshotParams;
 
     /**
-     * Browser and content settings shared by all outputs.
+     * Browser and content settings for every output.
      */
     #[Optional]
     public ?SharedParams $sharedParams;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -166,7 +166,7 @@ final class Data implements BaseModel
     public ?TimeoutOpts $timeoutOpts;
 
     /**
-     * Zero data retention is not available for batches, because batches store their results. Sending `enabled` returns `ZDR_NOT_SUPPORTED`.
+     * Not available for batches, because batches store their results. `enabled` returns `ZDR_NOT_SUPPORTED`.
      *
      * @var value-of<Zdr>|null $zdr
      */
@@ -255,7 +255,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Outputs to return. Set at least one to `true`.
+     * Outputs to return. Turn on as many as you need in one request.
      *
      * @param Formats|FormatsShape $formats
      */
@@ -281,7 +281,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Options for the `changes` output. Requires `formats.changes: true`.
+     * Options for the `changes` output. Use with `formats.changes: true`.
      *
      * @param ChangesParams|ChangesParamsShape $changesParams
      */
@@ -294,7 +294,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Query for the `highlights` output. Required when `formats.highlights` is `true`, and allowed only then.
+     * Query for the `highlights` output. Required with `formats.highlights: true`.
      *
      * @param HighlightsParams|HighlightsParamsShape $highlightsParams
      */
@@ -308,7 +308,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Options for the `images` output. Requires `formats.images: true`.
+     * Options for the `images` output. Use with `formats.images: true`.
      *
      * @param ImageParams|ImageParamsShape $imageParams
      */
@@ -321,7 +321,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Schema and instructions for the `json` output. Required when `formats.json` is `true`, and allowed only then.
+     * Schema and instructions for the `json` output. Required with `formats.json: true`.
      *
      * @param JsonParams|JsonParamsShape $jsonParams
      */
@@ -334,7 +334,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Options for the `markdown` output. Requires `formats.markdown: true`.
+     * Options for the `markdown` output. Use with `formats.markdown: true`.
      *
      * @param MarkdownParams|MarkdownParamsShape $markdownParams
      */
@@ -348,7 +348,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 3 days.
      */
     public function withMaxAgeMs(int $maxAgeMs): self
     {
@@ -359,7 +359,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * URL patterns for the `network` output. Required when `formats.network` is `true`, and allowed only then.
+     * URL patterns for the `network` output. Required with `formats.network: true`.
      *
      * @param NetworkParams|NetworkParamsShape $networkParams
      */
@@ -372,7 +372,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Custom rules or a prebuilt parser for the `parsed` output. Required when `formats.parse` is `true`, and allowed only then.
+     * Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with `formats.parse: true`.
      *
      * @param ParseParamsShape $parseParams
      */
@@ -386,7 +386,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Options for the `product` output. Requires `formats.product: true`.
+     * Options for the `product` output. Use with `formats.product: true`.
      *
      * @param ProductParams|ProductParamsShape $productParams
      */
@@ -399,7 +399,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Options for the `screenshot` output. Requires `formats.screenshot: true`.
+     * Options for the `screenshot` output. Use with `formats.screenshot: true`.
      *
      * @param ScreenshotParams|ScreenshotParamsShape $screenshotParams
      */
@@ -413,7 +413,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Browser and content settings shared by all outputs.
+     * Browser and content settings for every output.
      *
      * @param SharedParams|SharedParamsShape $sharedParams
      */
@@ -426,7 +426,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */
@@ -452,7 +452,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Zero data retention is not available for batches, because batches store their results. Sending `enabled` returns `ZDR_NOT_SUPPORTED`.
+     * Not available for batches, because batches store their results. `enabled` returns `ZDR_NOT_SUPPORTED`.
      *
      * @param Zdr|value-of<Zdr> $zdr
      */

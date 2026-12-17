@@ -24,7 +24,7 @@ use ContextDev\RequestOptions;
 use ContextDev\ServiceContracts\BatchRawContract;
 
 /**
- * Scrape up to 100,000 URLs or crawl a site asynchronously.
+ * Scrape up to 100,000 URLs or crawl a whole site in one request.
  *
  * @phpstan-import-type TagsShape from \ContextDev\Batch\BatchListParams\Tags
  * @phpstan-import-type InputShape from \ContextDev\Batch\BatchSubmitParams\Input
@@ -42,7 +42,7 @@ final class BatchRawService implements BatchRawContract
     /**
      * @api
      *
-     * Retrieve a batch's status, progress, and credit usage, plus links to download its results once it finishes. Result files are deleted 180 days after the batch finishes.
+     * Track a batch as it runs: pages done, credits used, and download links when it finishes. Results are kept for 180 days.
      *
      * @param string $batchID ID of the batch
      * @param RequestOpts|null $requestOptions
@@ -67,7 +67,7 @@ final class BatchRawService implements BatchRawContract
     /**
      * @api
      *
-     * List your batches, newest first. Filter by status or tags, or search by batch ID, crawl source, or tag.
+     * See every batch you've run, newest first. Filter by status or tag, or search by ID, start URL, or domain.
      *
      * @param array{
      *   cursor?: string,
@@ -133,7 +133,7 @@ final class BatchRawService implements BatchRawContract
     /**
      * @api
      *
-     * Stop a batch from starting new pages. Pages already in progress finish, then the batch becomes `cancelled` and unused credits are refunded.
+     * Stop a batch and get your unused credits back. Pages already in progress finish first.
      *
      * @param string $batchID ID of the batch
      * @param RequestOpts|null $requestOptions
@@ -158,7 +158,7 @@ final class BatchRawService implements BatchRawContract
     /**
      * @api
      *
-     * Page through a finished batch's results as JSON. Each record's `result` has the same outputs and per-format errors as `POST /web/scrape`. Results are kept for 180 days after the batch finishes.
+     * Read a finished batch's results as JSON, page by page, in the same shape as `POST /web/scrape`. Results are kept for 180 days.
      *
      * @param string $batchID ID of the batch
      * @param array{cursor?: string, limit?: int}|BatchGetResultsParams $params
@@ -191,7 +191,9 @@ final class BatchRawService implements BatchRawContract
     /**
      * @api
      *
-     * Scrape up to 100,000 URLs, or crawl a site, asynchronously with every Scrape Anything format and option from `POST /web/scrape`. Poll `GET /batch/{batch_id}` or pass `webhook` to be notified when the batch finishes. URLs and credits are checked after the batch is accepted, so a batch that fails those checks ends as `failed` with a `failure` code instead of returning an error.
+     * Scrape up to 100,000 URLs or crawl a whole site in one request, with every Scrape Anything format. Get a webhook when it's done.
+     *
+     * Pass `webhook` to get notified, or track progress with `GET /batch/{batch_id}`. URLs and credits are checked after the batch is accepted, so a batch that fails those checks ends as `failed` with a `failure` code.
      *
      * @param array{
      *   input: InputShape,

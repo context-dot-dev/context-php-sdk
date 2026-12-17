@@ -11,7 +11,7 @@ use ContextDev\Web\WebScrapeParams\MarkdownParams\InlineImages;
 use ContextDev\Web\WebScrapeParams\MarkdownParams\SourcePreference;
 
 /**
- * Options for the `markdown` output. Requires `formats.markdown: true`.
+ * Options for the `markdown` output. Use with `formats.markdown: true`.
  *
  * @phpstan-type MarkdownParamsShape = array{
  *   includeImages?: bool|null,
@@ -38,7 +38,7 @@ final class MarkdownParams implements BaseModel
     public ?bool $includeLinks;
 
     /**
-     * How to write base64 images when `includeImages` is `true`: `placeholder` shortens the data, `preserve` keeps it in full (`html-conversion` only).
+     * How to write base64 images: `placeholder` shortens them, `preserve` keeps them in full. Needs `includeImages` (`html-conversion` only).
      *
      * @var value-of<InlineImages>|null $inlineImages
      */
@@ -46,7 +46,7 @@ final class MarkdownParams implements BaseModel
     public ?string $inlineImages;
 
     /**
-     * Markdown sources in order of preference: `html-conversion` converts the page HTML, `markdown-direct` uses Markdown the site publishes.
+     * Where to get the Markdown, in order of preference. `html-conversion` converts the page; `markdown-direct` uses Markdown the site publishes.
      *
      * @var list<value-of<SourcePreference>>|null $sourcePreference
      */
@@ -105,7 +105,7 @@ final class MarkdownParams implements BaseModel
     }
 
     /**
-     * How to write base64 images when `includeImages` is `true`: `placeholder` shortens the data, `preserve` keeps it in full (`html-conversion` only).
+     * How to write base64 images: `placeholder` shortens them, `preserve` keeps them in full. Needs `includeImages` (`html-conversion` only).
      *
      * @param InlineImages|value-of<InlineImages> $inlineImages
      */
@@ -118,7 +118,7 @@ final class MarkdownParams implements BaseModel
     }
 
     /**
-     * Markdown sources in order of preference: `html-conversion` converts the page HTML, `markdown-direct` uses Markdown the site publishes.
+     * Where to get the Markdown, in order of preference. `html-conversion` converts the page; `markdown-direct` uses Markdown the site publishes.
      *
      * @param list<SourcePreference|value-of<SourcePreference>> $sourcePreference
      */

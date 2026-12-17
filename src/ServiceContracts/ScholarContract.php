@@ -19,12 +19,12 @@ interface ScholarContract
     /**
      * @api
      *
-     * @param string $query Topic or question to search for. Append one `arxiv:`, `pmcid:`, `pmid:`, or `doi:` ID to search within that paper, such as `protein folding pmid:34265844`, or send the ID on its own.
+     * @param string $query Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:` ID to search inside one paper, such as `protein folding pmid:34265844`, or send just the ID.
      * @param string|null $cursor Cursor from the previous page's `next_cursor`. Omit for the first page.
      * @param FilterBy|FilterByShape $filterBy filter by publication date
      * @param int $limit maximum number of papers to return per page
-     * @param Sort|value-of<Sort> $sort `relevance` puts the closest matches first; `date_desc` puts the newest papers first, with undated papers last. Both orders apply to the top 250 matches.
-     * @param list<string> $tags Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * @param Sort|value-of<Sort> $sort `relevance` puts the closest matches first. `date_desc` puts the newest first and undated papers last. Both cover the top 250 matches.
+     * @param list<string> $tags Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

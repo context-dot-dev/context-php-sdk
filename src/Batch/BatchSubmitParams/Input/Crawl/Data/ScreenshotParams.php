@@ -14,7 +14,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Options for the `screenshot` output. Requires `formats.screenshot: true`.
+ * Options for the `screenshot` output. Use with `formats.screenshot: true`.
  *
  * @phpstan-import-type AreaVariants from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ScreenshotParams\Area
  * @phpstan-import-type AreaShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ScreenshotParams\Area

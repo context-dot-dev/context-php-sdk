@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Query for the `highlights` output. Required when `formats.highlights` is `true`, and allowed only then.
+ * Query for the `highlights` output. Required with `formats.highlights: true`.
  *
  * @phpstan-type HighlightsParamsShape = array{
  *   query: string, maxCharacters?: int|null

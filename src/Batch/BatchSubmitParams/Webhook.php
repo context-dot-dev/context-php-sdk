@@ -11,7 +11,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\Webhooks\RetryConfig;
 
 /**
- * Webhook to notify when the batch finishes. Omit `retry` for a single attempt, or pass `retry: {}` for the default retry schedule.
+ * Webhook to notify when the batch finishes. Pass `retry: {}` for automatic retries, or omit `retry` for a single attempt.
  *
  * @phpstan-import-type RetryConfigShape from \ContextDev\Webhooks\RetryConfig
  *

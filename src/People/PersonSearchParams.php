@@ -17,7 +17,9 @@ use ContextDev\People\PersonSearchParams\Type;
 use ContextDev\People\PersonSearchParams\Zdr;
 
 /**
- * Find people from a plain-language description, such as `VPs of sales at solar companies in California` (`semantic`, the default), or from exact filters such as titles, location and years of experience (`explicit`). Each result includes the current role and employer, location, years of experience, skills, schools, and public profile URLs. Pages with no matches are free.
+ * Search 1 billion people in plain language, such as `VPs of sales at solar companies in California`, or with exact filters. Get their role, employer, skills, and profiles.
+ *
+ * Pages with no matches are free.
  *
  * @see ContextDev\Services\PeopleService::search()
  *
@@ -51,25 +53,25 @@ final class PersonSearchParams implements BaseModel
     use SdkParams;
 
     /**
-     * Plain-language description of the people to find. Up to 500 characters in `fast` mode and 5000 in `ultra` mode.
+     * Describe the people you want, in plain language. Up to 500 characters in `fast` mode and 5000 in `ultra` mode.
      */
     #[Required]
     public string $query;
 
     /**
-     * Cursor from the previous page's `next_cursor`. Omit for the first page. Send the same filters with it.
+     * `next_cursor` from the previous page. Keep the same filters.
      */
     #[Optional]
     public ?string $cursor;
 
     /**
-     * Constraints every result must match, in addition to `query`.
+     * Filters every result must match.
      */
     #[Optional]
     public ?Filters $filters;
 
     /**
-     * `fast` matches people on basic criteria such as role, location, or background; `ultra` runs a deeper search, checks every candidate against each criterion in your query, and adds a `match` score. Complex `ultra` searches can take up to 30 seconds, so set your client timeout to match.
+     * `fast` (10 credits) matches role, location, and background. `ultra` (50 credits) checks every person against each part of your query and adds a `match` score. It can take up to 30 seconds, so set your client timeout to match.
      *
      * @var value-of<Mode>|null $mode
      */
@@ -77,7 +79,7 @@ final class PersonSearchParams implements BaseModel
     public ?string $mode;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -165,7 +167,7 @@ final class PersonSearchParams implements BaseModel
     public ?array $skills;
 
     /**
-     * Current job titles; a title matches when it contains every word of any one entry (`vp sales` matches `VP of Sales, EMEA`).
+     * Current job titles. A title matches when it contains every word of an entry, so `vp sales` matches `VP of Sales, EMEA`.
      *
      * @var list<string>|null $titles
      */
@@ -269,7 +271,7 @@ final class PersonSearchParams implements BaseModel
     }
 
     /**
-     * Plain-language description of the people to find. Up to 500 characters in `fast` mode and 5000 in `ultra` mode.
+     * Describe the people you want, in plain language. Up to 500 characters in `fast` mode and 5000 in `ultra` mode.
      */
     public function withQuery(string $query): self
     {
@@ -280,7 +282,7 @@ final class PersonSearchParams implements BaseModel
     }
 
     /**
-     * Cursor from the previous page's `next_cursor`. Omit for the first page. Send the same filters with it.
+     * `next_cursor` from the previous page. Keep the same filters.
      */
     public function withCursor(string $cursor): self
     {
@@ -291,7 +293,7 @@ final class PersonSearchParams implements BaseModel
     }
 
     /**
-     * Constraints every result must match, in addition to `query`.
+     * Filters every result must match.
      *
      * @param Filters|FiltersShape $filters
      */
@@ -304,7 +306,7 @@ final class PersonSearchParams implements BaseModel
     }
 
     /**
-     * `fast` matches people on basic criteria such as role, location, or background; `ultra` runs a deeper search, checks every candidate against each criterion in your query, and adds a `match` score. Complex `ultra` searches can take up to 30 seconds, so set your client timeout to match.
+     * `fast` (10 credits) matches role, location, and background. `ultra` (50 credits) checks every person against each part of your query and adds a `match` score. It can take up to 30 seconds, so set your client timeout to match.
      *
      * @param Mode|value-of<Mode> $mode
      */
@@ -317,7 +319,7 @@ final class PersonSearchParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */
@@ -461,7 +463,7 @@ final class PersonSearchParams implements BaseModel
     }
 
     /**
-     * Current job titles; a title matches when it contains every word of any one entry (`vp sales` matches `VP of Sales, EMEA`).
+     * Current job titles. A title matches when it contains every word of an entry, so `vp sales` matches `VP of Sales, EMEA`.
      *
      * @param list<string> $titles
      */

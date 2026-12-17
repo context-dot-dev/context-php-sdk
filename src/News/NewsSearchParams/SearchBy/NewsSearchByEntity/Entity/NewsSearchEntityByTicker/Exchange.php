@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\News\NewsSearchParams\SearchBy\NewsSearchByEntity\Entity\NewsSearchEntityByTicker;
 
 /**
- * Exchange the ticker trades on. Use it when the same ticker is listed on more than one exchange.
+ * Exchange the ticker trades on. Use it when a ticker is listed on more than one.
  */
 enum Exchange: string
 {

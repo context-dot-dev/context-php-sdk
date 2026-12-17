@@ -30,7 +30,7 @@ final class ActionsApplied implements BaseModel
     public string $instruction;
 
     /**
-     * `applied`: the requested page state was visibly verified. `failed`: it was not verified. `skipped`: it was not attempted.
+     * `applied` when the result was confirmed on the page, `failed` when it wasn't, and `skipped` when the action never ran.
      *
      * @var value-of<Status> $status
      */
@@ -38,7 +38,7 @@ final class ActionsApplied implements BaseModel
     public string $status;
 
     /**
-     * Visible page evidence used to verify an applied action.
+     * What on the page confirmed the action worked.
      */
     #[Optional]
     public ?string $completionEvidence;
@@ -113,7 +113,7 @@ final class ActionsApplied implements BaseModel
     }
 
     /**
-     * `applied`: the requested page state was visibly verified. `failed`: it was not verified. `skipped`: it was not attempted.
+     * `applied` when the result was confirmed on the page, `failed` when it wasn't, and `skipped` when the action never ran.
      *
      * @param Status|value-of<Status> $status
      */
@@ -126,7 +126,7 @@ final class ActionsApplied implements BaseModel
     }
 
     /**
-     * Visible page evidence used to verify an applied action.
+     * What on the page confirmed the action worked.
      */
     public function withCompletionEvidence(string $completionEvidence): self
     {

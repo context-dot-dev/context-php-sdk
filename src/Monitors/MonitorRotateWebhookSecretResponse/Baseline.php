@@ -13,7 +13,7 @@ use ContextDev\Monitors\MonitorRotateWebhookSecretResponse\Baseline\MonitorsSear
 use ContextDev\Monitors\MonitorRotateWebhookSecretResponse\Baseline\MonitorsSitemapBaseline;
 
 /**
- * What the next run compares against. Returned only by `GET /monitors/{monitor_id}`; `null` until the first capture finishes or after the target changes.
+ * What the next run compares against. Returned only by `GET /monitors/{monitor_id}`. `null` until the first capture, or after the target changes.
  *
  * @phpstan-import-type MonitorsPageBaselineShape from \ContextDev\Monitors\MonitorRotateWebhookSecretResponse\Baseline\MonitorsPageBaseline
  * @phpstan-import-type MonitorsSitemapBaselineShape from \ContextDev\Monitors\MonitorRotateWebhookSecretResponse\Baseline\MonitorsSitemapBaseline

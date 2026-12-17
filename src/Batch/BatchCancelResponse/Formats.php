@@ -31,13 +31,13 @@ final class Formats implements BaseModel
     use SdkModel;
 
     /**
-     * Return the original HTTP response body.
+     * Return the original file or response body, untouched.
      */
     #[Optional]
     public ?bool $bytes;
 
     /**
-     * Report whether the page changed since your last scrape of this URL with the same content options. Always reads the live page, so `maxAgeMs` is ignored. Not available with ZDR.
+     * Report whether the page changed since your last scrape. Always reads the live page, so `maxAgeMs` is ignored. Not available with ZDR.
      */
     #[Optional]
     public ?bool $changes;
@@ -61,25 +61,25 @@ final class Formats implements BaseModel
     public ?bool $images;
 
     /**
-     * Return an object matching `jsonParams.schema`, extracted from the page text and embedded data such as JSON-LD, meta tags, and framework state.
+     * Return structured data that matches your own schema (`jsonParams.schema`).
      */
     #[Optional]
     public ?bool $json;
 
     /**
-     * Return the page content, or a video transcript, as Markdown.
+     * Return clean Markdown of the page, or a video's transcript.
      */
     #[Optional]
     public ?bool $markdown;
 
     /**
-     * Return the responses from URLs matching `networkParams.urls` that finished loading before the page was captured, such as the JSON behind prices. Raise `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips the cache.
+     * Return the API responses a page loads, such as the JSON behind prices, from URLs matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds 1 credit and skips the cache.
      */
     #[Optional]
     public ?bool $network;
 
     /**
-     * Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+     * Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
      */
     #[Optional]
     public ?bool $parse;
@@ -137,7 +137,7 @@ final class Formats implements BaseModel
     }
 
     /**
-     * Return the original HTTP response body.
+     * Return the original file or response body, untouched.
      */
     public function withBytes(bool $bytes): self
     {
@@ -148,7 +148,7 @@ final class Formats implements BaseModel
     }
 
     /**
-     * Report whether the page changed since your last scrape of this URL with the same content options. Always reads the live page, so `maxAgeMs` is ignored. Not available with ZDR.
+     * Report whether the page changed since your last scrape. Always reads the live page, so `maxAgeMs` is ignored. Not available with ZDR.
      */
     public function withChanges(bool $changes): self
     {
@@ -192,7 +192,7 @@ final class Formats implements BaseModel
     }
 
     /**
-     * Return an object matching `jsonParams.schema`, extracted from the page text and embedded data such as JSON-LD, meta tags, and framework state.
+     * Return structured data that matches your own schema (`jsonParams.schema`).
      */
     public function withJson(bool $json): self
     {
@@ -203,7 +203,7 @@ final class Formats implements BaseModel
     }
 
     /**
-     * Return the page content, or a video transcript, as Markdown.
+     * Return clean Markdown of the page, or a video's transcript.
      */
     public function withMarkdown(bool $markdown): self
     {
@@ -214,7 +214,7 @@ final class Formats implements BaseModel
     }
 
     /**
-     * Return the responses from URLs matching `networkParams.urls` that finished loading before the page was captured, such as the JSON behind prices. Raise `sharedParams.waitFor` for data the page fetches late. Adds 1 credit and skips the cache.
+     * Return the API responses a page loads, such as the JSON behind prices, from URLs matching `networkParams.urls`. Raise `sharedParams.waitFor` for late data. Adds 1 credit and skips the cache.
      */
     public function withNetwork(bool $network): self
     {
@@ -225,7 +225,7 @@ final class Formats implements BaseModel
     }
 
     /**
-     * Return fields extracted with custom rules or a prebuilt parser, as `parsed`.
+     * Return fields extracted with your CSS rules or a prebuilt parser, as `parsed`.
      */
     public function withParse(bool $parse): self
     {

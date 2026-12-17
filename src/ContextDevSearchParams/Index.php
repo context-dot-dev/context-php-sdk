@@ -14,7 +14,7 @@ use ContextDev\Core\Conversion\Contracts\Converter;
 use ContextDev\Core\Conversion\Contracts\ConverterSource;
 
 /**
- * Where to search. `id` picks the index; the other fields are that index's filters. Defaults to `{ "id": "web" }`.
+ * What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with its own filters. Defaults to `web`.
  *
  * @phpstan-import-type SearchWebIndexShape from \ContextDev\ContextDevSearchParams\Index\SearchWebIndex
  * @phpstan-import-type SearchNewsIndexShape from \ContextDev\ContextDevSearchParams\Index\SearchNewsIndex

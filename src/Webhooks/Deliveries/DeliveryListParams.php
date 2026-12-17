@@ -13,7 +13,7 @@ use ContextDev\Webhooks\Deliveries\DeliveryListParams\Status;
 use ContextDev\Webhooks\Deliveries\DeliveryListParams\Type;
 
 /**
- * List webhook deliveries for your batches or monitors from the last 30 days, newest first. Filter by source, status, or creation time.
+ * See every webhook sent for your batches or monitors in the last 30 days, newest first. Filter by source, status, or time.
  *
  * @see ContextDev\Services\Webhooks\DeliveriesService::list()
  *
@@ -76,7 +76,7 @@ final class DeliveryListParams implements BaseModel
     public ?string $status;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -221,7 +221,7 @@ final class DeliveryListParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */

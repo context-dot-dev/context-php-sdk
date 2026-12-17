@@ -22,7 +22,7 @@ interface DeliveriesContract
      * @api
      *
      * @param string $deliveryID ID of the delivery
-     * @param list<string> $tags Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * @param list<string> $tags Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -42,7 +42,7 @@ interface DeliveriesContract
      * @param string $cursor Cursor from the previous page's `next_cursor`. Omit for the first page.
      * @param int $limit maximum number of deliveries to return per page
      * @param Status|value-of<Status> $status filter by delivery status
-     * @param list<string> $tags Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * @param list<string> $tags Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      * @param string $monitorID filter by monitor ID
      * @param string $runID filter by monitor run ID
      * @param RequestOpts|null $requestOptions
@@ -68,7 +68,7 @@ interface DeliveriesContract
      * @param string $deliveryID ID of the delivery
      * @param string $cursor Cursor from the previous page's `next_cursor`. Omit for the first page.
      * @param int $limit maximum number of attempts to return per page
-     * @param list<string> $tags Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * @param list<string> $tags Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -86,8 +86,8 @@ interface DeliveriesContract
      *
      * @param string $deliveryID path param: ID of the delivery
      * @param bool $force body param: Resend even if the delivery already succeeded
-     * @param list<string> $tags Body param: Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
-     * @param string $idempotencyKey Header param: Unique key for this retry. Repeating the request with the same key does not send the payload again.
+     * @param list<string> $tags Body param: Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
+     * @param string $idempotencyKey Header param: Unique key for this retry. Sending the same key again never resends the payload.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

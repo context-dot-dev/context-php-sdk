@@ -90,7 +90,7 @@ final class CrawlControls implements BaseModel
     public ?int $maxDepth;
 
     /**
-     * The `maxUrls` submitted with the crawl. A sitemap crawl scrapes only the URLs its sitemap lists, up to this many, so `input.reserved` can be lower.
+     * Page limit submitted with the crawl (`maxUrls`). A sitemap crawl can reserve fewer pages.
      */
     #[Required('max_pages')]
     public int $maxPages;
@@ -270,7 +270,7 @@ final class CrawlControls implements BaseModel
     }
 
     /**
-     * The `maxUrls` submitted with the crawl. A sitemap crawl scrapes only the URLs its sitemap lists, up to this many, so `input.reserved` can be lower.
+     * Page limit submitted with the crawl (`maxUrls`). A sitemap crawl can reserve fewer pages.
      */
     public function withMaxPages(int $maxPages): self
     {

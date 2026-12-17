@@ -11,7 +11,7 @@ use ContextDev\Web\WebScrapeResponse\Changes\Data\Checks\Content;
 use ContextDev\Web\WebScrapeResponse\Changes\Data\Checks\Etag;
 
 /**
- * Each check on its own, whichever ones `changesParams.compareBy` used.
+ * Each check on its own, whether or not `changesParams.compareBy` used it.
  *
  * @phpstan-type ChecksShape = array{
  *   content: null|Content|value-of<Content>, etag: null|Etag|value-of<Etag>
@@ -31,7 +31,7 @@ final class Checks implements BaseModel
     public ?string $content;
 
     /**
-     * Whether the page's `ETag` header changed since your last scrape. `null` when this scrape or the last one had no `ETag`.
+     * Whether the page's `ETag` header changed since your last scrape. `null` when either scrape had none.
      *
      * @var value-of<Etag>|null $etag
      */
@@ -91,7 +91,7 @@ final class Checks implements BaseModel
     }
 
     /**
-     * Whether the page's `ETag` header changed since your last scrape. `null` when this scrape or the last one had no `ETag`.
+     * Whether the page's `ETag` header changed since your last scrape. `null` when either scrape had none.
      *
      * @param Etag|value-of<Etag>|null $etag
      */

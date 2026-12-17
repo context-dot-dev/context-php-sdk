@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Search all news with a plain-language query. Returns up to 100 matches, ordered by relevance.
+ * Search all news in plain language. Returns up to 100 matches, most relevant first.
  *
  * @phpstan-type NewsSearchByNaturalLanguageShape = array{
  *   query: string, type: 'natural_language'
@@ -21,7 +21,7 @@ final class NewsSearchByNaturalLanguage implements BaseModel
     use SdkModel;
 
     /**
-     * Set to `natural_language` to search all news with a plain-language query.
+     * Set to `natural_language` to search all news in plain language.
      *
      * @var 'natural_language' $type
      */
@@ -79,7 +79,7 @@ final class NewsSearchByNaturalLanguage implements BaseModel
     }
 
     /**
-     * Set to `natural_language` to search all news with a plain-language query.
+     * Set to `natural_language` to search all news in plain language.
      *
      * @param 'natural_language' $type
      */

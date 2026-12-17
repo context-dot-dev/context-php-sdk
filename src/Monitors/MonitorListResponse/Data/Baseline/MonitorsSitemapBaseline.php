@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Baseline for a `sitemap` target: the normalized set of URLs from the last capture.
+ * The sitemap's URLs from the last capture.
  *
  * @phpstan-type MonitorsSitemapBaselineShape = array{
  *   capturedAt: \DateTimeInterface, urlCount: int, urls: list<string>

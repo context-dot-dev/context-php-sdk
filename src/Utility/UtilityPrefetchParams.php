@@ -15,7 +15,7 @@ use ContextDev\Utility\UtilityPrefetchParams\TimeoutOpts;
 use ContextDev\Utility\UtilityPrefetchParams\Type;
 
 /**
- * Start fetching a domain's brand data in the background so a later lookup returns faster. Accepts a domain or a work email.
+ * Warm up a brand before you need it. Send a domain or work email, and the next lookup returns faster.
  *
  * @see ContextDev\Services\UtilityService::prefetch()
  *
@@ -46,7 +46,7 @@ final class UtilityPrefetchParams implements BaseModel
     public UtilityPrefetchDomainIdentifier|UtilityPrefetchEmailIdentifier $identifier;
 
     /**
-     * Data to prefetch. `brand` prepares everything `POST /brand` returns; `styleguide` prepares only the styleguide.
+     * What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide` covers only the styleguide.
      *
      * @var value-of<Type> $type
      */
@@ -54,7 +54,7 @@ final class UtilityPrefetchParams implements BaseModel
     public string $type;
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -62,7 +62,7 @@ final class UtilityPrefetchParams implements BaseModel
     public ?array $policies;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -70,7 +70,7 @@ final class UtilityPrefetchParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline. The request fails with 408 when it passes.
+     * Time limit for the request. It fails with 408 when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
@@ -139,7 +139,7 @@ final class UtilityPrefetchParams implements BaseModel
     }
 
     /**
-     * Data to prefetch. `brand` prepares everything `POST /brand` returns; `styleguide` prepares only the styleguide.
+     * What to prefetch. `brand` covers everything `POST /brand` returns; `styleguide` covers only the styleguide.
      *
      * @param Type|value-of<Type> $type
      */
@@ -152,7 +152,7 @@ final class UtilityPrefetchParams implements BaseModel
     }
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -165,7 +165,7 @@ final class UtilityPrefetchParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */
@@ -178,7 +178,7 @@ final class UtilityPrefetchParams implements BaseModel
     }
 
     /**
-     * Request deadline. The request fails with 408 when it passes.
+     * Time limit for the request. It fails with 408 when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */

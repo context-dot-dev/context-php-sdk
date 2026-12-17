@@ -9,7 +9,7 @@ use ContextDev\Core\Conversion\Contracts\Converter;
 use ContextDev\Core\Conversion\Contracts\ConverterSource;
 
 /**
- * Earliest publish date, inclusive, as an ISO 8601 date or date-time such as `2026-11-01`.
+ * Earliest publish date, such as `2026-11-01`. Accepts an ISO 8601 date or date-time.
  *
  * @phpstan-type FromVariants = string|\DateTimeInterface
  * @phpstan-type FromShape = FromVariants

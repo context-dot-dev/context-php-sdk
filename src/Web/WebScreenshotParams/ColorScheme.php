@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Web\WebScreenshotParams;
 
 /**
- * Emulate a light or dark color scheme.
+ * View the page in light or dark mode.
  */
 enum ColorScheme: string
 {

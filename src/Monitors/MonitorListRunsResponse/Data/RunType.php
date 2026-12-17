@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Monitors\MonitorListRunsResponse\Data;
 
 /**
- * `baseline` runs capture a fresh baseline after creation or a target or detection change. `scheduled` runs, including on-demand ones, check for changes.
+ * `baseline` runs record a fresh starting point. `scheduled` runs, including on-demand ones, check for changes.
  */
 enum RunType: string
 {

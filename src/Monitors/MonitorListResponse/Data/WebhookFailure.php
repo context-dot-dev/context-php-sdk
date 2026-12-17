@@ -10,7 +10,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\Monitors\MonitorListResponse\Data\WebhookFailure\LastStatus;
 
 /**
- * Details of failing webhook deliveries. `null` when deliveries succeed or no webhook is configured; cleared by the next successful delivery or a new webhook URL.
+ * Details when webhook deliveries are failing. `null` when they succeed or no webhook is set.
  *
  * @phpstan-type WebhookFailureShape = array{
  *   consecutiveFailures: int,
@@ -43,7 +43,7 @@ final class WebhookFailure implements BaseModel
     public string $lastMessage;
 
     /**
-     * Outcome of the most recent failed delivery: `rejected` (non-2xx response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
+     * How the last failed delivery ended: `rejected` (non-2xx response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
      *
      * @var value-of<LastStatus> $lastStatus
      */
@@ -132,7 +132,7 @@ final class WebhookFailure implements BaseModel
     }
 
     /**
-     * Outcome of the most recent failed delivery: `rejected` (non-2xx response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
+     * How the last failed delivery ended: `rejected` (non-2xx response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
      *
      * @param LastStatus|value-of<LastStatus> $lastStatus
      */

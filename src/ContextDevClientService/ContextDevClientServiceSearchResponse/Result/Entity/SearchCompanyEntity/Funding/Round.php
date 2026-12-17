@@ -36,7 +36,7 @@ final class Round implements BaseModel
     public string $type;
 
     /**
-     * Round size in US dollars. `null` when unavailable in search, even if disclosed.
+     * Round size in US dollars. `null` when not available.
      */
     #[Optional('amount_usd', nullable: true)]
     public ?int $amountUsd;
@@ -115,7 +115,7 @@ final class Round implements BaseModel
     }
 
     /**
-     * Round size in US dollars. `null` when unavailable in search, even if disclosed.
+     * Round size in US dollars. `null` when not available.
      */
     public function withAmountUsd(?int $amountUsd): self
     {

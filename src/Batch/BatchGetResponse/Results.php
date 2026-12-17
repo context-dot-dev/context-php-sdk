@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Links to download the results. `null` until the batch finishes; the files are deleted 180 days after that.
+ * Links to download the results. `null` until the batch finishes. Files are deleted after 180 days.
  *
  * @phpstan-import-type FileShape from \ContextDev\Batch\BatchGetResponse\Results\File
  *
@@ -24,7 +24,7 @@ final class Results implements BaseModel
     use SdkModel;
 
     /**
-     * When these links expire, 24 hours after this response. Retrieve the batch again for fresh links.
+     * When these links expire, 24 hours after this response. Retrieve the batch again for fresh ones.
      */
     #[Required('expires_at')]
     public string $expiresAt;
@@ -74,7 +74,7 @@ final class Results implements BaseModel
     }
 
     /**
-     * When these links expire, 24 hours after this response. Retrieve the batch again for fresh links.
+     * When these links expire, 24 hours after this response. Retrieve the batch again for fresh ones.
      */
     public function withExpiresAt(string $expiresAt): self
     {

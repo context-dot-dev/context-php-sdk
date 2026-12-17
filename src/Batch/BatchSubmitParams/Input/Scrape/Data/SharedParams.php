@@ -19,7 +19,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Browser and content settings shared by all outputs.
+ * Browser and content settings for every output.
  *
  * @phpstan-import-type ActionVariants from \ContextDev\Batch\BatchSubmitParams\Input\Scrape\Data\SharedParams\Action
  * @phpstan-import-type IncludeFramesVariants from \ContextDev\Batch\BatchSubmitParams\Input\Scrape\Data\SharedParams\IncludeFrames
@@ -58,7 +58,7 @@ final class SharedParams implements BaseModel
     use SdkModel;
 
     /**
-     * Browser steps to run in order before capture. Requires a paid plan. Skips the cache.
+     * Browser steps to run, in order, before capture. Requires a paid plan. Skips the cache.
      *
      * @var list<ActionVariants>|null $actions
      */
@@ -66,13 +66,13 @@ final class SharedParams implements BaseModel
     public ?array $actions;
 
     /**
-     * Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`. Case-insensitive.
+     * Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
      */
     #[Optional]
     public ?string $country;
 
     /**
-     * Your own HTTP proxy. The page is fetched only through it and skips the cache. Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+     * Your own HTTP proxy. The page is fetched only through it, uncached. Can't be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
      */
     #[Optional]
     public ?CustomProxy $customProxy;
@@ -98,7 +98,7 @@ final class SharedParams implements BaseModel
     public ?array $excludeSelectors;
 
     /**
-     * HTTP headers to send to the target site. Requests with headers skip the cache.
+     * HTTP headers to send to the site. Skips the cache.
      *
      * @var array<string,string>|null $headers
      */
@@ -106,7 +106,7 @@ final class SharedParams implements BaseModel
     public ?array $headers;
 
     /**
-     * Which iframes to inline in HTML and text outputs. Screenshots always show visible frames. `auto` inlines only iframes that hold page content, such as same-site documents, framesets, job boards, forms, and embedded documents, and skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+     * Which iframes to include in HTML and text outputs. `auto` includes the ones that hold page content and skips ads and widgets. `true` includes every iframe; `false` includes none.
      *
      * @var IncludeFramesVariants|null $includeFrames
      */
@@ -134,7 +134,7 @@ final class SharedParams implements BaseModel
     public ?Parsers $parsers;
 
     /**
-     * Scrape as a signed-in user. Create a profile with `type: "new"` and your credentials, then reuse it with `type: "existing"`. Requires a paid plan and an HTTPS URL. Profiles keep their session between requests, skip the cache, and cannot be combined with ZDR, custom headers, `formats.bytes`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+     * Scrape as a signed-in user. Create a profile with `type: "new"` and your credentials, then reuse it with `type: "existing"`. Requires a paid plan and an HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
      *
      * @var ProfileVariants|null $profile
      */
@@ -142,13 +142,13 @@ final class SharedParams implements BaseModel
     public Existing|New_|null $profile;
 
     /**
-     * Wait for CSS animations to finish before capture. Defaults to `true` when `formats.screenshot` is `true`.
+     * Let CSS animations finish before capture. Defaults to `true` for screenshots.
      */
     #[Optional]
     public ?bool $settleAnimations;
 
     /**
-     * Emulate a light or dark color scheme.
+     * View the page in light or dark mode.
      *
      * @var value-of<Theme>|null $theme
      */
@@ -156,13 +156,13 @@ final class SharedParams implements BaseModel
     public ?string $theme;
 
     /**
-     * Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a missing `width` defaults to 1440 and a missing `height` to 900.
+     * Browser window size in pixels. Defaults to 1920 × 1080. If you set only one side, `width` defaults to 1440 and `height` to 900.
      */
     #[Optional]
     public ?Viewport $viewport;
 
     /**
-     * Time to wait after actions, in milliseconds, or a CSS selector to wait for. Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in `.xml`.
+     * Time to wait before capture, in milliseconds, or a CSS selector to wait for. Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in `.xml`.
      *
      * @var WaitForVariants|null $waitFor
      */
@@ -232,7 +232,7 @@ final class SharedParams implements BaseModel
     }
 
     /**
-     * Browser steps to run in order before capture. Requires a paid plan. Skips the cache.
+     * Browser steps to run, in order, before capture. Requires a paid plan. Skips the cache.
      *
      * @param list<ActionShape> $actions
      */
@@ -245,7 +245,7 @@ final class SharedParams implements BaseModel
     }
 
     /**
-     * Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`. Case-insensitive.
+     * Country to scrape from, as an ISO 3166-1 alpha-2 code such as `US`.
      */
     public function withCountry(string $country): self
     {
@@ -256,7 +256,7 @@ final class SharedParams implements BaseModel
     }
 
     /**
-     * Your own HTTP proxy. The page is fetched only through it and skips the cache. Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+     * Your own HTTP proxy. The page is fetched only through it, uncached. Can't be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
      *
      * @param CustomProxy|CustomProxyShape $customProxy
      */
@@ -304,7 +304,7 @@ final class SharedParams implements BaseModel
     }
 
     /**
-     * HTTP headers to send to the target site. Requests with headers skip the cache.
+     * HTTP headers to send to the site. Skips the cache.
      *
      * @param array<string,string> $headers
      */
@@ -317,7 +317,7 @@ final class SharedParams implements BaseModel
     }
 
     /**
-     * Which iframes to inline in HTML and text outputs. Screenshots always show visible frames. `auto` inlines only iframes that hold page content, such as same-site documents, framesets, job boards, forms, and embedded documents, and skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+     * Which iframes to include in HTML and text outputs. `auto` includes the ones that hold page content and skips ads and widgets. `true` includes every iframe; `false` includes none.
      *
      * @param IncludeFramesShape $includeFrames
      */
@@ -368,7 +368,7 @@ final class SharedParams implements BaseModel
     }
 
     /**
-     * Scrape as a signed-in user. Create a profile with `type: "new"` and your credentials, then reuse it with `type: "existing"`. Requires a paid plan and an HTTPS URL. Profiles keep their session between requests, skip the cache, and cannot be combined with ZDR, custom headers, `formats.bytes`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+     * Scrape as a signed-in user. Create a profile with `type: "new"` and your credentials, then reuse it with `type: "existing"`. Requires a paid plan and an HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
      *
      * @param ProfileShape $profile
      */
@@ -381,7 +381,7 @@ final class SharedParams implements BaseModel
     }
 
     /**
-     * Wait for CSS animations to finish before capture. Defaults to `true` when `formats.screenshot` is `true`.
+     * Let CSS animations finish before capture. Defaults to `true` for screenshots.
      */
     public function withSettleAnimations(bool $settleAnimations): self
     {
@@ -392,7 +392,7 @@ final class SharedParams implements BaseModel
     }
 
     /**
-     * Emulate a light or dark color scheme.
+     * View the page in light or dark mode.
      *
      * @param Theme|value-of<Theme> $theme
      */
@@ -405,7 +405,7 @@ final class SharedParams implements BaseModel
     }
 
     /**
-     * Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a missing `width` defaults to 1440 and a missing `height` to 900.
+     * Browser window size in pixels. Defaults to 1920 × 1080. If you set only one side, `width` defaults to 1440 and `height` to 900.
      *
      * @param Viewport|ViewportShape $viewport
      */
@@ -418,7 +418,7 @@ final class SharedParams implements BaseModel
     }
 
     /**
-     * Time to wait after actions, in milliseconds, or a CSS selector to wait for. Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in `.xml`.
+     * Time to wait before capture, in milliseconds, or a CSS selector to wait for. Defaults to 500 ms, or 2000 ms when `includeFrames` is `true` or the URL ends in `.xml`.
      *
      * @param WaitForShape $waitFor
      */

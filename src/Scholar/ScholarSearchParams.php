@@ -13,7 +13,7 @@ use ContextDev\Scholar\ScholarSearchParams\FilterBy;
 use ContextDev\Scholar\ScholarSearchParams\Sort;
 
 /**
- * Search the full text of papers from arXiv and Europe PMC by topic or question. Each result includes the matching passage and a direct link to the full text. Page through up to 250 matches, ranked by relevance or newest first.
+ * Search the full text of research papers from arXiv and Europe PMC. Get the passage that matches your question and a direct link to the full paper.
  *
  * @see ContextDev\Services\ScholarService::search()
  *
@@ -35,7 +35,7 @@ final class ScholarSearchParams implements BaseModel
     use SdkParams;
 
     /**
-     * Topic or question to search for. Append one `arxiv:`, `pmcid:`, `pmid:`, or `doi:` ID to search within that paper, such as `protein folding pmid:34265844`, or send the ID on its own.
+     * Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:` ID to search inside one paper, such as `protein folding pmid:34265844`, or send just the ID.
      */
     #[Required]
     public string $query;
@@ -59,7 +59,7 @@ final class ScholarSearchParams implements BaseModel
     public ?int $limit;
 
     /**
-     * `relevance` puts the closest matches first; `date_desc` puts the newest papers first, with undated papers last. Both orders apply to the top 250 matches.
+     * `relevance` puts the closest matches first. `date_desc` puts the newest first and undated papers last. Both cover the top 250 matches.
      *
      * @var value-of<Sort>|null $sort
      */
@@ -67,7 +67,7 @@ final class ScholarSearchParams implements BaseModel
     public ?string $sort;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -124,7 +124,7 @@ final class ScholarSearchParams implements BaseModel
     }
 
     /**
-     * Topic or question to search for. Append one `arxiv:`, `pmcid:`, `pmid:`, or `doi:` ID to search within that paper, such as `protein folding pmid:34265844`, or send the ID on its own.
+     * Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:` ID to search inside one paper, such as `protein folding pmid:34265844`, or send just the ID.
      */
     public function withQuery(string $query): self
     {
@@ -170,7 +170,7 @@ final class ScholarSearchParams implements BaseModel
     }
 
     /**
-     * `relevance` puts the closest matches first; `date_desc` puts the newest papers first, with undated papers last. Both orders apply to the top 250 matches.
+     * `relevance` puts the closest matches first. `date_desc` puts the newest first and undated papers last. Both cover the top 250 matches.
      *
      * @param Sort|value-of<Sort> $sort
      */
@@ -183,7 +183,7 @@ final class ScholarSearchParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */

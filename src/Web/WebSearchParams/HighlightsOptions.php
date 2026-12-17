@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Return passages from each result page relevant to the top-level `query`; this object only configures the output. Pages are read with the `markdownOptions` settings.
+ * Return the passages of each result that match the top-level `query`. Pages are read with the `markdownOptions` settings.
  *
  * @phpstan-type HighlightsOptionsShape = array{
  *   enabled?: bool|null, maxCharacters?: int|null

@@ -27,7 +27,7 @@ final class Variant implements BaseModel
     use SdkModel;
 
     /**
-     * Attributes that define this variant, such as color, size, material, or pattern, as stated on the page.
+     * What sets this variant apart, such as color, size, material, or pattern.
      *
      * @var array<string,string> $attributes
      */
@@ -35,7 +35,7 @@ final class Variant implements BaseModel
     public array $attributes;
 
     /**
-     * Image URLs the source attaches to this variant.
+     * Image URLs for this variant.
      *
      * @var list<string> $images
      */
@@ -43,13 +43,13 @@ final class Variant implements BaseModel
     public array $images;
 
     /**
-     * SKU of this variant. `null` when the source does not state one.
+     * SKU of this variant. `null` when not stated.
      */
     #[Required]
     public ?string $sku;
 
     /**
-     * URL of this variant or offer, when the source provides one. Several variants can share a URL.
+     * URL of this variant, when available. Variants can share a URL.
      */
     #[Required]
     public ?string $url;
@@ -72,7 +72,7 @@ final class Variant implements BaseModel
     public ?string $currency;
 
     /**
-     * Price of this variant, when the source states one per variant.
+     * Price of this variant, when stated.
      */
     #[Optional(nullable: true)]
     public ?float $price;
@@ -129,7 +129,7 @@ final class Variant implements BaseModel
     }
 
     /**
-     * Attributes that define this variant, such as color, size, material, or pattern, as stated on the page.
+     * What sets this variant apart, such as color, size, material, or pattern.
      *
      * @param array<string,string> $attributes
      */
@@ -142,7 +142,7 @@ final class Variant implements BaseModel
     }
 
     /**
-     * Image URLs the source attaches to this variant.
+     * Image URLs for this variant.
      *
      * @param list<string> $images
      */
@@ -155,7 +155,7 @@ final class Variant implements BaseModel
     }
 
     /**
-     * SKU of this variant. `null` when the source does not state one.
+     * SKU of this variant. `null` when not stated.
      */
     public function withSKU(?string $sku): self
     {
@@ -166,7 +166,7 @@ final class Variant implements BaseModel
     }
 
     /**
-     * URL of this variant or offer, when the source provides one. Several variants can share a URL.
+     * URL of this variant, when available. Variants can share a URL.
      */
     public function withURL(?string $url): self
     {
@@ -202,7 +202,7 @@ final class Variant implements BaseModel
     }
 
     /**
-     * Price of this variant, when the source states one per variant.
+     * Price of this variant, when stated.
      */
     public function withPrice(?float $price): self
     {

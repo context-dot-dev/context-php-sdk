@@ -21,7 +21,7 @@ final class SearchCompaniesIndex implements BaseModel
     use SdkModel;
 
     /**
-     * Company profiles with industry, size, and location.
+     * 100 million company profiles. 2 credits per 10 results, or 10 in `ultra` mode.
      *
      * @var 'companies' $id
      */
@@ -29,7 +29,7 @@ final class SearchCompaniesIndex implements BaseModel
     public string $id = 'companies';
 
     /**
-     * `fast` returns in about 2 seconds, with queries up to 500 characters. `ultra` checks every company against each part of your query and takes queries up to 5000 characters; it can take up to 20 seconds.
+     * `fast` returns in about 2 seconds. `ultra` checks every company against each part of your query; it can take up to 20 seconds.
      *
      * @var value-of<Mode>|null $mode
      */
@@ -58,7 +58,7 @@ final class SearchCompaniesIndex implements BaseModel
     }
 
     /**
-     * Company profiles with industry, size, and location.
+     * 100 million company profiles. 2 credits per 10 results, or 10 in `ultra` mode.
      *
      * @param 'companies' $id
      */
@@ -71,7 +71,7 @@ final class SearchCompaniesIndex implements BaseModel
     }
 
     /**
-     * `fast` returns in about 2 seconds, with queries up to 500 characters. `ultra` checks every company against each part of your query and takes queries up to 5000 characters; it can take up to 20 seconds.
+     * `fast` returns in about 2 seconds. `ultra` checks every company against each part of your query; it can take up to 20 seconds.
      *
      * @param Mode|value-of<Mode> $mode
      */

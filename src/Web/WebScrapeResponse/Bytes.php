@@ -11,7 +11,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\Web\WebScrapeResponse\Bytes\Data;
 
 /**
- * The original HTTP response body, unchanged by waits, actions, and filters.
+ * The original response body, untouched by waits, actions, and filters.
  *
  * @phpstan-import-type DataShape from \ContextDev\Web\WebScrapeResponse\Bytes\Data
  *

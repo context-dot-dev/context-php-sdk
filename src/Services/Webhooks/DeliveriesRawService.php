@@ -22,7 +22,7 @@ use ContextDev\Webhooks\Deliveries\DeliveryRetryParams;
 use ContextDev\Webhooks\Deliveries\DeliveryRetryResponse;
 
 /**
- * Inspect and retry batch and monitor webhook deliveries.
+ * See every webhook delivery for your batches and monitors, and resend the ones you missed.
  *
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
  */
@@ -37,7 +37,7 @@ final class DeliveriesRawService implements DeliveriesRawContract
     /**
      * @api
      *
-     * Retrieve a webhook delivery's status, retry settings, and most recent attempt.
+     * Find out whether a webhook arrived, what happened on the last attempt, and when the next retry is due.
      *
      * @param string $deliveryID ID of the delivery
      * @param array{tags?: list<string>}|DeliveryRetrieveParams $params
@@ -70,7 +70,7 @@ final class DeliveriesRawService implements DeliveriesRawContract
     /**
      * @api
      *
-     * List webhook deliveries for your batches or monitors from the last 30 days, newest first. Filter by source, status, or creation time.
+     * See every webhook sent for your batches or monitors in the last 30 days, newest first. Filter by source, status, or time.
      *
      * @param array{
      *   type: Type|value-of<Type>,
@@ -111,7 +111,7 @@ final class DeliveriesRawService implements DeliveriesRawContract
     /**
      * @api
      *
-     * List a webhook delivery's attempts, newest first.
+     * See every attempt to deliver a webhook, newest first, with the status code or error from your endpoint.
      *
      * @param string $deliveryID ID of the delivery
      * @param array{
@@ -146,7 +146,7 @@ final class DeliveriesRawService implements DeliveriesRawContract
     /**
      * @api
      *
-     * Resend a delivery's original payload to the source's current webhook URL, signed with its current secret. Available for 7 days after the event.
+     * Missed a webhook? Resend the original payload to your current URL, signed with your current secret. Available for 7 days after the event.
      *
      * @param string $deliveryID path param: ID of the delivery
      * @param array{

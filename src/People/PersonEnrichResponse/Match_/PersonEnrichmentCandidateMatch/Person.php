@@ -47,7 +47,7 @@ final class Person implements BaseModel
     use SdkModel;
 
     /**
-     * Whether the person's current role is known. `present` means `current_role` is filled in; `none` means the work history shows every role has ended; `unknown` means it could not be confirmed either way, so treat a missing `current_role` as unverified, not vacant.
+     * Whether the person's current role is known. `present` means `current_role` is filled in, `none` means every role has ended, and `unknown` means it couldn't be confirmed either way.
      *
      * @var value-of<CurrentRoleStatus> $currentRoleStatus
      */
@@ -107,7 +107,7 @@ final class Person implements BaseModel
     public ?string $bio;
 
     /**
-     * When Context.dev last refreshed the profile from its sources, as an ISO 8601 timestamp.
+     * When Context.dev last refreshed the profile.
      */
     #[Optional('checked_at')]
     public ?string $checkedAt;
@@ -125,7 +125,7 @@ final class Person implements BaseModel
     public ?string $email;
 
     /**
-     * When the profile data last changed at its sources, as an ISO 8601 timestamp. Omitted when unknown.
+     * When the profile last changed at its sources. Omitted when unknown.
      */
     #[Optional('last_updated')]
     public ?string $lastUpdated;
@@ -227,7 +227,7 @@ final class Person implements BaseModel
     }
 
     /**
-     * Whether the person's current role is known. `present` means `current_role` is filled in; `none` means the work history shows every role has ended; `unknown` means it could not be confirmed either way, so treat a missing `current_role` as unverified, not vacant.
+     * Whether the person's current role is known. `present` means `current_role` is filled in, `none` means every role has ended, and `unknown` means it couldn't be confirmed either way.
      *
      * @param CurrentRoleStatus|value-of<CurrentRoleStatus> $currentRoleStatus
      */
@@ -328,7 +328,7 @@ final class Person implements BaseModel
     }
 
     /**
-     * When Context.dev last refreshed the profile from its sources, as an ISO 8601 timestamp.
+     * When Context.dev last refreshed the profile.
      */
     public function withCheckedAt(string $checkedAt): self
     {
@@ -363,7 +363,7 @@ final class Person implements BaseModel
     }
 
     /**
-     * When the profile data last changed at its sources, as an ISO 8601 timestamp. Omitted when unknown.
+     * When the profile last changed at its sources. Omitted when unknown.
      */
     public function withLastUpdated(string $lastUpdated): self
     {

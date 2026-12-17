@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Most recent round with a known type. `null` when no such round is known.
+ * Most recent round of known type. `null` when unknown.
  *
  * @phpstan-type LatestRoundShape = array{
  *   date: string, type: string, amountUsd?: int|null
@@ -34,7 +34,7 @@ final class LatestRound implements BaseModel
     public string $type;
 
     /**
-     * Round size in US dollars. `null` when unavailable in search, even if disclosed.
+     * Round size in US dollars. `null` when not available.
      */
     #[Optional('amount_usd', nullable: true)]
     public ?int $amountUsd;
@@ -101,7 +101,7 @@ final class LatestRound implements BaseModel
     }
 
     /**
-     * Round size in US dollars. `null` when unavailable in search, even if disclosed.
+     * Round size in US dollars. `null` when not available.
      */
     public function withAmountUsd(?int $amountUsd): self
     {

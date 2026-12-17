@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * List the browser profiles your organization saved through `POST /web/scrape`, newest first. Pass a profile `id` as `sharedParams.profile.profileId` to scrape as that signed-in user.
+ * See every saved sign-in your organization can scrape with, newest first. Pass a profile's `id` to `POST /web/scrape` as `sharedParams.profile.profileId` to scrape as that user.
  *
  * @see ContextDev\Services\Browser\ProfilesService::list()
  *

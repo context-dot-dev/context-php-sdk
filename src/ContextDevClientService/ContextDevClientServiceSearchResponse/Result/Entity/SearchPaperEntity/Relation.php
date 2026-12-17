@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\Result\Entity\SearchPaperEntity;
 
 /**
- * `self` describes the result itself. A `mention` is a record referenced by the result.
+ * `self` describes the result itself. `mention` is something the result references.
  */
 enum Relation: string
 {

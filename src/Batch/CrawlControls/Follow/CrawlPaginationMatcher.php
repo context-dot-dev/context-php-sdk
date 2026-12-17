@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Further pages of a paginated list, such as page 2 of a catalog.
+ * More pages of a paginated list, such as page 2 of a catalog.
  *
  * @phpstan-type CrawlPaginationMatcherShape = array{kind: 'pagination'}
  */

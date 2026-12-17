@@ -25,9 +25,9 @@ use ContextDev\Web\WebScrapeParams\TimeoutOpts;
 use ContextDev\Web\WebScrapeParams\Zdr;
 
 /**
- * Turn any URL into Markdown, HTML, a screenshot, images, raw bytes, parsed fields, product data, highlights, or schema-matched JSON in one request. Choose the outputs in `formats`; each one succeeds or fails on its own. Add `formats.changes` to learn whether a page changed since your last scrape. Handles PDF, Word, Excel, PowerPoint, and 40 other file formats.
+ * Get HTML, Markdown, screenshots, images, bytes, and structured fields in one request. PDFs, DOCX, Excel, and 40+ other file types supported.
  *
- * Basic Markdown and HTML scrapes also work without an API key, with rate limits. Other outputs and options need an API key.
+ * Basic HTML and Markdown scrapes work without an API key, with rate limits.
  *
  * @see ContextDev\Services\WebService::scrape()
  *
@@ -78,55 +78,55 @@ final class WebScrapeParams implements BaseModel
     public string $url;
 
     /**
-     * Options for the `changes` output. Requires `formats.changes: true`.
+     * Options for the `changes` output. Use with `formats.changes: true`.
      */
     #[Optional]
     public ?ChangesParams $changesParams;
 
     /**
-     * Outputs to return. Set at least one to `true`. Defaults to Markdown only (`{ "markdown": true }`) when omitted.
+     * Outputs to return. Turn on as many as you need in one request. Defaults to Markdown (`{ "markdown": true }`).
      */
     #[Optional]
     public ?Formats $formats;
 
     /**
-     * Query for the `highlights` output. Required when `formats.highlights` is `true`, and allowed only then.
+     * Query for the `highlights` output. Required with `formats.highlights: true`.
      */
     #[Optional]
     public ?HighlightsParams $highlightsParams;
 
     /**
-     * Options for the `images` output. Requires `formats.images: true`.
+     * Options for the `images` output. Use with `formats.images: true`.
      */
     #[Optional]
     public ?ImageParams $imageParams;
 
     /**
-     * Schema and instructions for the `json` output. Required when `formats.json` is `true`, and allowed only then.
+     * Schema and instructions for the `json` output. Required with `formats.json: true`.
      */
     #[Optional]
     public ?JsonParams $jsonParams;
 
     /**
-     * Options for the `markdown` output. Requires `formats.markdown: true`.
+     * Options for the `markdown` output. Use with `formats.markdown: true`.
      */
     #[Optional]
     public ?MarkdownParams $markdownParams;
 
     /**
-     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 3 days.
      */
     #[Optional]
     public ?int $maxAgeMs;
 
     /**
-     * URL patterns for the `network` output. Required when `formats.network` is `true`, and allowed only then.
+     * URL patterns for the `network` output. Required with `formats.network: true`.
      */
     #[Optional]
     public ?NetworkParams $networkParams;
 
     /**
-     * Custom rules or a prebuilt parser for the `parsed` output. Required when `formats.parse` is `true`, and allowed only then.
+     * Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with `formats.parse: true`.
      *
      * @var ParseParamsVariants|null $parseParams
      */
@@ -134,7 +134,7 @@ final class WebScrapeParams implements BaseModel
     public UnionMember0|UnionMember1|null $parseParams;
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -142,25 +142,25 @@ final class WebScrapeParams implements BaseModel
     public ?array $policies;
 
     /**
-     * Options for the `product` output. Requires `formats.product: true`.
+     * Options for the `product` output. Use with `formats.product: true`.
      */
     #[Optional]
     public ?ProductParams $productParams;
 
     /**
-     * Options for the `screenshot` output. Requires `formats.screenshot: true`.
+     * Options for the `screenshot` output. Use with `formats.screenshot: true`.
      */
     #[Optional]
     public ?ScreenshotParams $screenshotParams;
 
     /**
-     * Browser and content settings shared by all outputs.
+     * Browser and content settings for every output.
      */
     #[Optional]
     public ?SharedParams $sharedParams;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -168,7 +168,7 @@ final class WebScrapeParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
@@ -276,7 +276,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Options for the `changes` output. Requires `formats.changes: true`.
+     * Options for the `changes` output. Use with `formats.changes: true`.
      *
      * @param ChangesParams|ChangesParamsShape $changesParams
      */
@@ -289,7 +289,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Outputs to return. Set at least one to `true`. Defaults to Markdown only (`{ "markdown": true }`) when omitted.
+     * Outputs to return. Turn on as many as you need in one request. Defaults to Markdown (`{ "markdown": true }`).
      *
      * @param Formats|FormatsShape $formats
      */
@@ -302,7 +302,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Query for the `highlights` output. Required when `formats.highlights` is `true`, and allowed only then.
+     * Query for the `highlights` output. Required with `formats.highlights: true`.
      *
      * @param HighlightsParams|HighlightsParamsShape $highlightsParams
      */
@@ -316,7 +316,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Options for the `images` output. Requires `formats.images: true`.
+     * Options for the `images` output. Use with `formats.images: true`.
      *
      * @param ImageParams|ImageParamsShape $imageParams
      */
@@ -329,7 +329,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Schema and instructions for the `json` output. Required when `formats.json` is `true`, and allowed only then.
+     * Schema and instructions for the `json` output. Required with `formats.json: true`.
      *
      * @param JsonParams|JsonParamsShape $jsonParams
      */
@@ -342,7 +342,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Options for the `markdown` output. Requires `formats.markdown: true`.
+     * Options for the `markdown` output. Use with `formats.markdown: true`.
      *
      * @param MarkdownParams|MarkdownParamsShape $markdownParams
      */
@@ -356,7 +356,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 3 days (259200000 ms). Maximum: 1 year (31536000000 ms).
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 3 days.
      */
     public function withMaxAgeMs(int $maxAgeMs): self
     {
@@ -367,7 +367,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * URL patterns for the `network` output. Required when `formats.network` is `true`, and allowed only then.
+     * URL patterns for the `network` output. Required with `formats.network: true`.
      *
      * @param NetworkParams|NetworkParamsShape $networkParams
      */
@@ -380,7 +380,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Custom rules or a prebuilt parser for the `parsed` output. Required when `formats.parse` is `true`, and allowed only then.
+     * Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with `formats.parse: true`.
      *
      * @param ParseParamsShape $parseParams
      */
@@ -394,7 +394,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -407,7 +407,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Options for the `product` output. Requires `formats.product: true`.
+     * Options for the `product` output. Use with `formats.product: true`.
      *
      * @param ProductParams|ProductParamsShape $productParams
      */
@@ -420,7 +420,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Options for the `screenshot` output. Requires `formats.screenshot: true`.
+     * Options for the `screenshot` output. Use with `formats.screenshot: true`.
      *
      * @param ScreenshotParams|ScreenshotParamsShape $screenshotParams
      */
@@ -434,7 +434,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Browser and content settings shared by all outputs.
+     * Browser and content settings for every output.
      *
      * @param SharedParams|SharedParamsShape $sharedParams
      */
@@ -447,7 +447,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */
@@ -460,7 +460,7 @@ final class WebScrapeParams implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */

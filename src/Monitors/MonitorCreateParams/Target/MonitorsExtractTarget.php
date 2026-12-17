@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Extract structured data from the most relevant pages of a site and report meaningful changes. Pages are chosen from `schema` and `instructions`, and the page set is refreshed periodically.
+ * Watch structured data across a site and get alerted to meaningful changes. Pages are picked from your `schema` and `instructions` and refreshed over time.
  *
  * @phpstan-type MonitorsExtractTargetShape = array{
  *   instructions: string,
@@ -36,13 +36,13 @@ final class MonitorsExtractTarget implements BaseModel
     public string $type = 'extract';
 
     /**
-     * Plain-language description of the pages and facts to track and the changes to report.
+     * Describe the facts to track and the changes to report, in plain language.
      */
     #[Required]
     public string $instructions;
 
     /**
-     * Public HTTP(S) URL where page discovery starts, usually the site home page.
+     * Public HTTP(S) URL where page discovery starts, usually the home page.
      */
     #[Required]
     public string $url;
@@ -66,7 +66,7 @@ final class MonitorsExtractTarget implements BaseModel
     public ?int $maxPages;
 
     /**
-     * JSON Schema for the data to extract, up to 20,000 characters; it also guides which pages are tracked. Defaults to a `summary` string and a `key_points` list.
+     * JSON Schema for the data to extract, up to 20,000 characters. Also guides which pages are tracked. Defaults to a `summary` and a `key_points` list.
      *
      * @var array<string,mixed>|null $schema
      */
@@ -121,7 +121,7 @@ final class MonitorsExtractTarget implements BaseModel
     }
 
     /**
-     * Plain-language description of the pages and facts to track and the changes to report.
+     * Describe the facts to track and the changes to report, in plain language.
      */
     public function withInstructions(string $instructions): self
     {
@@ -145,7 +145,7 @@ final class MonitorsExtractTarget implements BaseModel
     }
 
     /**
-     * Public HTTP(S) URL where page discovery starts, usually the site home page.
+     * Public HTTP(S) URL where page discovery starts, usually the home page.
      */
     public function withURL(string $url): self
     {
@@ -189,7 +189,7 @@ final class MonitorsExtractTarget implements BaseModel
     }
 
     /**
-     * JSON Schema for the data to extract, up to 20,000 characters; it also guides which pages are tracked. Defaults to a `summary` string and a `key_points` list.
+     * JSON Schema for the data to extract, up to 20,000 characters. Also guides which pages are tracked. Defaults to a `summary` and a `key_points` list.
      *
      * @param array<string,mixed> $schema
      */

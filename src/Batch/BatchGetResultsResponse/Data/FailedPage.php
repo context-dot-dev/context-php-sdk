@@ -59,7 +59,7 @@ final class FailedPage implements BaseModel
     public string $url;
 
     /**
-     * Credits charged for this page, including OCR. Cached results are priced the same as in `POST /web/scrape`.
+     * Credits charged for this page, including OCR.
      */
     #[Optional('credits_used')]
     public ?int $creditsUsed;
@@ -85,7 +85,7 @@ final class FailedPage implements BaseModel
     public ?int $ocrPages;
 
     /**
-     * Per-format errors, when the scrape returned a response. Omitted when the page could not be scraped at all.
+     * Errors for each format. Omitted when the page couldn't be scraped at all.
      */
     #[Optional]
     public ?Result $result;
@@ -189,7 +189,7 @@ final class FailedPage implements BaseModel
     }
 
     /**
-     * Credits charged for this page, including OCR. Cached results are priced the same as in `POST /web/scrape`.
+     * Credits charged for this page, including OCR.
      */
     public function withCreditsUsed(int $creditsUsed): self
     {
@@ -235,7 +235,7 @@ final class FailedPage implements BaseModel
     }
 
     /**
-     * Per-format errors, when the scrape returned a response. Omitted when the page could not be scraped at all.
+     * Errors for each format. Omitted when the page couldn't be scraped at all.
      *
      * @param Result|ResultShape $result
      */

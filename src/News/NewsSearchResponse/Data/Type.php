@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\News\NewsSearchResponse\Data;
 
 /**
- * Type of coverage. Use it to separate independent reporting (`editorial`) from company-issued content (`press_release`, `regulatory_filing`, `advisory`).
+ * Type of coverage. `editorial` is independent reporting; `press_release`, `regulatory_filing`, and `advisory` are issued by companies.
  */
 enum Type: string
 {

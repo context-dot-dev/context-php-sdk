@@ -62,7 +62,7 @@ final class Result implements BaseModel
     public ?string $name;
 
     /**
-     * Public professional profile URLs. Send one to `POST /people/enrich` as `social_urls` for the full profile.
+     * Public profile URLs. Send one to `POST /people/enrich` as `social_urls` for the full profile.
      *
      * @var list<string> $profiles
      */
@@ -229,7 +229,7 @@ final class Result implements BaseModel
     }
 
     /**
-     * Public professional profile URLs. Send one to `POST /people/enrich` as `social_urls` for the full profile.
+     * Public profile URLs. Send one to `POST /people/enrich` as `social_urls` for the full profile.
      *
      * @param list<string> $profiles
      */

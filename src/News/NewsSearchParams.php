@@ -16,7 +16,7 @@ use ContextDev\News\NewsSearchParams\SearchBy\NewsSearchByNaturalLanguage;
 use ContextDev\News\NewsSearchParams\SortBy;
 
 /**
- * Find news about a company by name, domain, ticker, or ISIN, or search all news with a natural-language query. Each article includes its publisher, type of coverage, and, for company searches, whether the company is the main subject. Narrow results by publisher, country, language, article type, or publish date.
+ * Search live and historical news from publishers worldwide. Track a company by name, domain, ticker, or ISIN, or ask for any topic in plain language.
  *
  * @see ContextDev\Services\NewsService::search()
  *
@@ -42,7 +42,7 @@ final class NewsSearchParams implements BaseModel
     use SdkParams;
 
     /**
-     * What to search for: news about a specific company, or a natural-language query across all news.
+     * Search for news about one company, or search all news in plain language.
      *
      * @var SearchByVariants $searchBy
      */
@@ -56,7 +56,7 @@ final class NewsSearchParams implements BaseModel
     public ?string $cursor;
 
     /**
-     * Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date` (epoch milliseconds).
+     * Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, plus an optional `date`.
      */
     #[Optional]
     public ?FilterBy $filterBy;
@@ -68,7 +68,7 @@ final class NewsSearchParams implements BaseModel
     public ?int $limit;
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -76,13 +76,13 @@ final class NewsSearchParams implements BaseModel
     public ?array $policies;
 
     /**
-     * How to order results. Company searches default to `newest`; natural-language searches always use `relevance`.
+     * How to order results. Company searches default to `newest`; plain-language searches always use `relevance`.
      */
     #[Optional]
     public ?SortBy $sortBy;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -143,7 +143,7 @@ final class NewsSearchParams implements BaseModel
     }
 
     /**
-     * What to search for: news about a specific company, or a natural-language query across all news.
+     * Search for news about one company, or search all news in plain language.
      *
      * @param SearchByShape $searchBy
      */
@@ -168,7 +168,7 @@ final class NewsSearchParams implements BaseModel
     }
 
     /**
-     * Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date` (epoch milliseconds).
+     * Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, plus an optional `date`.
      *
      * @param FilterBy|FilterByShape $filterBy
      */
@@ -192,7 +192,7 @@ final class NewsSearchParams implements BaseModel
     }
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -205,7 +205,7 @@ final class NewsSearchParams implements BaseModel
     }
 
     /**
-     * How to order results. Company searches default to `newest`; natural-language searches always use `relevance`.
+     * How to order results. Company searches default to `newest`; plain-language searches always use `relevance`.
      *
      * @param SortBy|SortByShape $sortBy
      */
@@ -218,7 +218,7 @@ final class NewsSearchParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */

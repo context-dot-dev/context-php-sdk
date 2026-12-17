@@ -14,7 +14,7 @@ use ContextDev\Web\WebScrapeParams\ScreenshotParams\Area\UnionMember2;
 use ContextDev\Web\WebScrapeParams\ScreenshotParams\Format;
 
 /**
- * Options for the `screenshot` output. Requires `formats.screenshot: true`.
+ * Options for the `screenshot` output. Use with `formats.screenshot: true`.
  *
  * @phpstan-import-type AreaVariants from \ContextDev\Web\WebScrapeParams\ScreenshotParams\Area
  * @phpstan-import-type AreaShape from \ContextDev\Web\WebScrapeParams\ScreenshotParams\Area

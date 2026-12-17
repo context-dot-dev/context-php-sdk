@@ -11,7 +11,7 @@ use ContextDev\Monitors\MonitorListResponse\Data\Schedule\Type;
 use ContextDev\Monitors\MonitorListResponse\Data\Schedule\Unit;
 
 /**
- * Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The interval must be between 10 minutes and 1 year.
+ * Run at a fixed interval, anywhere from every 10 minutes to once a year.
  *
  * @phpstan-type ScheduleShape = array{
  *   frequency: int, type: Type|value-of<Type>, unit: Unit|value-of<Unit>
@@ -23,7 +23,7 @@ final class Schedule implements BaseModel
     use SdkModel;
 
     /**
-     * Number of `unit` periods between runs. The interval must be between 10 minutes and 1 year, so at least `10` with `minutes` and at most `365` with `days`.
+     * Number of `unit`s between runs, such as `6` with `hours`. The total must be between 10 minutes and 1 year.
      */
     #[Required]
     public int $frequency;
@@ -86,7 +86,7 @@ final class Schedule implements BaseModel
     }
 
     /**
-     * Number of `unit` periods between runs. The interval must be between 10 minutes and 1 year, so at least `10` with `minutes` and at most `365` with `days`.
+     * Number of `unit`s between runs, such as `6` with `hours`. The total must be between 10 minutes and 1 year.
      */
     public function withFrequency(int $frequency): self
     {

@@ -26,7 +26,7 @@ final class Code implements BaseModel
     public string $code;
 
     /**
-     * Confidence level for how well this NAICS code matches the company description.
+     * How well this code fits the company.
      *
      * @var value-of<Confidence> $confidence
      */
@@ -34,7 +34,7 @@ final class Code implements BaseModel
     public string $confidence;
 
     /**
-     * NAICS title.
+     * Title of the NAICS code.
      */
     #[Required]
     public string $name;
@@ -91,7 +91,7 @@ final class Code implements BaseModel
     }
 
     /**
-     * Confidence level for how well this NAICS code matches the company description.
+     * How well this code fits the company.
      *
      * @param Confidence|value-of<Confidence> $confidence
      */
@@ -104,7 +104,7 @@ final class Code implements BaseModel
     }
 
     /**
-     * NAICS title.
+     * Title of the NAICS code.
      */
     public function withName(string $name): self
     {

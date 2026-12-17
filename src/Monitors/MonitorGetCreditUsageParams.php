@@ -10,7 +10,9 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * List credits charged per monitor, highest first, from up to the 10,000 most recent runs in the time window. Pass `tag` to report on one group of monitors, such as a single customer's.
+ * See which monitors use the most credits. Filter by tag to split costs by customer, team, or project.
+ *
+ * Covers up to the 10,000 most recent runs in the time window.
  *
  * @see ContextDev\Services\MonitorsService::getCreditUsage()
  *
@@ -33,7 +35,7 @@ final class MonitorGetCreditUsageParams implements BaseModel
     public ?\DateTimeInterface $since;
 
     /**
-     * Return usage only for monitors that currently have this tag. Deleted monitors are excluded.
+     * Only include monitors that currently have this tag. Deleted monitors are left out.
      */
     #[Optional]
     public ?string $tag;
@@ -80,7 +82,7 @@ final class MonitorGetCreditUsageParams implements BaseModel
     }
 
     /**
-     * Return usage only for monitors that currently have this tag. Deleted monitors are excluded.
+     * Only include monitors that currently have this tag. Deleted monitors are left out.
      */
     public function withTag(string $tag): self
     {

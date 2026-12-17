@@ -14,7 +14,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * A person with their name and any available professional details.
+ * A person, with any professional details available.
  *
  * @phpstan-import-type LocationShape from \ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\Result\Entity\SearchPersonEntity\Location
  * @phpstan-import-type MatchShape from \ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\Result\Entity\SearchPersonEntity\Match_
@@ -56,7 +56,7 @@ final class SearchPersonEntity implements BaseModel
     public string $name;
 
     /**
-     * `self` describes the result itself. A `mention` is a record referenced by the result.
+     * `self` describes the result itself. `mention` is something the result references.
      *
      * @var value-of<Relation> $relation
      */
@@ -64,7 +64,7 @@ final class SearchPersonEntity implements BaseModel
     public string $relation;
 
     /**
-     * Stable identifier for the record. Always present for `self`. An unresolved mention has no ID.
+     * Stable ID of the record. Always present for `self`; missing for mentions that couldn't be matched.
      */
     #[Optional]
     public ?string $id;
@@ -94,7 +94,7 @@ final class SearchPersonEntity implements BaseModel
     public ?Match_ $match;
 
     /**
-     * Public professional profile URLs. Send one to `POST /people/enrich` as `social_urls` for the full profile.
+     * Public profile URLs. Send one to `POST /people/enrich` as `social_urls` for the full profile.
      *
      * @var list<string>|null $profiles
      */
@@ -206,7 +206,7 @@ final class SearchPersonEntity implements BaseModel
     }
 
     /**
-     * `self` describes the result itself. A `mention` is a record referenced by the result.
+     * `self` describes the result itself. `mention` is something the result references.
      *
      * @param Relation|value-of<Relation> $relation
      */
@@ -232,7 +232,7 @@ final class SearchPersonEntity implements BaseModel
     }
 
     /**
-     * Stable identifier for the record. Always present for `self`. An unresolved mention has no ID.
+     * Stable ID of the record. Always present for `self`; missing for mentions that couldn't be matched.
      */
     public function withID(string $id): self
     {
@@ -291,7 +291,7 @@ final class SearchPersonEntity implements BaseModel
     }
 
     /**
-     * Public professional profile URLs. Send one to `POST /people/enrich` as `social_urls` for the full profile.
+     * Public profile URLs. Send one to `POST /people/enrich` as `social_urls` for the full profile.
      *
      * @param list<string> $profiles
      */

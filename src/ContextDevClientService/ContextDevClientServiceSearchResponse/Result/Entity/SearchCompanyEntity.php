@@ -16,7 +16,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * A company with its name and any available business details.
+ * A company, with any business details available.
  *
  * @phpstan-import-type EmployeesShape from \ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\Result\Entity\SearchCompanyEntity\Employees
  * @phpstan-import-type FundingShape from \ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\Result\Entity\SearchCompanyEntity\Funding
@@ -63,7 +63,7 @@ final class SearchCompanyEntity implements BaseModel
     public string $name;
 
     /**
-     * `self` describes the result itself. A `mention` is a record referenced by the result.
+     * `self` describes the result itself. `mention` is something the result references.
      *
      * @var value-of<Relation> $relation
      */
@@ -71,7 +71,7 @@ final class SearchCompanyEntity implements BaseModel
     public string $relation;
 
     /**
-     * Stable identifier for the record. Always present for `self`. An unresolved mention has no ID.
+     * Stable ID of the record. Always present for `self`; missing for mentions that couldn't be matched.
      */
     #[Optional]
     public ?string $id;
@@ -236,7 +236,7 @@ final class SearchCompanyEntity implements BaseModel
     }
 
     /**
-     * `self` describes the result itself. A `mention` is a record referenced by the result.
+     * `self` describes the result itself. `mention` is something the result references.
      *
      * @param Relation|value-of<Relation> $relation
      */
@@ -262,7 +262,7 @@ final class SearchCompanyEntity implements BaseModel
     }
 
     /**
-     * Stable identifier for the record. Always present for `self`. An unresolved mention has no ID.
+     * Stable ID of the record. Always present for `self`; missing for mentions that couldn't be matched.
      */
     public function withID(string $id): self
     {

@@ -31,13 +31,13 @@ final class Funding implements BaseModel
     use SdkModel;
 
     /**
-     * Count including rounds of unknown type. Can exceed the length of `rounds`.
+     * Number of rounds, including those of unknown type.
      */
     #[Required('round_count')]
     public int $roundCount;
 
     /**
-     * Rounds of known type. Only a uniquely matched latest round can include an amount.
+     * Rounds of known type. Only the latest round can include an amount.
      *
      * @var list<Round> $rounds
      */
@@ -45,7 +45,7 @@ final class Funding implements BaseModel
     public array $rounds;
 
     /**
-     * Most recent round with a known type. `null` when no such round is known.
+     * Most recent round of known type. `null` when unknown.
      */
     #[Optional('latest_round', nullable: true)]
     public ?LatestRound $latestRound;
@@ -109,7 +109,7 @@ final class Funding implements BaseModel
     }
 
     /**
-     * Count including rounds of unknown type. Can exceed the length of `rounds`.
+     * Number of rounds, including those of unknown type.
      */
     public function withRoundCount(int $roundCount): self
     {
@@ -120,7 +120,7 @@ final class Funding implements BaseModel
     }
 
     /**
-     * Rounds of known type. Only a uniquely matched latest round can include an amount.
+     * Rounds of known type. Only the latest round can include an amount.
      *
      * @param list<Round|RoundShape> $rounds
      */
@@ -133,7 +133,7 @@ final class Funding implements BaseModel
     }
 
     /**
-     * Most recent round with a known type. `null` when no such round is known.
+     * Most recent round of known type. `null` when unknown.
      *
      * @param LatestRound|LatestRoundShape|null $latestRound
      */

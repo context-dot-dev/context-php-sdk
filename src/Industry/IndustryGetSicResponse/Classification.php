@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Industry\IndustryGetSicResponse;
 
 /**
- * Echoes back which SIC dataset was used to classify the brand.
+ * SIC list used for this result.
  */
 enum Classification: string
 {

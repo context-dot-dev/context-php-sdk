@@ -19,13 +19,9 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * One endpoint for the web, news, research papers, people, and companies. Pick where to search with `index.id`, add that index's filters, and get ranked links back. Each result can include company, person, and paper records. A `self` record describes the result. A `mention` describes a person, company, or paper it references.
+ * Search the entire internet for web pages, news articles, research papers, 1 billion people, and 100 million companies.
  *
- * Each 10 results cost 1 credit on `web`, `news`, and `scholar`, 10 on `people` (50 in `ultra` mode), and 2 on `companies` (10 in `ultra` mode). Highlights add 1 credit per 10 results.
- *
- * Page with `cursor` and `next_cursor` on every index but `web`, which returns up to 100 results in one page.
- *
- * Basic `web` searches, up to 10 results without highlights, also work without an API key, with rate limits. The other indexes and highlights need an API key.
+ * Basic web searches, up to 10 results without highlights, work without an API key, with rate limits.
  *
  * @see ContextDev\Services\ContextDevClientService::search()
  *
@@ -51,19 +47,19 @@ final class ContextDevSearchParams implements BaseModel
     use SdkParams;
 
     /**
-     * What to search for, in plain language.
+     * What to search for, in plain language. Up to 500 characters, or 5000 in `ultra` mode.
      */
     #[Required]
     public string $query;
 
     /**
-     * Send the previous page's `next_cursor` with the same `query`, `index`, and `limit` to fetch the next page.
+     * `next_cursor` from the previous page. Keep the same `query`, `index`, and `limit`. Not available on `web`, which returns every result in one page.
      */
     #[Optional]
     public ?string $cursor;
 
     /**
-     * Where to search. `id` picks the index; the other fields are that index's filters. Defaults to `{ "id": "web" }`.
+     * What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with its own filters. Defaults to `web`.
      *
      * @var IndexVariants|null $index
      */
@@ -77,7 +73,7 @@ final class ContextDevSearchParams implements BaseModel
     public ?int $limit;
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -85,7 +81,7 @@ final class ContextDevSearchParams implements BaseModel
     public ?array $policies;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -93,7 +89,7 @@ final class ContextDevSearchParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline. The request fails with 408 when it passes.
+     * Time limit for the request. It fails with 408 when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
@@ -162,7 +158,7 @@ final class ContextDevSearchParams implements BaseModel
     }
 
     /**
-     * What to search for, in plain language.
+     * What to search for, in plain language. Up to 500 characters, or 5000 in `ultra` mode.
      */
     public function withQuery(string $query): self
     {
@@ -173,7 +169,7 @@ final class ContextDevSearchParams implements BaseModel
     }
 
     /**
-     * Send the previous page's `next_cursor` with the same `query`, `index`, and `limit` to fetch the next page.
+     * `next_cursor` from the previous page. Keep the same `query`, `index`, and `limit`. Not available on `web`, which returns every result in one page.
      */
     public function withCursor(string $cursor): self
     {
@@ -184,7 +180,7 @@ final class ContextDevSearchParams implements BaseModel
     }
 
     /**
-     * Where to search. `id` picks the index; the other fields are that index's filters. Defaults to `{ "id": "web" }`.
+     * What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with its own filters. Defaults to `web`.
      *
      * @param IndexShape $index
      */
@@ -209,7 +205,7 @@ final class ContextDevSearchParams implements BaseModel
     }
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -222,7 +218,7 @@ final class ContextDevSearchParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */
@@ -235,7 +231,7 @@ final class ContextDevSearchParams implements BaseModel
     }
 
     /**
-     * Request deadline. The request fails with 408 when it passes.
+     * Time limit for the request. It fails with 408 when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */

@@ -15,7 +15,9 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Scrape up to 100,000 URLs, or crawl a site, asynchronously with every Scrape Anything format and option from `POST /web/scrape`. Poll `GET /batch/{batch_id}` or pass `webhook` to be notified when the batch finishes. URLs and credits are checked after the batch is accepted, so a batch that fails those checks ends as `failed` with a `failure` code instead of returning an error.
+ * Scrape up to 100,000 URLs or crawl a whole site in one request, with every Scrape Anything format. Get a webhook when it's done.
+ *
+ * Pass `webhook` to get notified, or track progress with `GET /batch/{batch_id}`. URLs and credits are checked after the batch is accepted, so a batch that fails those checks ends as `failed` with a `failure` code.
  *
  * @see ContextDev\Services\BatchService::submit()
  *
@@ -46,7 +48,7 @@ final class BatchSubmitParams implements BaseModel
     public Scrape|Crawl $input;
 
     /**
-     * Access policy IDs to apply to every page; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply to every page. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -62,13 +64,13 @@ final class BatchSubmitParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Webhook to notify when the batch finishes. Omit `retry` for a single attempt, or pass `retry: {}` for the default retry schedule.
+     * Webhook to notify when the batch finishes. Pass `retry: {}` for automatic retries, or omit `retry` for a single attempt.
      */
     #[Optional]
     public ?Webhook $webhook;
 
     /**
-     * Unique key for this submission. Retrying with the same key and body returns the original batch instead of creating another; a different body returns `409`.
+     * Unique key for this submission. Retrying with the same key and body returns the original batch instead of a new one.
      */
     #[Optional]
     public ?string $idempotencyKey;
@@ -135,7 +137,7 @@ final class BatchSubmitParams implements BaseModel
     }
 
     /**
-     * Access policy IDs to apply to every page; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply to every page. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -161,7 +163,7 @@ final class BatchSubmitParams implements BaseModel
     }
 
     /**
-     * Webhook to notify when the batch finishes. Omit `retry` for a single attempt, or pass `retry: {}` for the default retry schedule.
+     * Webhook to notify when the batch finishes. Pass `retry: {}` for automatic retries, or omit `retry` for a single attempt.
      *
      * @param Webhook|WebhookShape $webhook
      */
@@ -174,7 +176,7 @@ final class BatchSubmitParams implements BaseModel
     }
 
     /**
-     * Unique key for this submission. Retrying with the same key and body returns the original batch instead of creating another; a different body returns `409`.
+     * Unique key for this submission. Retrying with the same key and body returns the original batch instead of a new one.
      */
     public function withIdempotencyKey(string $idempotencyKey): self
     {

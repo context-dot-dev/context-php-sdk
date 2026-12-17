@@ -10,7 +10,7 @@ use ContextDev\Core\Conversion\Contracts\ConverterSource;
 use ContextDev\Web\WebScrapeParams\SharedParams\IncludeFrames\UnionMember1;
 
 /**
- * Which iframes to inline in HTML and text outputs. Screenshots always show visible frames. `auto` inlines only iframes that hold page content, such as same-site documents, framesets, job boards, forms, and embedded documents, and skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+ * Which iframes to include in HTML and text outputs. `auto` includes the ones that hold page content and skips ads and widgets. `true` includes every iframe; `false` includes none.
  *
  * @phpstan-type IncludeFramesVariants = bool|value-of<UnionMember1>
  * @phpstan-type IncludeFramesShape = IncludeFramesVariants

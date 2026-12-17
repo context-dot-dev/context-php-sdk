@@ -37,7 +37,7 @@ final class IndustryGetNaicsResponse implements BaseModel
     public string $requestID;
 
     /**
-     * Array of NAICS codes and titles.
+     * NAICS codes for the company.
      *
      * @var list<Code>|null $codes
      */
@@ -45,7 +45,7 @@ final class IndustryGetNaicsResponse implements BaseModel
     public ?array $codes;
 
     /**
-     * Domain found for the brand.
+     * Domain of the company.
      */
     #[Optional]
     public ?string $domain;
@@ -57,7 +57,7 @@ final class IndustryGetNaicsResponse implements BaseModel
     public ?KeyMetadata $keyMetadata;
 
     /**
-     * True when the timeout ended processing and this response contains only usable results completed so far. Unfinished results are omitted.
+     * `true` when time ran out, so only the results that finished are included.
      */
     #[Optional]
     public ?bool $partial;
@@ -69,7 +69,7 @@ final class IndustryGetNaicsResponse implements BaseModel
     public ?string $status;
 
     /**
-     * Industry classification type, for naics api it will be `naics`.
+     * Always `naics`.
      */
     #[Optional]
     public ?string $type;
@@ -136,7 +136,7 @@ final class IndustryGetNaicsResponse implements BaseModel
     }
 
     /**
-     * Array of NAICS codes and titles.
+     * NAICS codes for the company.
      *
      * @param list<Code|CodeShape> $codes
      */
@@ -149,7 +149,7 @@ final class IndustryGetNaicsResponse implements BaseModel
     }
 
     /**
-     * Domain found for the brand.
+     * Domain of the company.
      */
     public function withDomain(string $domain): self
     {
@@ -173,7 +173,7 @@ final class IndustryGetNaicsResponse implements BaseModel
     }
 
     /**
-     * True when the timeout ended processing and this response contains only usable results completed so far. Unfinished results are omitted.
+     * `true` when time ran out, so only the results that finished are included.
      */
     public function withPartial(bool $partial): self
     {
@@ -195,7 +195,7 @@ final class IndustryGetNaicsResponse implements BaseModel
     }
 
     /**
-     * Industry classification type, for naics api it will be `naics`.
+     * Always `naics`.
      */
     public function withType(string $type): self
     {

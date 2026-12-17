@@ -52,7 +52,7 @@ final class Data implements BaseModel
     public ?\DateTimeInterface $publishedAt;
 
     /**
-     * Passage that matches the query, or the opening passage when the query is only a paper ID.
+     * Passage that matches your query, or the opening passage when you send only a paper ID.
      */
     #[Required]
     public string $snippet;
@@ -180,7 +180,7 @@ final class Data implements BaseModel
     }
 
     /**
-     * Passage that matches the query, or the opening passage when the query is only a paper ID.
+     * Passage that matches your query, or the opening passage when you send only a paper ID.
      */
     public function withSnippet(string $snippet): self
     {

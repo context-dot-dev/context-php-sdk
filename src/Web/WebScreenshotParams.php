@@ -17,7 +17,7 @@ use ContextDev\Web\WebScreenshotParams\Viewport;
 use ContextDev\Web\WebScreenshotParams\Zdr;
 
 /**
- * Capture a screenshot of a website's home page, a page type such as pricing, or an exact URL. Returns the visible viewport, a scroll slice, or the full page.
+ * Screenshot any website: its home page, a page type such as pricing, or an exact URL. Capture the viewport, a slice, or the full page.
  *
  * @see ContextDev\Services\WebService::screenshot()
  *
@@ -56,7 +56,7 @@ final class WebScreenshotParams implements BaseModel
     public ?bool $clearPopups;
 
     /**
-     * Emulate a light or dark color scheme.
+     * View the page in light or dark mode.
      *
      * @var value-of<ColorScheme>|null $colorScheme
      */
@@ -106,7 +106,7 @@ final class WebScreenshotParams implements BaseModel
     public ?array $headers;
 
     /**
-     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 1 day.
      */
     #[Optional(nullable: true)]
     public ?int $maxAgeMs;
@@ -126,7 +126,7 @@ final class WebScreenshotParams implements BaseModel
     public ?int $scrollOffset;
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @var list<string>|null $tags
      */
@@ -134,7 +134,7 @@ final class WebScreenshotParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
@@ -146,7 +146,7 @@ final class WebScreenshotParams implements BaseModel
     public ?Viewport $viewport;
 
     /**
-     * Time to wait after the page loads before capturing, in milliseconds. `0` waits 500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms, or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+     * Time to wait after the page loads before capturing, in milliseconds. `0` waits 500 ms. `timeoutOpts.milliseconds` must be at least 10000 ms longer, or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
      */
     #[Optional(nullable: true)]
     public ?int $waitForMs;
@@ -231,7 +231,7 @@ final class WebScreenshotParams implements BaseModel
     }
 
     /**
-     * Emulate a light or dark color scheme.
+     * View the page in light or dark mode.
      *
      * @param ColorScheme|value-of<ColorScheme> $colorScheme
      */
@@ -317,7 +317,7 @@ final class WebScreenshotParams implements BaseModel
     }
 
     /**
-     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 1 day.
      */
     public function withMaxAgeMs(?int $maxAgeMs): self
     {
@@ -352,7 +352,7 @@ final class WebScreenshotParams implements BaseModel
     }
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @param list<string> $tags
      */
@@ -365,7 +365,7 @@ final class WebScreenshotParams implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */
@@ -391,7 +391,7 @@ final class WebScreenshotParams implements BaseModel
     }
 
     /**
-     * Time to wait after the page loads before capturing, in milliseconds. `0` waits 500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms, or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+     * Time to wait after the page loads before capturing, in milliseconds. `0` waits 500 ms. `timeoutOpts.milliseconds` must be at least 10000 ms longer, or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
      */
     public function withWaitForMs(?int $waitForMs): self
     {

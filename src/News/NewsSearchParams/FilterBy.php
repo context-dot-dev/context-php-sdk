@@ -13,7 +13,7 @@ use ContextDev\News\NewsSearchParams\FilterBy\Date;
 use ContextDev\News\NewsSearchParams\FilterBy\SourceCountry;
 
 /**
- * Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date` (epoch milliseconds).
+ * Narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, plus an optional `date`.
  *
  * @phpstan-import-type DateShape from \ContextDev\News\NewsSearchParams\FilterBy\Date
  *

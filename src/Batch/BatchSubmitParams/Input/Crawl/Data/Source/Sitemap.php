@@ -11,7 +11,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Scrape the pages listed in a domain's sitemap. Links on those pages are not followed.
+ * Scrape every page in a domain's sitemap. Links on those pages are not followed.
  *
  * @phpstan-import-type ControlsShape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\Source\Sitemap\Controls
  *
@@ -39,7 +39,7 @@ final class Sitemap implements BaseModel
     public string $domain;
 
     /**
-     * Limits and filters for the sitemap URLs. Links on sitemap pages are never followed.
+     * Limits and filters for the sitemap URLs.
      */
     #[Optional]
     public ?Controls $controls;
@@ -108,7 +108,7 @@ final class Sitemap implements BaseModel
     }
 
     /**
-     * Limits and filters for the sitemap URLs. Links on sitemap pages are never followed.
+     * Limits and filters for the sitemap URLs.
      *
      * @param Controls|ControlsShape $controls
      */

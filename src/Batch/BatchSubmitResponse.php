@@ -112,7 +112,7 @@ final class BatchSubmitResponse implements BaseModel
     public string $requestID;
 
     /**
-     * Current state. `pending` batches are being validated or are waiting for a slot under your plan's concurrent batch limit, `queued` batches are ready to start, and `running` batches are scraping. `completed`, `cancelled`, and `failed` are final.
+     * `pending` is being validated or waiting for a slot, `queued` is ready to start, and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
      *
      * @var value-of<Status> $status
      */
@@ -134,7 +134,7 @@ final class BatchSubmitResponse implements BaseModel
     public ?KeyMetadata $keyMetadata;
 
     /**
-     * Secret for verifying `X-Context-Signature` on this batch's webhooks. Returned only here and only when you set a webhook, so store it.
+     * Secret for verifying this batch's webhooks with `X-Context-Signature`. Returned only here, so store it.
      */
     #[Optional('webhook_secret')]
     public ?string $webhookSecret;
@@ -361,7 +361,7 @@ final class BatchSubmitResponse implements BaseModel
     }
 
     /**
-     * Current state. `pending` batches are being validated or are waiting for a slot under your plan's concurrent batch limit, `queued` batches are ready to start, and `running` batches are scraping. `completed`, `cancelled`, and `failed` are final.
+     * `pending` is being validated or waiting for a slot, `queued` is ready to start, and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
      *
      * @param Status|value-of<Status> $status
      */
@@ -400,7 +400,7 @@ final class BatchSubmitResponse implements BaseModel
     }
 
     /**
-     * Secret for verifying `X-Context-Signature` on this batch's webhooks. Returned only here and only when you set a webhook, so store it.
+     * Secret for verifying this batch's webhooks with `X-Context-Signature`. Returned only here, so store it.
      */
     public function withWebhookSecret(string $webhookSecret): self
     {

@@ -60,7 +60,7 @@ final class WebSearchResponse implements BaseModel
     public ?KeyMetadata $keyMetadata;
 
     /**
-     * `true` when the deadline passed with `timeoutOpts.behavior` set to `return-partial`. Only results finished in time are included. Partial results are not cached.
+     * `true` when time ran out with `return-partial`, so only the pages that finished are included. Partial results are not cached.
      */
     #[Optional]
     public ?bool $partial;
@@ -180,7 +180,7 @@ final class WebSearchResponse implements BaseModel
     }
 
     /**
-     * `true` when the deadline passed with `timeoutOpts.behavior` set to `return-partial`. Only results finished in time are included. Partial results are not cached.
+     * `true` when time ran out with `return-partial`, so only the pages that finished are included. Partial results are not cached.
      */
     public function withPartial(bool $partial): self
     {

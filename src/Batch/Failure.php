@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Why the batch as a whole failed. Individual page failures are counted in `page_errors`.
+ * Why the whole batch failed. Single page failures are counted in `page_errors`.
  *
  * @phpstan-type FailureShape = array{code: string, message: string}
  */

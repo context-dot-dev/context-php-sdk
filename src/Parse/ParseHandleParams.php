@@ -13,7 +13,9 @@ use ContextDev\Parse\ParseHandleParams\Pdf;
 use ContextDev\Parse\ParseHandleParams\Zdr;
 
 /**
- * Convert a file to Markdown. Handles PDF, Word, Excel, PowerPoint, HTML, XML, CSV, JSON, YAML, source code, subtitles, images, and WARC archives. Send the raw bytes as the request body; set `ocr=true` to read scanned pages and images.
+ * Turn PDFs, Word, Excel, PowerPoint, images, and 40+ other file types into clean Markdown. Set `ocr=true` to read scanned pages and images.
+ *
+ * Send the raw file bytes as the request body.
  *
  * @see ContextDev\Services\ParseService::handle()
  *
@@ -48,13 +50,13 @@ final class ParseHandleParams implements BaseModel
     public ?string $client;
 
     /**
-     * Describe each chart, diagram, map or picture in a PDF in words, so figures are searchable. Each description follows the figure's caption as a `> **[Figure description]**` quote, and states only what the figure shows, never values read off it. Adds 1 credit per page with a described figure.
+     * Describe charts, diagrams, maps, and pictures in a PDF in words, so figures are searchable. Added after each caption as a `> **[Figure description]**` quote, without exact values. Adds 1 credit per page with a described figure.
      */
     #[Optional]
     public ?bool $describeFigures;
 
     /**
-     * File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`, `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the `Content-Type` header is missing or generic.
+     * File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or `warc.gz`. Send it when `Content-Type` is missing or generic.
      *
      * @var value-of<Extension>|null $extension
      */
@@ -62,7 +64,7 @@ final class ParseHandleParams implements BaseModel
     public ?string $extension;
 
     /**
-     * OCR every PDF page in the `pdf` page range, even pages with a readable text layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit per page read.
+     * Read every PDF page with OCR, even pages that already have text. Turns on `ocr`. Adds 1 credit per page read.
      */
     #[Optional]
     public ?bool $forceOcr;
@@ -80,13 +82,13 @@ final class ParseHandleParams implements BaseModel
     public ?bool $includeLinks;
 
     /**
-     * Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is the original 1-based page number.
+     * Start each PDF page with a `<!-- page N -->` marker, where `N` is the original page number.
      */
     #[Optional]
     public ?bool $includeNumberedPages;
 
     /**
-     * Read text from images and scanned PDF pages with OCR, within the `pdf` page range. Adds 1 credit per page read.
+     * Read text in images and scanned PDF pages. Adds 1 credit per page read.
      */
     #[Optional]
     public ?bool $ocr;
@@ -104,7 +106,7 @@ final class ParseHandleParams implements BaseModel
     public ?bool $shortenBase64Images;
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @var list<string>|null $tags
      */
@@ -112,7 +114,7 @@ final class ParseHandleParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Keep only the main content, without navigation, headers, footers, or sidebars. Applies to HTML-like inputs.
+     * Keep only the main content, without navigation, headers, footers, or sidebars. Works on HTML-like files.
      */
     #[Optional]
     public ?bool $useMainContentOnly;
@@ -186,7 +188,7 @@ final class ParseHandleParams implements BaseModel
     }
 
     /**
-     * Describe each chart, diagram, map or picture in a PDF in words, so figures are searchable. Each description follows the figure's caption as a `> **[Figure description]**` quote, and states only what the figure shows, never values read off it. Adds 1 credit per page with a described figure.
+     * Describe charts, diagrams, maps, and pictures in a PDF in words, so figures are searchable. Added after each caption as a `> **[Figure description]**` quote, without exact values. Adds 1 credit per page with a described figure.
      */
     public function withDescribeFigures(bool $describeFigures): self
     {
@@ -197,7 +199,7 @@ final class ParseHandleParams implements BaseModel
     }
 
     /**
-     * File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`, `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the `Content-Type` header is missing or generic.
+     * File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or `warc.gz`. Send it when `Content-Type` is missing or generic.
      *
      * @param Extension|value-of<Extension> $extension
      */
@@ -210,7 +212,7 @@ final class ParseHandleParams implements BaseModel
     }
 
     /**
-     * OCR every PDF page in the `pdf` page range, even pages with a readable text layer, and use the OCR text for each page it reads. Implies `ocr`. Adds 1 credit per page read.
+     * Read every PDF page with OCR, even pages that already have text. Turns on `ocr`. Adds 1 credit per page read.
      */
     public function withForceOcr(bool $forceOcr): self
     {
@@ -243,7 +245,7 @@ final class ParseHandleParams implements BaseModel
     }
 
     /**
-     * Start each PDF page in the Markdown with a `<!-- page N -->` line, where `N` is the original 1-based page number.
+     * Start each PDF page with a `<!-- page N -->` marker, where `N` is the original page number.
      */
     public function withIncludeNumberedPages(bool $includeNumberedPages): self
     {
@@ -254,7 +256,7 @@ final class ParseHandleParams implements BaseModel
     }
 
     /**
-     * Read text from images and scanned PDF pages with OCR, within the `pdf` page range. Adds 1 credit per page read.
+     * Read text in images and scanned PDF pages. Adds 1 credit per page read.
      */
     public function withOcr(bool $ocr): self
     {
@@ -289,7 +291,7 @@ final class ParseHandleParams implements BaseModel
     }
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @param list<string> $tags
      */
@@ -302,7 +304,7 @@ final class ParseHandleParams implements BaseModel
     }
 
     /**
-     * Keep only the main content, without navigation, headers, footers, or sidebars. Applies to HTML-like inputs.
+     * Keep only the main content, without navigation, headers, footers, or sidebars. Works on HTML-like files.
      */
     public function withUseMainContentOnly(bool $useMainContentOnly): self
     {

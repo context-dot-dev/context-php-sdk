@@ -19,9 +19,9 @@ use ContextDev\Web\WebSearchParams\TimeoutOpts;
 use ContextDev\Web\WebSearchParams\Zdr;
 
 /**
- * Search the web and get ranked results, with optional page Markdown or query-relevant passages for each one. Supports search operators and filters for domain, freshness, country, and language.
+ * Search the entire internet and get ranked results, with full-page Markdown or just the passages that match your query. Filter by domain, freshness, country, and language.
  *
- * Basic searches also work without an API key, with rate limits. Markdown and highlights need an API key.
+ * Basic searches work without an API key, with rate limits. Markdown and highlights need an API key.
  *
  * @deprecated Use client.search() instead.
  * @see ContextDev\Services\WebService::search()
@@ -92,7 +92,7 @@ final class WebSearchParams implements BaseModel
     public ?string $freshness;
 
     /**
-     * Return passages from each result page relevant to the top-level `query`; this object only configures the output. Pages are read with the `markdownOptions` settings.
+     * Return the passages of each result that match the top-level `query`. Pages are read with the `markdownOptions` settings.
      */
     #[Optional(nullable: true)]
     public ?HighlightsOptions $highlightsOptions;
@@ -126,7 +126,7 @@ final class WebSearchParams implements BaseModel
     public ?int $numResults;
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -134,7 +134,7 @@ final class WebSearchParams implements BaseModel
     public ?array $policies;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -142,7 +142,7 @@ final class WebSearchParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
@@ -291,7 +291,7 @@ final class WebSearchParams implements BaseModel
     }
 
     /**
-     * Return passages from each result page relevant to the top-level `query`; this object only configures the output. Pages are read with the `markdownOptions` settings.
+     * Return the passages of each result that match the top-level `query`. Pages are read with the `markdownOptions` settings.
      *
      * @param HighlightsOptions|HighlightsOptionsShape|null $highlightsOptions
      */
@@ -356,7 +356,7 @@ final class WebSearchParams implements BaseModel
     }
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -369,7 +369,7 @@ final class WebSearchParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */
@@ -382,7 +382,7 @@ final class WebSearchParams implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */

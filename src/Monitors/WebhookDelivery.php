@@ -60,7 +60,7 @@ final class WebhookDelivery implements BaseModel
     public ?int $httpStatus;
 
     /**
-     * Outcome of the delivery: `delivered` (2xx response), `rejected` (non-2xx response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
+     * How the delivery ended: `delivered` (2xx response), `rejected` (non-2xx response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
      *
      * @var value-of<Status> $status
      */
@@ -195,7 +195,7 @@ final class WebhookDelivery implements BaseModel
     }
 
     /**
-     * Outcome of the delivery: `delivered` (2xx response), `rejected` (non-2xx response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
+     * How the delivery ended: `delivered` (2xx response), `rejected` (non-2xx response), `failed` (no response), or `skipped_unsafe_url` (the URL isn't a safe public endpoint).
      *
      * @param Status|value-of<Status> $status
      */

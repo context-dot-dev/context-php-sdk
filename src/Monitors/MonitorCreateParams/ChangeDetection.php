@@ -11,7 +11,7 @@ use ContextDev\Monitors\MonitorCreateParams\ChangeDetection\MonitorsExactChangeD
 use ContextDev\Monitors\MonitorCreateParams\ChangeDetection\MonitorsSemanticChangeDetection;
 
 /**
- * How changes are judged. Defaults to `semantic` for extract and search targets and for page targets with `instructions`; otherwise `exact`. Sitemap targets support only `exact`, and extract targets only `semantic`.
+ * How changes are judged. Defaults to `semantic` for extract targets, search targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only `exact`, and extract targets only `semantic`.
  *
  * @phpstan-import-type MonitorsExactChangeDetectionShape from \ContextDev\Monitors\MonitorCreateParams\ChangeDetection\MonitorsExactChangeDetection
  * @phpstan-import-type MonitorsSemanticChangeDetectionShape from \ContextDev\Monitors\MonitorCreateParams\ChangeDetection\MonitorsSemanticChangeDetection

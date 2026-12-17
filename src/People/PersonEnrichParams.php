@@ -16,7 +16,9 @@ use ContextDev\People\PersonEnrichParams\TimeoutOpts;
 use ContextDev\People\PersonEnrichParams\Zdr;
 
 /**
- * Match a person from a work email, a profile URL, or a name with company, education, or location context, and get their profile with an identity-match score from 0 to 100. The best candidate is returned even when the match is weak, so set a score threshold for your workflow. `not_found` results are free.
+ * Turn a work email, profile URL, or name into a full professional profile, with work history, education, and a match score from 0 to 100.
+ *
+ * You always get the best candidate, even a weak one, so set a score threshold. `not_found` results are free.
  *
  * @see ContextDev\Services\PeopleService::enrich()
  *
@@ -71,13 +73,13 @@ final class PersonEnrichParams implements BaseModel
     public ?Location $location;
 
     /**
-     * Name of the person. Without an email or profile URL, send both `first` and `last` plus `company`, `education`, or `location`.
+     * Name of the person. Without an email or profile URL, send `first`, `last`, and `company`, `education`, or `location`.
      */
     #[Optional]
     public ?Name $name;
 
     /**
-     * Public profile URLs for the person. A person-profile URL is enough to identify them without a name.
+     * Public profile URLs for the person. One is enough to identify them.
      *
      * @var list<string>|null $socialURLs
      */
@@ -85,7 +87,7 @@ final class PersonEnrichParams implements BaseModel
     public ?array $socialURLs;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -93,7 +95,7 @@ final class PersonEnrichParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
@@ -202,7 +204,7 @@ final class PersonEnrichParams implements BaseModel
     }
 
     /**
-     * Name of the person. Without an email or profile URL, send both `first` and `last` plus `company`, `education`, or `location`.
+     * Name of the person. Without an email or profile URL, send `first`, `last`, and `company`, `education`, or `location`.
      *
      * @param Name|NameShape $name
      */
@@ -215,7 +217,7 @@ final class PersonEnrichParams implements BaseModel
     }
 
     /**
-     * Public profile URLs for the person. A person-profile URL is enough to identify them without a name.
+     * Public profile URLs for the person. One is enough to identify them.
      *
      * @param list<string> $socialURLs
      */
@@ -228,7 +230,7 @@ final class PersonEnrichParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */
@@ -241,7 +243,7 @@ final class PersonEnrichParams implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */

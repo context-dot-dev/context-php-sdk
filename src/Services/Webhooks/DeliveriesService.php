@@ -17,7 +17,7 @@ use ContextDev\Webhooks\Deliveries\DeliveryListResponse;
 use ContextDev\Webhooks\Deliveries\DeliveryRetryResponse;
 
 /**
- * Inspect and retry batch and monitor webhook deliveries.
+ * See every webhook delivery for your batches and monitors, and resend the ones you missed.
  *
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
  */
@@ -39,10 +39,10 @@ final class DeliveriesService implements DeliveriesContract
     /**
      * @api
      *
-     * Retrieve a webhook delivery's status, retry settings, and most recent attempt.
+     * Find out whether a webhook arrived, what happened on the last attempt, and when the next retry is due.
      *
      * @param string $deliveryID ID of the delivery
-     * @param list<string> $tags Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * @param list<string> $tags Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -63,7 +63,7 @@ final class DeliveriesService implements DeliveriesContract
     /**
      * @api
      *
-     * List webhook deliveries for your batches or monitors from the last 30 days, newest first. Filter by source, status, or creation time.
+     * See every webhook sent for your batches or monitors in the last 30 days, newest first. Filter by source, status, or time.
      *
      * @param Type|value-of<Type> $type list monitor webhook deliveries
      * @param string $batchID filter by batch ID
@@ -71,7 +71,7 @@ final class DeliveriesService implements DeliveriesContract
      * @param string $cursor Cursor from the previous page's `next_cursor`. Omit for the first page.
      * @param int $limit maximum number of deliveries to return per page
      * @param Status|value-of<Status> $status filter by delivery status
-     * @param list<string> $tags Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * @param list<string> $tags Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      * @param string $monitorID filter by monitor ID
      * @param string $runID filter by monitor run ID
      * @param RequestOpts|null $requestOptions
@@ -113,12 +113,12 @@ final class DeliveriesService implements DeliveriesContract
     /**
      * @api
      *
-     * List a webhook delivery's attempts, newest first.
+     * See every attempt to deliver a webhook, newest first, with the status code or error from your endpoint.
      *
      * @param string $deliveryID ID of the delivery
      * @param string $cursor Cursor from the previous page's `next_cursor`. Omit for the first page.
      * @param int $limit maximum number of attempts to return per page
-     * @param list<string> $tags Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * @param list<string> $tags Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -143,12 +143,12 @@ final class DeliveriesService implements DeliveriesContract
     /**
      * @api
      *
-     * Resend a delivery's original payload to the source's current webhook URL, signed with its current secret. Available for 7 days after the event.
+     * Missed a webhook? Resend the original payload to your current URL, signed with your current secret. Available for 7 days after the event.
      *
      * @param string $deliveryID path param: ID of the delivery
      * @param bool $force body param: Resend even if the delivery already succeeded
-     * @param list<string> $tags Body param: Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
-     * @param string $idempotencyKey Header param: Unique key for this retry. Repeating the request with the same key does not send the payload again.
+     * @param list<string> $tags Body param: Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
+     * @param string $idempotencyKey Header param: Unique key for this retry. Sending the same key again never resends the payload.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

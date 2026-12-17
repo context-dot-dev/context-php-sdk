@@ -142,7 +142,7 @@ final class Product implements BaseModel
     public array $targetAudience;
 
     /**
-     * Product variants, such as colors or sizes, with their attributes and images. `[]` when none are found. May not include every variant the store offers.
+     * Product variants, such as colors or sizes. May not include every variant the store offers.
      *
      * @var list<Variant> $variants
      */
@@ -433,7 +433,7 @@ final class Product implements BaseModel
     }
 
     /**
-     * Product variants, such as colors or sizes, with their attributes and images. `[]` when none are found. May not include every variant the store offers.
+     * Product variants, such as colors or sizes. May not include every variant the store offers.
      *
      * @param list<Variant|VariantShape> $variants
      */

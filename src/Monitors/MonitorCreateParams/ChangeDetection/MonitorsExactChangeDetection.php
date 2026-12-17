@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Report every change: visible-text diffs for pages, added or removed URLs for sitemaps, and every new result for searches.
+ * Report every change: text on pages, URLs in sitemaps, and new results for searches.
  *
  * @phpstan-type MonitorsExactChangeDetectionShape = array{type: 'exact'}
  */

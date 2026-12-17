@@ -19,7 +19,7 @@ use ContextDev\Web\WebWebCrawlMdParams\TimeoutOpts;
 use ContextDev\Web\WebWebCrawlMdParams\Zdr;
 
 /**
- * Crawl up to 500 pages from a start URL and get each page back as Markdown with metadata. Control scope with depth limits, regex patterns, and subdomain rules. For larger crawls, use a batch.
+ * Give it one URL and get up to 500 pages back as clean Markdown. Control the crawl by depth, path, and subdomain. Need more? Batches crawl up to 100,000.
  *
  * @see ContextDev\Services\WebService::webCrawlMd()
  *
@@ -78,7 +78,7 @@ final class WebWebCrawlMdParams implements BaseModel
     public ?string $country;
 
     /**
-     * Your own HTTP proxy. Pages are fetched only through it and skip the cache. Cannot be combined with `country`.
+     * Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be combined with `country`.
      */
     #[Optional]
     public ?CustomProxy $customProxy;
@@ -92,19 +92,19 @@ final class WebWebCrawlMdParams implements BaseModel
     public ?array $excludeSelectors;
 
     /**
-     * Never follow or scrape URLs matching this regex, even when they match `urlRegex`. The start URL is always scraped.
+     * Skip URLs matching this regex, even when they match `urlRegex`. The start URL is always scraped.
      */
     #[Optional('excludeUrlRegex')]
     public ?string $excludeURLRegex;
 
     /**
-     * Follow links to subdomains of the start URL's domain, such as `docs.example.com` from `example.com`. `www` and the apex domain always count as the same site.
+     * Follow links to subdomains, such as `docs.example.com` from `example.com`.
      */
     #[Optional]
     public ?bool $followSubdomains;
 
     /**
-     * Which iframe contents to include in each page's Markdown. `auto` inlines only iframes that hold page content, such as same-site documents, framesets, job boards, forms, and embedded documents, and skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+     * Which iframes to include in each page's Markdown. `auto` includes the ones that hold page content and skips ads and widgets. `true` includes every iframe; `false` includes none.
      *
      * @var IncludeFramesVariants|null $includeFrames
      */
@@ -132,7 +132,7 @@ final class WebWebCrawlMdParams implements BaseModel
     public ?array $includeSelectors;
 
     /**
-     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 1 day.
      */
     #[Optional(nullable: true)]
     public ?int $maxAgeMs;
@@ -156,7 +156,7 @@ final class WebWebCrawlMdParams implements BaseModel
     public ?Pdf $pdf;
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -164,7 +164,7 @@ final class WebWebCrawlMdParams implements BaseModel
     public ?array $policies;
 
     /**
-     * Wait briefly for CSS animations and transitions to settle before reading each page.
+     * Let CSS animations and transitions settle before reading each page.
      */
     #[Optional]
     public ?bool $settleAnimations;
@@ -176,7 +176,7 @@ final class WebWebCrawlMdParams implements BaseModel
     public ?bool $shortenBase64Images;
 
     /**
-     * Markdown sources in order of preference: `html-conversion` converts the page HTML, `markdown-direct` uses Markdown the site publishes.
+     * Where to get the Markdown, in order of preference. `html-conversion` converts the page; `markdown-direct` uses Markdown the site publishes.
      *
      * @var list<value-of<SourcePreference>>|null $sourcePreference
      */
@@ -184,13 +184,13 @@ final class WebWebCrawlMdParams implements BaseModel
     public ?array $sourcePreference;
 
     /**
-     * Soft time budget for the crawl, in milliseconds. When it runs out, the crawl returns the pages collected so far. Larger values are capped at 110 seconds.
+     * Time budget for the crawl, in milliseconds. When it runs out, you get the pages collected so far.
      */
     #[Optional]
     public ?int $stopAfterMs;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -198,13 +198,13 @@ final class WebWebCrawlMdParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
 
     /**
-     * Only follow and scrape URLs matching this regex. A prefix pattern of the form `^<start URL>` also follows a redirect of the start page.
+     * Only crawl URLs matching this regex.
      */
     #[Optional]
     public ?string $urlRegex;
@@ -216,7 +216,7 @@ final class WebWebCrawlMdParams implements BaseModel
     public ?bool $useMainContentOnly;
 
     /**
-     * Time to wait after each page loads before reading it, in milliseconds. `0` waits 500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms, or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+     * Time to wait after each page loads, in milliseconds. `timeoutOpts.milliseconds` must be at least 10000 ms longer, or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
      */
     #[Optional(nullable: true)]
     public ?int $waitForMs;
@@ -349,7 +349,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Your own HTTP proxy. Pages are fetched only through it and skip the cache. Cannot be combined with `country`.
+     * Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be combined with `country`.
      *
      * @param CustomProxy|CustomProxyShape $customProxy
      */
@@ -375,7 +375,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Never follow or scrape URLs matching this regex, even when they match `urlRegex`. The start URL is always scraped.
+     * Skip URLs matching this regex, even when they match `urlRegex`. The start URL is always scraped.
      */
     public function withExcludeURLRegex(string $excludeURLRegex): self
     {
@@ -386,7 +386,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Follow links to subdomains of the start URL's domain, such as `docs.example.com` from `example.com`. `www` and the apex domain always count as the same site.
+     * Follow links to subdomains, such as `docs.example.com` from `example.com`.
      */
     public function withFollowSubdomains(bool $followSubdomains): self
     {
@@ -397,7 +397,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Which iframe contents to include in each page's Markdown. `auto` inlines only iframes that hold page content, such as same-site documents, framesets, job boards, forms, and embedded documents, and skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+     * Which iframes to include in each page's Markdown. `auto` includes the ones that hold page content and skips ads and widgets. `true` includes every iframe; `false` includes none.
      *
      * @param IncludeFramesShape $includeFrames
      */
@@ -446,7 +446,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 1 day (86400000 ms). Maximum: 30 days (2592000000 ms).
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 1 day.
      */
     public function withMaxAgeMs(?int $maxAgeMs): self
     {
@@ -492,7 +492,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -505,7 +505,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Wait briefly for CSS animations and transitions to settle before reading each page.
+     * Let CSS animations and transitions settle before reading each page.
      */
     public function withSettleAnimations(bool $settleAnimations): self
     {
@@ -527,7 +527,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Markdown sources in order of preference: `html-conversion` converts the page HTML, `markdown-direct` uses Markdown the site publishes.
+     * Where to get the Markdown, in order of preference. `html-conversion` converts the page; `markdown-direct` uses Markdown the site publishes.
      *
      * @param list<SourcePreference|value-of<SourcePreference>> $sourcePreference
      */
@@ -540,7 +540,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Soft time budget for the crawl, in milliseconds. When it runs out, the crawl returns the pages collected so far. Larger values are capped at 110 seconds.
+     * Time budget for the crawl, in milliseconds. When it runs out, you get the pages collected so far.
      */
     public function withStopAfterMs(int $stopAfterMs): self
     {
@@ -551,7 +551,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */
@@ -564,7 +564,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */
@@ -577,7 +577,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Only follow and scrape URLs matching this regex. A prefix pattern of the form `^<start URL>` also follows a redirect of the start page.
+     * Only crawl URLs matching this regex.
      */
     public function withURLRegex(string $urlRegex): self
     {
@@ -599,7 +599,7 @@ final class WebWebCrawlMdParams implements BaseModel
     }
 
     /**
-     * Time to wait after each page loads before reading it, in milliseconds. `0` waits 500 ms. `timeoutOpts.milliseconds` must be at least `waitForMs` plus 10000 ms, or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
+     * Time to wait after each page loads, in milliseconds. `timeoutOpts.milliseconds` must be at least 10000 ms longer, or the request fails with `TIMEOUT_TOO_SHORT_FOR_WAIT`.
      */
     public function withWaitForMs(?int $waitForMs): self
     {

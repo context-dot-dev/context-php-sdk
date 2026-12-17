@@ -10,7 +10,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\News\NewsSearchParams\SortBy\Type;
 
 /**
- * How to order results. Company searches default to `newest`; natural-language searches always use `relevance`.
+ * How to order results. Company searches default to `newest`; plain-language searches always use `relevance`.
  *
  * @phpstan-type SortByShape = array{type: Type|value-of<Type>}
  */

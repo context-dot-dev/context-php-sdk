@@ -13,7 +13,7 @@ use ContextDev\Web\WebExtractStyleguideParams\TimeoutOpts;
 use ContextDev\Web\WebExtractStyleguideParams\Zdr;
 
 /**
- * Extract a website's design system: colors, typography, spacing, shadows, button and card styles, and downloadable font files. Every component style includes ready-to-use CSS.
+ * Turn any website into a design system: colors, typography, spacing, shadows, buttons, cards, and font files, with ready-to-use CSS.
  *
  * @deprecated Use client.brand.lookup() instead.
  * @see ContextDev\Services\WebService::extractStyleguide()
@@ -58,13 +58,13 @@ final class WebExtractStyleguideParams implements BaseModel
     public ?string $domain;
 
     /**
-     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are capped at 1 year.
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 90 days, capped at 1 year.
      */
     #[Optional(nullable: true)]
     public ?int $maxAgeMs;
 
     /**
-     * Comma-separated access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * Comma-separated IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -72,7 +72,7 @@ final class WebExtractStyleguideParams implements BaseModel
     public ?array $policies;
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @var list<string>|null $tags
      */
@@ -80,13 +80,13 @@ final class WebExtractStyleguideParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
 
     /**
-     * `enabled` turns off request logs and traces and keeps request and response content out of usage logs. Brand data and hosted assets may still be stored. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+     * `enabled` keeps this request out of logs and traces, and its content out of usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your organization, or returns 403 `ZDR_NOT_ENABLED`.
      *
      * @var value-of<Zdr>|null $zdr
      */
@@ -169,7 +169,7 @@ final class WebExtractStyleguideParams implements BaseModel
     }
 
     /**
-     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are capped at 1 year.
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 90 days, capped at 1 year.
      */
     public function withMaxAgeMs(?int $maxAgeMs): self
     {
@@ -180,7 +180,7 @@ final class WebExtractStyleguideParams implements BaseModel
     }
 
     /**
-     * Comma-separated access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * Comma-separated IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -193,7 +193,7 @@ final class WebExtractStyleguideParams implements BaseModel
     }
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @param list<string> $tags
      */
@@ -206,7 +206,7 @@ final class WebExtractStyleguideParams implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */
@@ -219,7 +219,7 @@ final class WebExtractStyleguideParams implements BaseModel
     }
 
     /**
-     * `enabled` turns off request logs and traces and keeps request and response content out of usage logs. Brand data and hosted assets may still be stored. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+     * `enabled` keeps this request out of logs and traces, and its content out of usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your organization, or returns 403 `ZDR_NOT_ENABLED`.
      *
      * @param Zdr|value-of<Zdr> $zdr
      */

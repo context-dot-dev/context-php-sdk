@@ -19,7 +19,7 @@ final class UtilityPrefetchEmailIdentifier implements BaseModel
     use SdkModel;
 
     /**
-     * Work email whose domain to prefetch. Free email providers such as `gmail.com` and disposable addresses are rejected with 422.
+     * Work email whose domain to prefetch. Free and disposable email providers return 422.
      */
     #[Required]
     public string $email;
@@ -58,7 +58,7 @@ final class UtilityPrefetchEmailIdentifier implements BaseModel
     }
 
     /**
-     * Work email whose domain to prefetch. Free email providers such as `gmail.com` and disposable addresses are rejected with 422.
+     * Work email whose domain to prefetch. Free and disposable email providers return 422.
      */
     public function withEmail(string $email): self
     {

@@ -12,7 +12,7 @@ use ContextDev\Core\Conversion\Contracts\Converter;
 use ContextDev\Core\Conversion\Contracts\ConverterSource;
 
 /**
- * A company with its name and any available business details.
+ * A company, with any business details available.
  *
  * @phpstan-import-type SearchCompanyEntityShape from \ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\Result\Entity\SearchCompanyEntity
  * @phpstan-import-type SearchPersonEntityShape from \ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\Result\Entity\SearchPersonEntity

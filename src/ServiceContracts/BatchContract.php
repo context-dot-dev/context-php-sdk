@@ -44,10 +44,10 @@ interface BatchContract
      *
      * @param string $cursor Cursor from the previous page's `next_cursor`. Omit for the first page.
      * @param int $limit maximum number of batches to return per page
-     * @param string $q search term matched against batch IDs, crawl sources (start URL or sitemap domain), and tags
-     * @param SearchType|value-of<SearchType> $searchType How `q` matches: `prefix` matches the start of a term, for search-as-you-type, and `exact` matches whole terms. Defaults to `prefix`.
+     * @param string $q text to search for in batch IDs, start URLs, sitemap domains, and tags
+     * @param SearchType|value-of<SearchType> $searchType How `q` matches. `prefix` (default) matches the start of a term, for search as you type. `exact` matches whole terms.
      * @param Status|value-of<Status> $status filter by batch status
-     * @param TagsShape $tags Comma-separated tags. Returns batches that have any of them. You can also repeat the `tags` parameter.
+     * @param TagsShape $tags Comma-separated tags. Returns batches that have any of them.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -93,7 +93,7 @@ interface BatchContract
      *
      * @param string $batchID ID of the batch
      * @param string $cursor Cursor from the previous page's `next_cursor`. Omit for the first page.
-     * @param int $limit Maximum number of results to return per page. A page can hold fewer to stay under about 8 MB, so page with `next_cursor` instead of counting records.
+     * @param int $limit Maximum number of results to return per page. Pages can hold fewer to stay under about 8 MB, so rely on `next_cursor`.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -109,10 +109,10 @@ interface BatchContract
      * @api
      *
      * @param InputShape $input body param: What to scrape: a list of URLs (`scrape`) or a site crawl (`crawl`)
-     * @param list<string> $policies Body param: Access policy IDs to apply to every page; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * @param list<string> $policies Body param: IDs of access policies to apply to every page. A URL must pass all of them. Access policies must be enabled for your organization.
      * @param list<string> $tags Body param: Tags to store on the batch. Filter `GET /batch/list` by them later.
-     * @param Webhook|WebhookShape $webhook Body param: Webhook to notify when the batch finishes. Omit `retry` for a single attempt, or pass `retry: {}` for the default retry schedule.
-     * @param string $idempotencyKey Header param: Unique key for this submission. Retrying with the same key and body returns the original batch instead of creating another; a different body returns `409`.
+     * @param Webhook|WebhookShape $webhook Body param: Webhook to notify when the batch finishes. Pass `retry: {}` for automatic retries, or omit `retry` for a single attempt.
+     * @param string $idempotencyKey Header param: Unique key for this submission. Retrying with the same key and body returns the original batch instead of a new one.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

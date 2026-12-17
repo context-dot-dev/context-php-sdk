@@ -12,7 +12,7 @@ use ContextDev\Monitors\MonitorListAccountChangesParams\ChangeDetectionType;
 use ContextDev\Monitors\MonitorListAccountChangesParams\TargetType;
 
 /**
- * List detected changes across all your monitors, newest first. Filter by monitor, target type, detection type, tag, or time range.
+ * See every change across all your monitors in one feed, newest first. Filter by monitor, type, tag, or time.
  *
  * @see ContextDev\Services\MonitorsService::listAccountChanges()
  *

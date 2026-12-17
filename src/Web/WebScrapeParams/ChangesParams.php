@@ -10,7 +10,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\Web\WebScrapeParams\ChangesParams\CompareBy;
 
 /**
- * Options for the `changes` output. Requires `formats.changes: true`.
+ * Options for the `changes` output. Use with `formats.changes: true`.
  *
  * @phpstan-type ChangesParamsShape = array{
  *   compareBy?: list<CompareBy|value-of<CompareBy>>|null,
@@ -24,7 +24,7 @@ final class ChangesParams implements BaseModel
     use SdkModel;
 
     /**
-     * Checks that decide `changes.data.status`: `content` compares the page content, `etag` compares its `ETag` header. The page is `changed` when any listed check changed. An `etag` check falls back to `content` when the page has no `ETag`.
+     * What counts as a change: `content` compares the page content, `etag` compares its `ETag` header. Any one can trigger it. `etag` falls back to `content` when the page has none.
      *
      * @var list<value-of<CompareBy>>|null $compareBy
      */
@@ -38,7 +38,7 @@ final class ChangesParams implements BaseModel
     public ?bool $diff;
 
     /**
-     * Keeps a separate change history for this URL. A scrape is compared only with your last scrape that used the same `streamId`.
+     * Name for a separate change history. Scrapes are compared only with others that use the same `streamId`.
      */
     #[Optional('streamId')]
     public ?string $streamID;
@@ -70,7 +70,7 @@ final class ChangesParams implements BaseModel
     }
 
     /**
-     * Checks that decide `changes.data.status`: `content` compares the page content, `etag` compares its `ETag` header. The page is `changed` when any listed check changed. An `etag` check falls back to `content` when the page has no `ETag`.
+     * What counts as a change: `content` compares the page content, `etag` compares its `ETag` header. Any one can trigger it. `etag` falls back to `content` when the page has none.
      *
      * @param list<CompareBy|value-of<CompareBy>> $compareBy
      */
@@ -94,7 +94,7 @@ final class ChangesParams implements BaseModel
     }
 
     /**
-     * Keeps a separate change history for this URL. A scrape is compared only with your last scrape that used the same `streamId`.
+     * Name for a separate change history. Scrapes are compared only with others that use the same `streamId`.
      */
     public function withStreamID(string $streamID): self
     {

@@ -37,9 +37,9 @@ interface LogsContract
      * @param int $limit maximum number of log entries to return per page
      * @param int $page page number, starting at 1
      * @param string $path filter by endpoint path, with or without the `/v1` prefix
-     * @param string $search case-insensitive text to find in the request query or body, such as a domain
+     * @param string $search Text to find in the request query or body, such as a domain. Not case-sensitive.
      * @param int $statusCode filter by exact HTTP status code
-     * @param string $tags Comma-separated tags. Returns log entries that have any of them. Up to 20 tags of 1 to 50 characters each.
+     * @param string $tags Comma-separated tags. Returns requests that have any of them. Up to 20.
      * @param \DateTimeInterface $to Return requests at or before this time. Defaults to now.
      * @param RequestOpts|null $requestOptions
      *

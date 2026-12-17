@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Retrieve a webhook delivery's status, retry settings, and most recent attempt.
+ * Find out whether a webhook arrived, what happened on the last attempt, and when the next retry is due.
  *
  * @see ContextDev\Services\Webhooks\DeliveriesService::retrieve()
  *
@@ -23,7 +23,7 @@ final class DeliveryRetrieveParams implements BaseModel
     use SdkParams;
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @var list<string>|null $tags
      */
@@ -52,7 +52,7 @@ final class DeliveryRetrieveParams implements BaseModel
     }
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @param list<string> $tags
      */

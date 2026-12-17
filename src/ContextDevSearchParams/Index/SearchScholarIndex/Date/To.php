@@ -9,7 +9,7 @@ use ContextDev\Core\Conversion\Contracts\Converter;
 use ContextDev\Core\Conversion\Contracts\ConverterSource;
 
 /**
- * Latest publish date, inclusive, as an ISO 8601 date or date-time. A date alone includes that whole day (UTC).
+ * Latest publish date, such as `2026-11-30`. A date alone includes that whole day (UTC).
  *
  * @phpstan-type ToVariants = string|\DateTimeInterface
  * @phpstan-type ToShape = ToVariants

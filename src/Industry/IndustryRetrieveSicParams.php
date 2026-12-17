@@ -14,7 +14,7 @@ use ContextDev\Industry\IndustryRetrieveSicParams\Type;
 use ContextDev\Industry\IndustryRetrieveSicParams\Zdr;
 
 /**
- * Classify a company into SIC industry codes.
+ * Turn a company's domain or name into SIC industry codes, with a confidence level for each. Choose the original 1987 codes or the latest SEC list.
  *
  * @deprecated
  * @see ContextDev\Services\IndustryService::retrieveSic()
@@ -38,25 +38,25 @@ final class IndustryRetrieveSicParams implements BaseModel
     use SdkParams;
 
     /**
-     * Brand domain or title to retrieve SIC code for. If a valid domain is provided, it will be used for classification, otherwise, we will search for the brand using the provided title.
+     * Domain or name of the company to classify.
      */
     #[Required]
     public string $input;
 
     /**
-     * Maximum number of SIC codes to return. Must be between 1 and 10. Defaults to 5.
+     * Maximum number of codes to return, from 1 to 10. Defaults to 5.
      */
     #[Optional]
     public ?int $maxResults;
 
     /**
-     * Minimum number of SIC codes to return. Must be at least 1. Defaults to 1.
+     * Minimum number of codes to return. Defaults to 1.
      */
     #[Optional]
     public ?int $minResults;
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @var list<string>|null $tags
      */
@@ -64,13 +64,13 @@ final class IndustryRetrieveSicParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
 
     /**
-     * SIC dataset: `original_sic` (1987) or `latest_sec` (current SEC list).
+     * SIC list to use: `original_sic` (1987) or `latest_sec` (the current SEC list).
      *
      * @var value-of<Type>|null $type
      */
@@ -138,7 +138,7 @@ final class IndustryRetrieveSicParams implements BaseModel
     }
 
     /**
-     * Brand domain or title to retrieve SIC code for. If a valid domain is provided, it will be used for classification, otherwise, we will search for the brand using the provided title.
+     * Domain or name of the company to classify.
      */
     public function withInput(string $input): self
     {
@@ -149,7 +149,7 @@ final class IndustryRetrieveSicParams implements BaseModel
     }
 
     /**
-     * Maximum number of SIC codes to return. Must be between 1 and 10. Defaults to 5.
+     * Maximum number of codes to return, from 1 to 10. Defaults to 5.
      */
     public function withMaxResults(int $maxResults): self
     {
@@ -160,7 +160,7 @@ final class IndustryRetrieveSicParams implements BaseModel
     }
 
     /**
-     * Minimum number of SIC codes to return. Must be at least 1. Defaults to 1.
+     * Minimum number of codes to return. Defaults to 1.
      */
     public function withMinResults(int $minResults): self
     {
@@ -171,7 +171,7 @@ final class IndustryRetrieveSicParams implements BaseModel
     }
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @param list<string> $tags
      */
@@ -184,7 +184,7 @@ final class IndustryRetrieveSicParams implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */
@@ -197,7 +197,7 @@ final class IndustryRetrieveSicParams implements BaseModel
     }
 
     /**
-     * SIC dataset: `original_sic` (1987) or `latest_sec` (current SEC list).
+     * SIC list to use: `original_sic` (1987) or `latest_sec` (the current SEC list).
      *
      * @param Type|value-of<Type> $type
      */

@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Relevant Markdown excerpts in page order. `[Heading]` adds context; `…` marks omitted text.
+ * Excerpts that best match your query, in page order. `[Heading]` adds context; `…` marks skipped text.
  *
  * @phpstan-type HighlightsShape = array{
  *   data: list<string>|null,

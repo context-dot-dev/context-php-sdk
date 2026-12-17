@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Monitors\MonitorUpdateParams;
 
 /**
- * Set `paused` to stop scheduled runs or `active` to resume them. A resumed monitor runs promptly instead of waiting a full interval.
+ * `paused` stops scheduled runs. `active` resumes them and runs the monitor promptly.
  */
 enum Status: string
 {

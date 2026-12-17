@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Resend a delivery's original payload to the source's current webhook URL, signed with its current secret. Available for 7 days after the event.
+ * Missed a webhook? Resend the original payload to your current URL, signed with your current secret. Available for 7 days after the event.
  *
  * @see ContextDev\Services\Webhooks\DeliveriesService::retry()
  *
@@ -31,7 +31,7 @@ final class DeliveryRetryParams implements BaseModel
     public ?bool $force;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -39,7 +39,7 @@ final class DeliveryRetryParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Unique key for this retry. Repeating the request with the same key does not send the payload again.
+     * Unique key for this retry. Sending the same key again never resends the payload.
      */
     #[Optional]
     public ?string $idempotencyKey;
@@ -82,7 +82,7 @@ final class DeliveryRetryParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */
@@ -95,7 +95,7 @@ final class DeliveryRetryParams implements BaseModel
     }
 
     /**
-     * Unique key for this retry. Repeating the request with the same key does not send the payload again.
+     * Unique key for this retry. Sending the same key again never resends the payload.
      */
     public function withIdempotencyKey(string $idempotencyKey): self
     {

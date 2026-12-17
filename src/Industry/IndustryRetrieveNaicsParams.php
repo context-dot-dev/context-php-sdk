@@ -13,7 +13,7 @@ use ContextDev\Industry\IndustryRetrieveNaicsParams\TimeoutOpts;
 use ContextDev\Industry\IndustryRetrieveNaicsParams\Zdr;
 
 /**
- * Classify a company into NAICS industry codes.
+ * Turn a company's domain or name into NAICS industry codes, with a confidence level for each.
  *
  * @deprecated
  * @see ContextDev\Services\IndustryService::retrieveNaics()
@@ -36,25 +36,25 @@ final class IndustryRetrieveNaicsParams implements BaseModel
     use SdkParams;
 
     /**
-     * Brand domain or title to retrieve NAICS code for. If a valid domain is provided, it will be used for classification, otherwise, we will search for the brand using the provided title.
+     * Domain or name of the company to classify.
      */
     #[Required]
     public string $input;
 
     /**
-     * Maximum number of NAICS codes to return. Must be between 1 and 10. Defaults to 5.
+     * Maximum number of codes to return, from 1 to 10. Defaults to 5.
      */
     #[Optional]
     public ?int $maxResults;
 
     /**
-     * Minimum number of NAICS codes to return. Must be at least 1. Defaults to 1.
+     * Minimum number of codes to return. Defaults to 1.
      */
     #[Optional]
     public ?int $minResults;
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @var list<string>|null $tags
      */
@@ -62,7 +62,7 @@ final class IndustryRetrieveNaicsParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
@@ -125,7 +125,7 @@ final class IndustryRetrieveNaicsParams implements BaseModel
     }
 
     /**
-     * Brand domain or title to retrieve NAICS code for. If a valid domain is provided, it will be used for classification, otherwise, we will search for the brand using the provided title.
+     * Domain or name of the company to classify.
      */
     public function withInput(string $input): self
     {
@@ -136,7 +136,7 @@ final class IndustryRetrieveNaicsParams implements BaseModel
     }
 
     /**
-     * Maximum number of NAICS codes to return. Must be between 1 and 10. Defaults to 5.
+     * Maximum number of codes to return, from 1 to 10. Defaults to 5.
      */
     public function withMaxResults(int $maxResults): self
     {
@@ -147,7 +147,7 @@ final class IndustryRetrieveNaicsParams implements BaseModel
     }
 
     /**
-     * Minimum number of NAICS codes to return. Must be at least 1. Defaults to 1.
+     * Minimum number of codes to return. Defaults to 1.
      */
     public function withMinResults(int $minResults): self
     {
@@ -158,7 +158,7 @@ final class IndustryRetrieveNaicsParams implements BaseModel
     }
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @param list<string> $tags
      */
@@ -171,7 +171,7 @@ final class IndustryRetrieveNaicsParams implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */

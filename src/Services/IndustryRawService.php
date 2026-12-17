@@ -18,7 +18,7 @@ use ContextDev\RequestOptions;
 use ContextDev\ServiceContracts\IndustryRawContract;
 
 /**
- * Extract structured data, competitors, and fonts from any website.
+ * Turn websites into structured data, competitor lists, and font files.
  *
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Industry\IndustryRetrieveNaicsParams\TimeoutOpts
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Industry\IndustryRetrieveSicParams\TimeoutOpts as TimeoutOptsShape1
@@ -37,7 +37,7 @@ final class IndustryRawService implements IndustryRawContract
      *
      * @api
      *
-     * Classify a company into NAICS industry codes.
+     * Turn a company's domain or name into NAICS industry codes, with a confidence level for each.
      *
      * @param array{
      *   input: string,
@@ -77,7 +77,7 @@ final class IndustryRawService implements IndustryRawContract
      *
      * @api
      *
-     * Classify a company into SIC industry codes.
+     * Turn a company's domain or name into SIC industry codes, with a confidence level for each. Choose the original 1987 codes or the latest SEC list.
      *
      * @param array{
      *   input: string,

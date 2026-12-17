@@ -13,7 +13,7 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * List your batches, newest first. Filter by status or tags, or search by batch ID, crawl source, or tag.
+ * See every batch you've run, newest first. Filter by status or tag, or search by ID, start URL, or domain.
  *
  * @see ContextDev\Services\BatchService::list()
  *
@@ -48,13 +48,13 @@ final class BatchListParams implements BaseModel
     public ?int $limit;
 
     /**
-     * Search term matched against batch IDs, crawl sources (start URL or sitemap domain), and tags.
+     * Text to search for in batch IDs, start URLs, sitemap domains, and tags.
      */
     #[Optional]
     public ?string $q;
 
     /**
-     * How `q` matches: `prefix` matches the start of a term, for search-as-you-type, and `exact` matches whole terms. Defaults to `prefix`.
+     * How `q` matches. `prefix` (default) matches the start of a term, for search as you type. `exact` matches whole terms.
      *
      * @var value-of<SearchType>|null $searchType
      */
@@ -70,7 +70,7 @@ final class BatchListParams implements BaseModel
     public ?string $status;
 
     /**
-     * Comma-separated tags. Returns batches that have any of them. You can also repeat the `tags` parameter.
+     * Comma-separated tags. Returns batches that have any of them.
      *
      * @var TagsVariants|null $tags
      */
@@ -134,7 +134,7 @@ final class BatchListParams implements BaseModel
     }
 
     /**
-     * Search term matched against batch IDs, crawl sources (start URL or sitemap domain), and tags.
+     * Text to search for in batch IDs, start URLs, sitemap domains, and tags.
      */
     public function withQ(string $q): self
     {
@@ -145,7 +145,7 @@ final class BatchListParams implements BaseModel
     }
 
     /**
-     * How `q` matches: `prefix` matches the start of a term, for search-as-you-type, and `exact` matches whole terms. Defaults to `prefix`.
+     * How `q` matches. `prefix` (default) matches the start of a term, for search as you type. `exact` matches whole terms.
      *
      * @param SearchType|value-of<SearchType> $searchType
      */
@@ -171,7 +171,7 @@ final class BatchListParams implements BaseModel
     }
 
     /**
-     * Comma-separated tags. Returns batches that have any of them. You can also repeat the `tags` parameter.
+     * Comma-separated tags. Returns batches that have any of them.
      *
      * @param TagsShape $tags
      */

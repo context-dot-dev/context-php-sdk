@@ -43,7 +43,7 @@ final class LogoAsset implements BaseModel
     public int $height;
 
     /**
-     * Background the image suits. `has_opaque_background` suits both, because the image has its own.
+     * Background the image suits. `has_opaque_background` works on both.
      *
      * @var value-of<Mode> $mode
      */
@@ -151,7 +151,7 @@ final class LogoAsset implements BaseModel
     }
 
     /**
-     * Background the image suits. `has_opaque_background` suits both, because the image has its own.
+     * Background the image suits. `has_opaque_background` works on both.
      *
      * @param Mode|value-of<Mode> $mode
      */

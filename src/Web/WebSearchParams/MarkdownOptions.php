@@ -45,7 +45,7 @@ final class MarkdownOptions implements BaseModel
     public ?bool $enabled;
 
     /**
-     * Which iframe contents to include in the Markdown. `auto` inlines only iframes that hold page content, such as same-site documents, framesets, job boards, forms, and embedded documents, and skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+     * Which iframe contents to include in the Markdown. `auto` includes the ones that hold page content and skips ads and widgets. `true` includes every iframe; `false` includes none.
      *
      * @var IncludeFramesVariants|null $includeFrames
      */
@@ -65,7 +65,7 @@ final class MarkdownOptions implements BaseModel
     public ?bool $includeLinks;
 
     /**
-     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 180 days (15552000000 ms) with Markdown, or 365 days (31536000000 ms) with highlights only.
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 180 days with Markdown, or 365 days with highlights only.
      */
     #[Optional(nullable: true)]
     public ?int $maxAgeMs;
@@ -83,7 +83,7 @@ final class MarkdownOptions implements BaseModel
     public ?bool $shortenBase64Images;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
@@ -154,7 +154,7 @@ final class MarkdownOptions implements BaseModel
     }
 
     /**
-     * Which iframe contents to include in the Markdown. `auto` inlines only iframes that hold page content, such as same-site documents, framesets, job boards, forms, and embedded documents, and skips ads and widgets. `true` inlines every iframe; `false` inlines none.
+     * Which iframe contents to include in the Markdown. `auto` includes the ones that hold page content and skips ads and widgets. `true` includes every iframe; `false` includes none.
      *
      * @param IncludeFramesShape $includeFrames
      */
@@ -190,7 +190,7 @@ final class MarkdownOptions implements BaseModel
     }
 
     /**
-     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 180 days (15552000000 ms) with Markdown, or 365 days (31536000000 ms) with highlights only.
+     * Maximum age of a cached result, in milliseconds. `0` always fetches fresh. Defaults to 180 days with Markdown, or 365 days with highlights only.
      */
     public function withMaxAgeMs(?int $maxAgeMs): self
     {
@@ -225,7 +225,7 @@ final class MarkdownOptions implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */

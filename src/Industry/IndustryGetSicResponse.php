@@ -39,7 +39,7 @@ final class IndustryGetSicResponse implements BaseModel
     public string $requestID;
 
     /**
-     * Echoes back which SIC dataset was used to classify the brand.
+     * SIC list used for this result.
      *
      * @var value-of<Classification>|null $classification
      */
@@ -47,7 +47,7 @@ final class IndustryGetSicResponse implements BaseModel
     public ?string $classification;
 
     /**
-     * Array of SIC codes with confidence scores. Extra fields depend on the requested classification: `original_sic` results include `majorGroup` and `majorGroupName`; `latest_sec` results include `office`.
+     * SIC codes for the company.
      *
      * @var list<Code>|null $codes
      */
@@ -55,7 +55,7 @@ final class IndustryGetSicResponse implements BaseModel
     public ?array $codes;
 
     /**
-     * Domain found for the brand.
+     * Domain of the company.
      */
     #[Optional]
     public ?string $domain;
@@ -67,7 +67,7 @@ final class IndustryGetSicResponse implements BaseModel
     public ?KeyMetadata $keyMetadata;
 
     /**
-     * True when the timeout ended processing and this response contains only usable results completed so far. Unfinished results are omitted.
+     * `true` when time ran out, so only the results that finished are included.
      */
     #[Optional]
     public ?bool $partial;
@@ -79,7 +79,7 @@ final class IndustryGetSicResponse implements BaseModel
     public ?string $status;
 
     /**
-     * Industry classification type, for sic api it will be `sic`.
+     * Always `sic`.
      */
     #[Optional]
     public ?string $type;
@@ -149,7 +149,7 @@ final class IndustryGetSicResponse implements BaseModel
     }
 
     /**
-     * Echoes back which SIC dataset was used to classify the brand.
+     * SIC list used for this result.
      *
      * @param Classification|value-of<Classification> $classification
      */
@@ -163,7 +163,7 @@ final class IndustryGetSicResponse implements BaseModel
     }
 
     /**
-     * Array of SIC codes with confidence scores. Extra fields depend on the requested classification: `original_sic` results include `majorGroup` and `majorGroupName`; `latest_sec` results include `office`.
+     * SIC codes for the company.
      *
      * @param list<Code|CodeShape> $codes
      */
@@ -176,7 +176,7 @@ final class IndustryGetSicResponse implements BaseModel
     }
 
     /**
-     * Domain found for the brand.
+     * Domain of the company.
      */
     public function withDomain(string $domain): self
     {
@@ -200,7 +200,7 @@ final class IndustryGetSicResponse implements BaseModel
     }
 
     /**
-     * True when the timeout ended processing and this response contains only usable results completed so far. Unfinished results are omitted.
+     * `true` when time ran out, so only the results that finished are included.
      */
     public function withPartial(bool $partial): self
     {
@@ -222,7 +222,7 @@ final class IndustryGetSicResponse implements BaseModel
     }
 
     /**
-     * Industry classification type, for sic api it will be `sic`.
+     * Always `sic`.
      */
     public function withType(string $type): self
     {

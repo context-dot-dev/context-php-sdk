@@ -31,7 +31,7 @@ final class BrandLookupResponse implements BaseModel
     use SdkModel;
 
     /**
-     * The brand's identity, visual assets, website styles, and company details. Every field is always present: unknown values are `null` and empty lists are `[]`.
+     * The brand's identity, visuals, website styles, and company details. Unknown values are `null`; empty lists are `[]`.
      */
     #[Required]
     public Brand $brand;
@@ -43,7 +43,7 @@ final class BrandLookupResponse implements BaseModel
     public CacheMetadata $cacheMetadata;
 
     /**
-     * `true` when the `timeoutOpts` deadline ended processing early. Unfinished fields are `null` or empty.
+     * `true` when time ran out. Unfinished fields are `null` or empty.
      */
     #[Required]
     public bool $partial;
@@ -114,7 +114,7 @@ final class BrandLookupResponse implements BaseModel
     }
 
     /**
-     * The brand's identity, visual assets, website styles, and company details. Every field is always present: unknown values are `null` and empty lists are `[]`.
+     * The brand's identity, visuals, website styles, and company details. Unknown values are `null`; empty lists are `[]`.
      *
      * @param Brand|BrandShape $brand
      */
@@ -140,7 +140,7 @@ final class BrandLookupResponse implements BaseModel
     }
 
     /**
-     * `true` when the `timeoutOpts` deadline ended processing early. Unfinished fields are `null` or empty.
+     * `true` when time ran out. Unfinished fields are `null` or empty.
      */
     public function withPartial(bool $partial): self
     {

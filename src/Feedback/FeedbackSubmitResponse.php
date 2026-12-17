@@ -26,7 +26,7 @@ final class FeedbackSubmitResponse implements BaseModel
     use SdkModel;
 
     /**
-     * `true` when feedback for this `request_id` was already recorded. `feedback_id` is then the original ID.
+     * `true` when you already reported this `request_id`. `feedback_id` is then the original ID.
      */
     #[Required('already_submitted')]
     public bool $alreadySubmitted;
@@ -98,7 +98,7 @@ final class FeedbackSubmitResponse implements BaseModel
     }
 
     /**
-     * `true` when feedback for this `request_id` was already recorded. `feedback_id` is then the original ID.
+     * `true` when you already reported this `request_id`. `feedback_id` is then the original ID.
      */
     public function withAlreadySubmitted(bool $alreadySubmitted): self
     {

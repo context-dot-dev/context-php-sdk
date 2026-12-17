@@ -33,7 +33,7 @@ final class Credits implements BaseModel
     public int $ocrCharged;
 
     /**
-     * Credits returned when the batch finishes, such as for failed or unattempted pages.
+     * Credits returned when the batch finishes, such as for failed or skipped pages.
      */
     #[Required]
     public int $refunded;
@@ -111,7 +111,7 @@ final class Credits implements BaseModel
     }
 
     /**
-     * Credits returned when the batch finishes, such as for failed or unattempted pages.
+     * Credits returned when the batch finishes, such as for failed or skipped pages.
      */
     public function withRefunded(int $refunded): self
     {

@@ -13,7 +13,7 @@ use ContextDev\Web\WebExtractCompetitorsParams\TimeoutOpts;
 use ContextDev\Web\WebExtractCompetitorsParams\Zdr;
 
 /**
- * Find a company's direct competitors from its website and web search results. Each competitor comes with a confidence level and the search results behind it.
+ * Find a company's direct competitors in one call, each with a confidence level and the search results behind it.
  *
  * @see ContextDev\Services\WebService::extractCompetitors()
  *
@@ -46,7 +46,7 @@ final class WebExtractCompetitorsParams implements BaseModel
     public ?int $numCompetitors;
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @var list<string>|null $tags
      */
@@ -54,7 +54,7 @@ final class WebExtractCompetitorsParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
@@ -137,7 +137,7 @@ final class WebExtractCompetitorsParams implements BaseModel
     }
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @param list<string> $tags
      */
@@ -150,7 +150,7 @@ final class WebExtractCompetitorsParams implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */

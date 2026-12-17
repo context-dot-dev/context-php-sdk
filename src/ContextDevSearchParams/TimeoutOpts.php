@@ -11,7 +11,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Request deadline. The request fails with 408 when it passes.
+ * Time limit for the request. It fails with 408 when time runs out.
  *
  * @phpstan-type TimeoutOptsShape = array{
  *   milliseconds: int, behavior?: null|Behavior|value-of<Behavior>
@@ -23,7 +23,7 @@ final class TimeoutOpts implements BaseModel
     use SdkModel;
 
     /**
-     * Deadline in milliseconds.
+     * Time limit in milliseconds.
      */
     #[Required]
     public int $milliseconds;
@@ -76,7 +76,7 @@ final class TimeoutOpts implements BaseModel
     }
 
     /**
-     * Deadline in milliseconds.
+     * Time limit in milliseconds.
      */
     public function withMilliseconds(int $milliseconds): self
     {

@@ -25,7 +25,7 @@ final class Intake implements BaseModel
     use SdkModel;
 
     /**
-     * URLs dropped because another entry resolved to the same page. Sitemap crawls report duplicates too, since sitemaps often list a page more than once.
+     * URLs dropped because they point to the same page as another entry.
      */
     #[Required]
     public int $duplicates;
@@ -43,7 +43,7 @@ final class Intake implements BaseModel
     public int $reserved;
 
     /**
-     * `true` when `reserved` is a crawl ceiling, `false` when it is an exact URL count.
+     * `true` when `reserved` is the crawl's page limit, `false` when it is an exact URL count.
      */
     #[Required('reserved_is_ceiling')]
     public bool $reservedIsCeiling;
@@ -108,7 +108,7 @@ final class Intake implements BaseModel
     }
 
     /**
-     * URLs dropped because another entry resolved to the same page. Sitemap crawls report duplicates too, since sitemaps often list a page more than once.
+     * URLs dropped because they point to the same page as another entry.
      */
     public function withDuplicates(int $duplicates): self
     {
@@ -141,7 +141,7 @@ final class Intake implements BaseModel
     }
 
     /**
-     * `true` when `reserved` is a crawl ceiling, `false` when it is an exact URL count.
+     * `true` when `reserved` is the crawl's page limit, `false` when it is an exact URL count.
      */
     public function withReservedIsCeiling(bool $reservedIsCeiling): self
     {

@@ -37,7 +37,7 @@ final class NewsSearchEntityByTicker implements BaseModel
     public string $ticker;
 
     /**
-     * Exchange the ticker trades on. Use it when the same ticker is listed on more than one exchange.
+     * Exchange the ticker trades on. Use it when a ticker is listed on more than one.
      *
      * @var value-of<Exchange>|null $exchange
      */
@@ -108,7 +108,7 @@ final class NewsSearchEntityByTicker implements BaseModel
     }
 
     /**
-     * Exchange the ticker trades on. Use it when the same ticker is listed on more than one exchange.
+     * Exchange the ticker trades on. Use it when a ticker is listed on more than one.
      *
      * @param Exchange|value-of<Exchange> $exchange
      */

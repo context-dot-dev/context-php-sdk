@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Parse\ParseHandleParams;
 
 /**
- * File type hint, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `json`, `csv`, `md`, `py`, `rtf`, `jpg`, `png`, `txt`, `warc`, or `warc.gz`. Use it when the `Content-Type` header is missing or generic.
+ * File type, such as `pdf`, `docx`, `xlsx`, `pptx`, `html`, `csv`, `png`, or `warc.gz`. Send it when `Content-Type` is missing or generic.
  */
 enum Extension: string
 {

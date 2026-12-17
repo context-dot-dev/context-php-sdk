@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Constraints every result must match, in addition to `query`.
+ * Filters every result must match.
  *
  * @phpstan-type FiltersShape = array{
  *   countries?: list<string>|null,

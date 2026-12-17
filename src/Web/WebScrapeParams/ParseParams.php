@@ -11,7 +11,7 @@ use ContextDev\Web\WebScrapeParams\ParseParams\UnionMember0;
 use ContextDev\Web\WebScrapeParams\ParseParams\UnionMember1;
 
 /**
- * Custom rules or a prebuilt parser for the `parsed` output. Required when `formats.parse` is `true`, and allowed only then.
+ * Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with `formats.parse: true`.
  *
  * @phpstan-import-type UnionMember0Shape from \ContextDev\Web\WebScrapeParams\ParseParams\UnionMember0
  * @phpstan-import-type UnionMember1Shape from \ContextDev\Web\WebScrapeParams\ParseParams\UnionMember1

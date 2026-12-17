@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Baseline for a `page` target: the page's visible text from the last capture.
+ * The page's visible text from the last capture.
  *
  * @phpstan-type MonitorsPageBaselineShape = array{
  *   capturedAt: \DateTimeInterface, text: string

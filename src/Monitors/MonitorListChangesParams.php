@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * List a monitor's detected changes, newest first. Each change includes its full diff and evidence.
+ * See every change a monitor has caught, newest first, with the full diff and evidence.
  *
  * @see ContextDev\Services\MonitorsService::listChanges()
  *

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Web\WebSearchParams\TimeoutOpts;
 
 /**
- * `fail` returns 408 at the deadline. `return-partial` returns the results collected so far and marks the response as partial.
+ * `fail` returns 408 at the deadline. `return-partial` returns whatever finished in time.
  */
 enum Behavior: string
 {

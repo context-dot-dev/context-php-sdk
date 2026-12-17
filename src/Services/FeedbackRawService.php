@@ -14,7 +14,7 @@ use ContextDev\RequestOptions;
 use ContextDev\ServiceContracts\FeedbackRawContract;
 
 /**
- * Report bugs, wrong results, and docs mismatches to the Context.dev team.
+ * Report bugs, wrong results, and docs mismatches straight to the Context.dev team.
  *
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
  */
@@ -29,7 +29,9 @@ final class FeedbackRawService implements FeedbackRawContract
     /**
      * @api
      *
-     * Report a bug, docs mismatch, or wrong result to the Context.dev team. Send `request_id`, `url`, or both. Any API key can submit, and a repeat report for the same `request_id` returns the original feedback.
+     * Found a bug, a wrong result, or a docs mismatch? Report it straight to the Context.dev team from your code or agent.
+     *
+     * Send `request_id`, `url`, or both. Any API key can submit.
      *
      * @param array{
      *   category: value-of<Category>,

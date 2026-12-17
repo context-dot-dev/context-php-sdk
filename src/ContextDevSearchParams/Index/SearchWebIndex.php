@@ -31,7 +31,7 @@ final class SearchWebIndex implements BaseModel
     use SdkModel;
 
     /**
-     * The open web: pages, articles, papers, and docs. Queries up to 500 characters.
+     * The entire internet: pages, articles, papers, and docs. 1 credit per 10 results.
      *
      * @var 'web' $id
      */
@@ -53,7 +53,7 @@ final class SearchWebIndex implements BaseModel
     public ?array $excludeDomains;
 
     /**
-     * Also return the passages of each result that best match your query. Send `{}` for the defaults.
+     * Also return the passages that best match your query. Send `{}` for the defaults. Adds 1 credit per 10 results.
      */
     #[Optional]
     public ?Highlights $highlights;
@@ -109,7 +109,7 @@ final class SearchWebIndex implements BaseModel
     }
 
     /**
-     * The open web: pages, articles, papers, and docs. Queries up to 500 characters.
+     * The entire internet: pages, articles, papers, and docs. 1 credit per 10 results.
      *
      * @param 'web' $id
      */
@@ -148,7 +148,7 @@ final class SearchWebIndex implements BaseModel
     }
 
     /**
-     * Also return the passages of each result that best match your query. Send `{}` for the defaults.
+     * Also return the passages that best match your query. Send `{}` for the defaults. Adds 1 credit per 10 results.
      *
      * @param Highlights|HighlightsShape $highlights
      */

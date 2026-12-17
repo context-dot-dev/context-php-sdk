@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Web\WebScrapeResponse\ActionsApplied;
 
 /**
- * `applied`: the requested page state was visibly verified. `failed`: it was not verified. `skipped`: it was not attempted.
+ * `applied` when the result was confirmed on the page, `failed` when it wasn't, and `skipped` when the action never ran.
  */
 enum Status: string
 {

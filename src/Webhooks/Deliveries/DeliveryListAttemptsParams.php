@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * List a webhook delivery's attempts, newest first.
+ * See every attempt to deliver a webhook, newest first, with the status code or error from your endpoint.
  *
  * @see ContextDev\Services\Webhooks\DeliveriesService::listAttempts()
  *
@@ -37,7 +37,7 @@ final class DeliveryListAttemptsParams implements BaseModel
     public ?int $limit;
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @var list<string>|null $tags
      */
@@ -93,7 +93,7 @@ final class DeliveryListAttemptsParams implements BaseModel
     }
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @param list<string> $tags
      */

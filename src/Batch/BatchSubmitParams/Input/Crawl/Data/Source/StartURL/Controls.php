@@ -49,7 +49,7 @@ final class Controls implements BaseModel
     public ?array $exclude;
 
     /**
-     * Links to follow from each page; every followed page is checked for links again. Follows all links when omitted.
+     * Links to follow from each page. Follows all links when omitted.
      *
      * @var list<FollowVariants>|null $follow
      */
@@ -63,7 +63,7 @@ final class Controls implements BaseModel
     public ?bool $followSubdomains;
 
     /**
-     * Only follow pages in these languages, or pass `same_as_start_url` to match the start page. Follows all languages when omitted.
+     * Only follow pages in these languages, or `same_as_start_url` to match the start page. Follows all when omitted.
      *
      * @var LanguagesVariants|null $languages
      */
@@ -77,13 +77,13 @@ final class Controls implements BaseModel
     public ?int $maxDepth;
 
     /**
-     * Maximum number of pages to fetch, up to 100,000. Credits are reserved for this many pages and the unused part is refunded.
+     * Maximum number of pages to fetch, up to 100,000. Credits are reserved for this many pages, and unused ones are refunded.
      */
     #[Optional('maxUrls')]
     public ?int $maxURLs;
 
     /**
-     * Pages to return in the results. Returns every fetched page when omitted.
+     * Pages to return in the results. Returns every page when omitted.
      *
      * @var list<ScrapeVariants>|null $scrape
      */
@@ -141,7 +141,7 @@ final class Controls implements BaseModel
     }
 
     /**
-     * Links to follow from each page; every followed page is checked for links again. Follows all links when omitted.
+     * Links to follow from each page. Follows all links when omitted.
      *
      * @param list<FollowShape> $follow
      */
@@ -165,7 +165,7 @@ final class Controls implements BaseModel
     }
 
     /**
-     * Only follow pages in these languages, or pass `same_as_start_url` to match the start page. Follows all languages when omitted.
+     * Only follow pages in these languages, or `same_as_start_url` to match the start page. Follows all when omitted.
      *
      * @param LanguagesShape $languages
      */
@@ -189,7 +189,7 @@ final class Controls implements BaseModel
     }
 
     /**
-     * Maximum number of pages to fetch, up to 100,000. Credits are reserved for this many pages and the unused part is refunded.
+     * Maximum number of pages to fetch, up to 100,000. Credits are reserved for this many pages, and unused ones are refunded.
      */
     public function withMaxURLs(int $maxURLs): self
     {
@@ -200,7 +200,7 @@ final class Controls implements BaseModel
     }
 
     /**
-     * Pages to return in the results. Returns every fetched page when omitted.
+     * Pages to return in the results. Returns every page when omitted.
      *
      * @param list<ScrapeShape> $scrape
      */

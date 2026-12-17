@@ -33,7 +33,7 @@ final class Result implements BaseModel
     public string $domain;
 
     /**
-     * Logo Link URL that serves the brand's logo with your organization's client ID. Use it directly as an image source.
+     * Ready-to-use logo URL, tied to your organization. Use it directly as an image source.
      */
     #[Required]
     public string $logo;
@@ -126,7 +126,7 @@ final class Result implements BaseModel
     }
 
     /**
-     * Logo Link URL that serves the brand's logo with your organization's client ID. Use it directly as an image source.
+     * Ready-to-use logo URL, tied to your organization. Use it directly as an image source.
      */
     public function withLogo(string $logo): self
     {

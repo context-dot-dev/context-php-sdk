@@ -11,7 +11,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\Monitors\MonitorListRunsParams\Status;
 
 /**
- * List a monitor's runs, newest first.
+ * See every check a monitor has run, newest first, with its status, timing, and credits.
  *
  * @see ContextDev\Services\MonitorsService::listRuns()
  *

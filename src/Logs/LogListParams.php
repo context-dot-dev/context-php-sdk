@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * List your organization's API requests, newest first. Filter by time, endpoint, API key, status, error code, tags, or text. Includes batch settlements and monitor runs.
+ * See your organization's API requests in one searchable feed, newest first. Filter by endpoint, key, status, error, tag, or text. Includes batches and monitor runs.
  *
  * @see ContextDev\Services\LogsService::list()
  *
@@ -77,7 +77,7 @@ final class LogListParams implements BaseModel
     public ?string $path;
 
     /**
-     * Case-insensitive text to find in the request query or body, such as a domain.
+     * Text to find in the request query or body, such as a domain. Not case-sensitive.
      */
     #[Optional]
     public ?string $search;
@@ -89,7 +89,7 @@ final class LogListParams implements BaseModel
     public ?int $statusCode;
 
     /**
-     * Comma-separated tags. Returns log entries that have any of them. Up to 20 tags of 1 to 50 characters each.
+     * Comma-separated tags. Returns requests that have any of them. Up to 20.
      */
     #[Optional]
     public ?string $tags;
@@ -218,7 +218,7 @@ final class LogListParams implements BaseModel
     }
 
     /**
-     * Case-insensitive text to find in the request query or body, such as a domain.
+     * Text to find in the request query or body, such as a domain. Not case-sensitive.
      */
     public function withSearch(string $search): self
     {
@@ -240,7 +240,7 @@ final class LogListParams implements BaseModel
     }
 
     /**
-     * Comma-separated tags. Returns log entries that have any of them. Up to 20 tags of 1 to 50 characters each.
+     * Comma-separated tags. Returns requests that have any of them. Up to 20.
      */
     public function withTags(string $tags): self
     {

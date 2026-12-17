@@ -55,7 +55,7 @@ final class Markdown implements BaseModel
     public ?string $message;
 
     /**
-     * Where the Markdown came from: `markdown-direct` when the site published it, `html-conversion` when we converted the page HTML. A page that switches source changes its Markdown without its content changing. Omitted when neither applies, such as for PDFs and other files.
+     * Where the Markdown came from: `markdown-direct` (published by the site) or `html-conversion` (converted from the page). Omitted for PDFs and other files.
      *
      * @var value-of<Source>|null $source
      */
@@ -162,7 +162,7 @@ final class Markdown implements BaseModel
     }
 
     /**
-     * Where the Markdown came from: `markdown-direct` when the site published it, `html-conversion` when we converted the page HTML. A page that switches source changes its Markdown without its content changing. Omitted when neither applies, such as for PDFs and other files.
+     * Where the Markdown came from: `markdown-direct` (published by the site) or `html-conversion` (converted from the page). Omitted for PDFs and other files.
      *
      * @param Source|value-of<Source> $source
      */

@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Your own HTTP proxy. Pages are fetched only through it and skip the cache. Cannot be combined with `country`.
+ * Your own HTTP proxy. Every page is fetched only through it, uncached. Can't be combined with `country`.
  *
  * @phpstan-type CustomProxyShape = array{
  *   host: string, port: int, password?: string|null, username?: string|null

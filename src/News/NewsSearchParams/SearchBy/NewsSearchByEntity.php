@@ -37,7 +37,7 @@ final class NewsSearchByEntity implements BaseModel
     public string $type = 'entity';
 
     /**
-     * The company to search news for, identified by name, domain, ticker, or ISIN.
+     * Company to search for, by name, domain, ticker, or ISIN.
      *
      * @var EntityVariants $entity
      */
@@ -81,7 +81,7 @@ final class NewsSearchByEntity implements BaseModel
     }
 
     /**
-     * The company to search news for, identified by name, domain, ticker, or ISIN.
+     * Company to search for, by name, domain, ticker, or ISIN.
      *
      * @param EntityShape $entity
      */

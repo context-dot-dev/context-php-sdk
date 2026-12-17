@@ -10,7 +10,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\News\NewsSearchResponse\Data\Match_\Level;
 
 /**
- * How the article relates to the company you searched for. `null` for natural-language searches.
+ * How the article relates to the company you searched for. `null` for plain-language searches.
  *
  * @phpstan-type MatchShape = array{
  *   confidence: float|null, level: Level|value-of<Level>
@@ -28,7 +28,7 @@ final class Match_ implements BaseModel
     public ?float $confidence;
 
     /**
-     * `primary` when the article is mainly about the company; `secondary` when the company is mentioned but is not the main subject.
+     * `primary` when the article is mainly about the company, `secondary` when it only mentions it.
      *
      * @var value-of<Level> $level
      */
@@ -83,7 +83,7 @@ final class Match_ implements BaseModel
     }
 
     /**
-     * `primary` when the article is mainly about the company; `secondary` when the company is mentioned but is not the main subject.
+     * `primary` when the article is mainly about the company, `secondary` when it only mentions it.
      *
      * @param Level|value-of<Level> $level
      */

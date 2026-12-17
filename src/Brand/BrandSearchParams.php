@@ -14,7 +14,9 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Autocomplete brand names and domains as a user types, with up to 10 brands ranked by popularity and a ready-to-use logo URL for each. Filter by country and primary language. Pass a returned `domain` to `POST /brand` for the full brand profile.
+ * Add brand autocomplete to any search box. Get up to 10 brands as your user types, ranked by popularity, each with a ready-to-use logo.
+ *
+ * Pass a result's `domain` to `POST /brand` for the complete brand.
  *
  * @see ContextDev\Services\BrandService::search()
  *
@@ -35,13 +37,13 @@ final class BrandSearchParams implements BaseModel
     use SdkParams;
 
     /**
-     * Search term, matched against the fields in `queryBy`, such as `nike`, `nike.com`, or `nik`.
+     * Text the user has typed so far, such as `stri`, `stripe`, or `stripe.com`.
      */
     #[Required]
     public string $query;
 
     /**
-     * Match the search term as a prefix, so `nik` matches Nike while the user is still typing. Set to `false` to match whole words only.
+     * Match as the user types, so `stri` finds Stripe. Set to `false` to match whole words only.
      */
     #[Optional]
     public ?bool $autocomplete;
@@ -63,7 +65,7 @@ final class BrandSearchParams implements BaseModel
     public ?string $language;
 
     /**
-     * Fields to match the search term against: `name`, `domain`, or both. Send a comma-separated list or repeat the parameter.
+     * Fields to search: `name`, `domain`, or both, as a comma-separated list.
      *
      * @var list<value-of<QueryBy>>|null $queryBy
      */
@@ -71,7 +73,7 @@ final class BrandSearchParams implements BaseModel
     public ?array $queryBy;
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @var list<string>|null $tags
      */
@@ -79,7 +81,7 @@ final class BrandSearchParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Maximum number of typos to tolerate when matching. `0` requires exact spelling.
+     * How many typos to allow. `0` requires exact spelling.
      */
     #[Optional]
     public ?int $typoTolerance;
@@ -137,7 +139,7 @@ final class BrandSearchParams implements BaseModel
     }
 
     /**
-     * Search term, matched against the fields in `queryBy`, such as `nike`, `nike.com`, or `nik`.
+     * Text the user has typed so far, such as `stri`, `stripe`, or `stripe.com`.
      */
     public function withQuery(string $query): self
     {
@@ -148,7 +150,7 @@ final class BrandSearchParams implements BaseModel
     }
 
     /**
-     * Match the search term as a prefix, so `nik` matches Nike while the user is still typing. Set to `false` to match whole words only.
+     * Match as the user types, so `stri` finds Stripe. Set to `false` to match whole words only.
      */
     public function withAutocomplete(bool $autocomplete): self
     {
@@ -185,7 +187,7 @@ final class BrandSearchParams implements BaseModel
     }
 
     /**
-     * Fields to match the search term against: `name`, `domain`, or both. Send a comma-separated list or repeat the parameter.
+     * Fields to search: `name`, `domain`, or both, as a comma-separated list.
      *
      * @param list<QueryBy|value-of<QueryBy>> $queryBy
      */
@@ -198,7 +200,7 @@ final class BrandSearchParams implements BaseModel
     }
 
     /**
-     * Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
+     * Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
      *
      * @param list<string> $tags
      */
@@ -211,7 +213,7 @@ final class BrandSearchParams implements BaseModel
     }
 
     /**
-     * Maximum number of typos to tolerate when matching. `0` requires exact spelling.
+     * How many typos to allow. `0` requires exact spelling.
      */
     public function withTypoTolerance(int $typoTolerance): self
     {

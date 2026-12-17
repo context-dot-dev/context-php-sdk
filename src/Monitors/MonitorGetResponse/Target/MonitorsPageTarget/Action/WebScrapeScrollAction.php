@@ -13,7 +13,7 @@ use ContextDev\Monitors\MonitorGetResponse\Target\MonitorsPageTarget\Action\WebS
 use ContextDev\Monitors\MonitorGetResponse\Target\MonitorsPageTarget\Action\WebScrapeScrollAction\Direction;
 
 /**
- * Scroll the page or a scrollable container. Waits for new content to settle after each scroll.
+ * Scroll the page or a container, waiting for new content after each scroll.
  *
  * @phpstan-import-type AmountVariants from \ContextDev\Monitors\MonitorGetResponse\Target\MonitorsPageTarget\Action\WebScrapeScrollAction\Amount
  * @phpstan-import-type AmountShape from \ContextDev\Monitors\MonitorGetResponse\Target\MonitorsPageTarget\Action\WebScrapeScrollAction\Amount

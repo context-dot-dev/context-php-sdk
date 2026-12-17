@@ -10,7 +10,7 @@ use ContextDev\Core\Conversion\Contracts\ConverterSource;
 use ContextDev\Core\Conversion\ListOf;
 
 /**
- * Comma-separated tags. Returns batches that have any of them. You can also repeat the `tags` parameter.
+ * Comma-separated tags. Returns batches that have any of them.
  *
  * @phpstan-type TagsVariants = string|list<string>
  * @phpstan-type TagsShape = TagsVariants

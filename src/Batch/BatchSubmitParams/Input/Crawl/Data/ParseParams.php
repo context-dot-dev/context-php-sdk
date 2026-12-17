@@ -11,7 +11,7 @@ use ContextDev\Core\Conversion\Contracts\Converter;
 use ContextDev\Core\Conversion\Contracts\ConverterSource;
 
 /**
- * Custom rules or a prebuilt parser for the `parsed` output. Required when `formats.parse` is `true`, and allowed only then.
+ * Your own CSS rules or a prebuilt parser, for the `parsed` output. Required with `formats.parse: true`.
  *
  * @phpstan-import-type UnionMember0Shape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ParseParams\UnionMember0
  * @phpstan-import-type UnionMember1Shape from \ContextDev\Batch\BatchSubmitParams\Input\Crawl\Data\ParseParams\UnionMember1

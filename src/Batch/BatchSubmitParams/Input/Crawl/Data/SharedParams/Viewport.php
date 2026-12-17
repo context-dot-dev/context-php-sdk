@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Browser viewport in pixels. Defaults to 1920 × 1080. If you pass `viewport`, a missing `width` defaults to 1440 and a missing `height` to 900.
+ * Browser window size in pixels. Defaults to 1920 × 1080. If you set only one side, `width` defaults to 1440 and `height` to 900.
  *
  * @phpstan-type ViewportShape = array{height?: int|null, width?: int|null}
  */

@@ -139,7 +139,7 @@ final class MonitorGetChangeResponse implements BaseModel
     public ?int $addedURLCount;
 
     /**
-     * URLs added to the sitemap, up to 500. `added_url_count` has the full count.
+     * URLs added to the sitemap. Up to 500; `added_url_count` has the full count.
      *
      * @var list<string>|null $addedURLs
      */
@@ -165,7 +165,7 @@ final class MonitorGetChangeResponse implements BaseModel
     public ?float $confidence;
 
     /**
-     * Text diff of the change, for page and extract targets. Extract diffs have one section per changed page.
+     * Text diff of the change, for page and extract targets.
      */
     #[Optional]
     public ?string $diff;
@@ -199,7 +199,7 @@ final class MonitorGetChangeResponse implements BaseModel
     public ?int $matchedURLCount;
 
     /**
-     * URLs where the change was found: the changed pages for page and extract targets, or the new results for search targets. Up to 500; `matched_url_count` has the full count.
+     * Pages where the change was found, or the new search results. Up to 500; `matched_url_count` has the full count.
      *
      * @var list<string>|null $matchedURLs
      */
@@ -213,7 +213,7 @@ final class MonitorGetChangeResponse implements BaseModel
     public ?int $removedURLCount;
 
     /**
-     * URLs removed from the sitemap, or pages no longer found for extract targets, up to 500. `removed_url_count` has the full count.
+     * URLs removed from the sitemap, or extract pages no longer found. Up to 500; `removed_url_count` has the full count.
      *
      * @var list<string>|null $removedURLs
      */
@@ -492,7 +492,7 @@ final class MonitorGetChangeResponse implements BaseModel
     }
 
     /**
-     * URLs added to the sitemap, up to 500. `added_url_count` has the full count.
+     * URLs added to the sitemap. Up to 500; `added_url_count` has the full count.
      *
      * @param list<string> $addedURLs
      */
@@ -538,7 +538,7 @@ final class MonitorGetChangeResponse implements BaseModel
     }
 
     /**
-     * Text diff of the change, for page and extract targets. Extract diffs have one section per changed page.
+     * Text diff of the change, for page and extract targets.
      */
     public function withDiff(string $diff): self
     {
@@ -599,7 +599,7 @@ final class MonitorGetChangeResponse implements BaseModel
     }
 
     /**
-     * URLs where the change was found: the changed pages for page and extract targets, or the new results for search targets. Up to 500; `matched_url_count` has the full count.
+     * Pages where the change was found, or the new search results. Up to 500; `matched_url_count` has the full count.
      *
      * @param list<string> $matchedURLs
      */
@@ -623,7 +623,7 @@ final class MonitorGetChangeResponse implements BaseModel
     }
 
     /**
-     * URLs removed from the sitemap, or pages no longer found for extract targets, up to 500. `removed_url_count` has the full count.
+     * URLs removed from the sitemap, or extract pages no longer found. Up to 500; `removed_url_count` has the full count.
      *
      * @param list<string> $removedURLs
      */

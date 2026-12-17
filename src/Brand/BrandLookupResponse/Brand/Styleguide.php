@@ -14,7 +14,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Styles measured on the website. A style the website does not use is `null`, and so is the whole styleguide when the website could not be read.
+ * Styles measured on the live website. `null` when the website couldn't be read, or for any style it doesn't use.
  *
  * @phpstan-import-type ComponentsShape from \ContextDev\Brand\BrandLookupResponse\Brand\Styleguide\Components
  * @phpstan-import-type ShadowsShape from \ContextDev\Brand\BrandLookupResponse\Brand\Styleguide\Shadows

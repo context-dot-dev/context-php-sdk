@@ -12,7 +12,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * A paper with its title and any available metadata. The full text URL and format are included together when available.
+ * A research paper, with any details available.
  *
  * @phpstan-type SearchPaperEntityShape = array{
  *   relation: Relation|value-of<Relation>,
@@ -40,7 +40,7 @@ final class SearchPaperEntity implements BaseModel
     public string $type = 'paper';
 
     /**
-     * `self` describes the result itself. A `mention` is a record referenced by the result.
+     * `self` describes the result itself. `mention` is something the result references.
      *
      * @var value-of<Relation> $relation
      */
@@ -54,7 +54,7 @@ final class SearchPaperEntity implements BaseModel
     public string $title;
 
     /**
-     * Stable identifier for the record. Always present for `self`. An unresolved mention has no ID.
+     * Stable ID of the record. Always present for `self`; missing for mentions that couldn't be matched.
      */
     #[Optional]
     public ?string $id;
@@ -80,7 +80,7 @@ final class SearchPaperEntity implements BaseModel
     public ?\DateTimeInterface $publishedAt;
 
     /**
-     * Passage that matches the query, or the opening passage when the query is only a paper ID.
+     * Passage that matches your query, or the opening passage when you send only a paper ID.
      */
     #[Optional]
     public ?string $snippet;
@@ -144,7 +144,7 @@ final class SearchPaperEntity implements BaseModel
     }
 
     /**
-     * `self` describes the result itself. A `mention` is a record referenced by the result.
+     * `self` describes the result itself. `mention` is something the result references.
      *
      * @param Relation|value-of<Relation> $relation
      */
@@ -181,7 +181,7 @@ final class SearchPaperEntity implements BaseModel
     }
 
     /**
-     * Stable identifier for the record. Always present for `self`. An unresolved mention has no ID.
+     * Stable ID of the record. Always present for `self`; missing for mentions that couldn't be matched.
      */
     public function withID(string $id): self
     {
@@ -228,7 +228,7 @@ final class SearchPaperEntity implements BaseModel
     }
 
     /**
-     * Passage that matches the query, or the opening passage when the query is only a paper ID.
+     * Passage that matches your query, or the opening passage when you send only a paper ID.
      */
     public function withSnippet(string $snippet): self
     {

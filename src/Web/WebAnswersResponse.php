@@ -41,7 +41,7 @@ final class WebAnswersResponse implements BaseModel
     public string $requestID;
 
     /**
-     * URLs of the pages and company or profile records read for the answer, followed by URLs cited in `json_content`.
+     * URLs of the pages and company or person records read for the answer, then URLs cited in it.
      *
      * @var list<string> $sources
      */
@@ -55,7 +55,7 @@ final class WebAnswersResponse implements BaseModel
     public ?KeyMetadata $keyMetadata;
 
     /**
-     * `true` when the answer is incomplete because the deadline ended research or a requested list item has no researched values.
+     * `true` when the answer is incomplete: time ran out, or a list item has no researched values.
      */
     #[Optional]
     public ?bool $partial;
@@ -135,7 +135,7 @@ final class WebAnswersResponse implements BaseModel
     }
 
     /**
-     * URLs of the pages and company or profile records read for the answer, followed by URLs cited in `json_content`.
+     * URLs of the pages and company or person records read for the answer, then URLs cited in it.
      *
      * @param list<string> $sources
      */
@@ -161,7 +161,7 @@ final class WebAnswersResponse implements BaseModel
     }
 
     /**
-     * `true` when the answer is incomplete because the deadline ended research or a requested list item has no researched values.
+     * `true` when the answer is incomplete: time ran out, or a list item has no researched values.
      */
     public function withPartial(bool $partial): self
     {

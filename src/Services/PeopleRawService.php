@@ -26,7 +26,7 @@ use ContextDev\RequestOptions;
 use ContextDev\ServiceContracts\PeopleRawContract;
 
 /**
- * Enrich a person from identity clues, or find people with a natural-language query.
+ * Search 1 billion people, or turn a work email or profile URL into a full professional profile.
  *
  * @phpstan-import-type CompanyShape from \ContextDev\People\PersonEnrichParams\Company
  * @phpstan-import-type EducationShape from \ContextDev\People\PersonEnrichParams\Education
@@ -47,7 +47,9 @@ final class PeopleRawService implements PeopleRawContract
     /**
      * @api
      *
-     * Match a person from a work email, a profile URL, or a name with company, education, or location context, and get their profile with an identity-match score from 0 to 100. The best candidate is returned even when the match is weak, so set a score threshold for your workflow. `not_found` results are free.
+     * Turn a work email, profile URL, or name into a full professional profile, with work history, education, and a match score from 0 to 100.
+     *
+     * You always get the best candidate, even a weak one, so set a score threshold. `not_found` results are free.
      *
      * @param array{
      *   company?: Company|CompanyShape,
@@ -88,7 +90,9 @@ final class PeopleRawService implements PeopleRawContract
     /**
      * @api
      *
-     * Find people from a plain-language description, such as `VPs of sales at solar companies in California` (`semantic`, the default), or from exact filters such as titles, location and years of experience (`explicit`). Each result includes the current role and employer, location, years of experience, skills, schools, and public profile URLs. Pages with no matches are free.
+     * Search 1 billion people in plain language, such as `VPs of sales at solar companies in California`, or with exact filters. Get their role, employer, skills, and profiles.
+     *
+     * Pages with no matches are free.
      *
      * @param array{
      *   query: string,

@@ -69,7 +69,7 @@ final class Delivery implements BaseModel
     public string $event;
 
     /**
-     * Event ID, sent as `X-Context-Id` and as `id` in the payload. It stays the same across retries, so use it to deduplicate.
+     * Event ID, also sent as `X-Context-Id`. Stays the same across retries, so you can deduplicate with it.
      */
     #[Required('event_id')]
     public string $eventID;
@@ -113,7 +113,7 @@ final class Delivery implements BaseModel
     public Batch|Monitor $source;
 
     /**
-     * Delivery state. `pending` is waiting for an attempt, `delivering` has an attempt in progress, `retrying` is waiting for an automatic retry, `delivered` was acknowledged with a 2xx, `failed` has no automatic retries left, and `cancelled` means the source or its webhook was removed.
+     * `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting for an automatic retry, `delivered` got a 2xx, `failed` has no automatic retries left, and `cancelled` lost its source or webhook.
      *
      * @var value-of<Status> $status
      */
@@ -265,7 +265,7 @@ final class Delivery implements BaseModel
     }
 
     /**
-     * Event ID, sent as `X-Context-Id` and as `id` in the payload. It stays the same across retries, so use it to deduplicate.
+     * Event ID, also sent as `X-Context-Id`. Stays the same across retries, so you can deduplicate with it.
      */
     public function withEventID(string $eventID): self
     {
@@ -350,7 +350,7 @@ final class Delivery implements BaseModel
     }
 
     /**
-     * Delivery state. `pending` is waiting for an attempt, `delivering` has an attempt in progress, `retrying` is waiting for an automatic retry, `delivered` was acknowledged with a 2xx, `failed` has no automatic retries left, and `cancelled` means the source or its webhook was removed.
+     * `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting for an automatic retry, `delivered` got a 2xx, `failed` has no automatic retries left, and `cancelled` lost its source or webhook.
      *
      * @param Status|value-of<Status> $status
      */

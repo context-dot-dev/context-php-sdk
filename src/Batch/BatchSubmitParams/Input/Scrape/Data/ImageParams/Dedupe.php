@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Batch\BatchSubmitParams\Input\Scrape\Data\ImageParams;
 
 /**
- * Set to `visual` to drop visually duplicate images, keeping the largest copy.
+ * `visual` drops duplicate images and keeps the largest copy.
  */
 enum Dedupe: string
 {

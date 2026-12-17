@@ -25,7 +25,7 @@ final class UnionMember0 implements BaseModel
     use SdkModel;
 
     /**
-     * Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule object. Up to 100 fields, nested up to 5 levels.
+     * Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule object. Up to 100 fields, nested up to 5 levels.
      *
      * @var array<string,RuleVariants> $rules
      */
@@ -79,7 +79,7 @@ final class UnionMember0 implements BaseModel
     }
 
     /**
-     * Output field names mapped to a CSS selector (such as `h1` or `a@href`) or a rule object. Up to 100 fields, nested up to 5 levels.
+     * Output field names mapped to a CSS selector, such as `h1` or `a@href`, or a rule object. Up to 100 fields, nested up to 5 levels.
      *
      * @param array<string,RuleShape> $rules
      */

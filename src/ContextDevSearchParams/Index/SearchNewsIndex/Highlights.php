@@ -9,7 +9,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Also return the passages of each result that best match your query. Send `{}` for the defaults.
+ * Also return the passages that best match your query. Send `{}` for the defaults. Adds 1 credit per 10 results.
  *
  * @phpstan-type HighlightsShape = array{maxCharacters?: int|null}
  */

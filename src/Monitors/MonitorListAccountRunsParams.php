@@ -11,7 +11,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\Monitors\MonitorListAccountRunsParams\Status;
 
 /**
- * List runs across all your monitors, newest first.
+ * See every run across all your monitors in one feed, newest first.
  *
  * @see ContextDev\Services\MonitorsService::listAccountRuns()
  *

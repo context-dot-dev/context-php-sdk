@@ -22,7 +22,9 @@ use ContextDev\Monitors\MonitorCreateParams\Target\MonitorsSitemapTarget;
 use ContextDev\Monitors\MonitorCreateParams\Webhook;
 
 /**
- * Watch a web page, a sitemap, data extracted from a site, or web search results on a schedule, and get a webhook when something changes. Creating a monitor queues its baseline run right away.
+ * Get alerted when a page, a sitemap, search results, or data on a site changes. Check as often as every 10 minutes and get a webhook for every change.
+ *
+ * Pass `webhook` to get notified. The first run starts right away and records a baseline.
  *
  * @see ContextDev\Services\MonitorsService::create()
  *
@@ -65,7 +67,7 @@ final class MonitorCreateParams implements BaseModel
     public MonitorsPageTarget|MonitorsSitemapTarget|MonitorsExtractTarget|MonitorsSearchTarget $target;
 
     /**
-     * How changes are judged. Defaults to `semantic` for extract and search targets and for page targets with `instructions`; otherwise `exact`. Sitemap targets support only `exact`, and extract targets only `semantic`.
+     * How changes are judged. Defaults to `semantic` for extract targets, search targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only `exact`, and extract targets only `semantic`.
      *
      * @var ChangeDetectionVariants|null $changeDetection
      */
@@ -81,7 +83,7 @@ final class MonitorCreateParams implements BaseModel
     public ?string $mode;
 
     /**
-     * Access policy IDs to apply to every run. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply to every run. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -89,7 +91,7 @@ final class MonitorCreateParams implements BaseModel
     public ?array $policies;
 
     /**
-     * Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The interval must be between 10 minutes and 1 year.
+     * Run at a fixed interval, anywhere from every 10 minutes to once a year.
      */
     #[Optional]
     public ?Schedule $schedule;
@@ -191,7 +193,7 @@ final class MonitorCreateParams implements BaseModel
     }
 
     /**
-     * How changes are judged. Defaults to `semantic` for extract and search targets and for page targets with `instructions`; otherwise `exact`. Sitemap targets support only `exact`, and extract targets only `semantic`.
+     * How changes are judged. Defaults to `semantic` for extract targets, search targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only `exact`, and extract targets only `semantic`.
      *
      * @param ChangeDetectionShape $changeDetection
      */
@@ -218,7 +220,7 @@ final class MonitorCreateParams implements BaseModel
     }
 
     /**
-     * Access policy IDs to apply to every run. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply to every run. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -231,7 +233,7 @@ final class MonitorCreateParams implements BaseModel
     }
 
     /**
-     * Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The interval must be between 10 minutes and 1 year.
+     * Run at a fixed interval, anywhere from every 10 minutes to once a year.
      *
      * @param Schedule|ScheduleShape $schedule
      */

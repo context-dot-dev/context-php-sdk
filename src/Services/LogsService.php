@@ -13,7 +13,7 @@ use ContextDev\RequestOptions;
 use ContextDev\ServiceContracts\LogsContract;
 
 /**
- * Inspect your organization's API requests, including retained inputs and responses.
+ * See what your organization sent, what came back, and what it cost.
  *
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
  */
@@ -35,7 +35,9 @@ final class LogsService implements LogsContract
     /**
      * @api
      *
-     * Retrieve a request's metadata, retained input, and response. A request that just finished can return 404 `NOT_FOUND` for a few seconds, so retry shortly.
+     * Open any request to see what you sent, what came back, how long it took, and what it cost.
+     *
+     * New requests take a few seconds to appear. If you get a 404 `NOT_FOUND` right after a request, retry shortly.
      *
      * @param string $requestID ID of the request, from its response's `request_id` or `X-Request-Id` header
      * @param RequestOpts|null $requestOptions
@@ -55,7 +57,7 @@ final class LogsService implements LogsContract
     /**
      * @api
      *
-     * List your organization's API requests, newest first. Filter by time, endpoint, API key, status, error code, tags, or text. Includes batch settlements and monitor runs.
+     * See your organization's API requests in one searchable feed, newest first. Filter by endpoint, key, status, error, tag, or text. Includes batches and monitor runs.
      *
      * @param string $errorCode filter by the `error_code` returned in the response
      * @param bool $errorsOnly return only requests that failed with a 4xx or 5xx status
@@ -64,9 +66,9 @@ final class LogsService implements LogsContract
      * @param int $limit maximum number of log entries to return per page
      * @param int $page page number, starting at 1
      * @param string $path filter by endpoint path, with or without the `/v1` prefix
-     * @param string $search case-insensitive text to find in the request query or body, such as a domain
+     * @param string $search Text to find in the request query or body, such as a domain. Not case-sensitive.
      * @param int $statusCode filter by exact HTTP status code
-     * @param string $tags Comma-separated tags. Returns log entries that have any of them. Up to 20 tags of 1 to 50 characters each.
+     * @param string $tags Comma-separated tags. Returns requests that have any of them. Up to 20.
      * @param \DateTimeInterface $to Return requests at or before this time. Defaults to now.
      * @param RequestOpts|null $requestOptions
      *

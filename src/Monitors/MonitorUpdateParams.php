@@ -21,7 +21,9 @@ use ContextDev\Monitors\MonitorUpdateParams\Target\MonitorsSitemapTarget;
 use ContextDev\Monitors\MonitorUpdateParams\Webhook;
 
 /**
- * Change a monitor's settings, or pause and resume it. Changing the target or change detection replaces the baseline and queues a new baseline run.
+ * Change what you watch, how often, or who gets alerted. Pause and resume any time.
+ *
+ * Changing the target or change detection replaces the baseline and queues a new baseline run.
  *
  * @see ContextDev\Services\MonitorsService::update()
  *
@@ -50,7 +52,7 @@ final class MonitorUpdateParams implements BaseModel
     use SdkParams;
 
     /**
-     * How changes are judged. Defaults to `semantic` for extract and search targets and for page targets with `instructions`; otherwise `exact`. Sitemap targets support only `exact`, and extract targets only `semantic`.
+     * How changes are judged. Defaults to `semantic` for extract targets, search targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only `exact`, and extract targets only `semantic`.
      *
      * @var ChangeDetectionVariants|null $changeDetection
      */
@@ -64,7 +66,7 @@ final class MonitorUpdateParams implements BaseModel
     public ?string $name;
 
     /**
-     * Access policy IDs to apply to every run, or an empty list to remove them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply to every run. Send an empty list to remove them. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -72,13 +74,13 @@ final class MonitorUpdateParams implements BaseModel
     public ?array $policies;
 
     /**
-     * Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The interval must be between 10 minutes and 1 year.
+     * Run at a fixed interval, anywhere from every 10 minutes to once a year.
      */
     #[Optional]
     public ?Schedule $schedule;
 
     /**
-     * Set `paused` to stop scheduled runs or `active` to resume them. A resumed monitor runs promptly instead of waiting a full interval.
+     * `paused` stops scheduled runs. `active` resumes them and runs the monitor promptly.
      *
      * @var value-of<Status>|null $status
      */
@@ -150,7 +152,7 @@ final class MonitorUpdateParams implements BaseModel
     }
 
     /**
-     * How changes are judged. Defaults to `semantic` for extract and search targets and for page targets with `instructions`; otherwise `exact`. Sitemap targets support only `exact`, and extract targets only `semantic`.
+     * How changes are judged. Defaults to `semantic` for extract targets, search targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only `exact`, and extract targets only `semantic`.
      *
      * @param ChangeDetectionShape $changeDetection
      */
@@ -175,7 +177,7 @@ final class MonitorUpdateParams implements BaseModel
     }
 
     /**
-     * Access policy IDs to apply to every run, or an empty list to remove them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply to every run. Send an empty list to remove them. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -188,7 +190,7 @@ final class MonitorUpdateParams implements BaseModel
     }
 
     /**
-     * Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The interval must be between 10 minutes and 1 year.
+     * Run at a fixed interval, anywhere from every 10 minutes to once a year.
      *
      * @param Schedule|ScheduleShape $schedule
      */
@@ -201,7 +203,7 @@ final class MonitorUpdateParams implements BaseModel
     }
 
     /**
-     * Set `paused` to stop scheduled runs or `active` to resume them. A resumed monitor runs promptly instead of waiting a full interval.
+     * `paused` stops scheduled runs. `active` resumes them and runs the monitor promptly.
      *
      * @param Status|value-of<Status> $status
      */

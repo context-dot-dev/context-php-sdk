@@ -204,21 +204,17 @@ class Client extends BaseClient
     /**
      * @api
      *
-     * One endpoint for the web, news, research papers, people, and companies. Pick where to search with `index.id`, add that index's filters, and get ranked links back. Each result can include company, person, and paper records. A `self` record describes the result. A `mention` describes a person, company, or paper it references.
+     * Search the entire internet for web pages, news articles, research papers, 1 billion people, and 100 million companies.
      *
-     * Each 10 results cost 1 credit on `web`, `news`, and `scholar`, 10 on `people` (50 in `ultra` mode), and 2 on `companies` (10 in `ultra` mode). Highlights add 1 credit per 10 results.
+     * Basic web searches, up to 10 results without highlights, work without an API key, with rate limits.
      *
-     * Page with `cursor` and `next_cursor` on every index but `web`, which returns up to 100 results in one page.
-     *
-     * Basic `web` searches, up to 10 results without highlights, also work without an API key, with rate limits. The other indexes and highlights need an API key.
-     *
-     * @param string $query what to search for, in plain language
-     * @param string $cursor send the previous page's `next_cursor` with the same `query`, `index`, and `limit` to fetch the next page
-     * @param IndexShape $index Where to search. `id` picks the index; the other fields are that index's filters. Defaults to `{ "id": "web" }`.
+     * @param string $query What to search for, in plain language. Up to 500 characters, or 5000 in `ultra` mode.
+     * @param string $cursor `next_cursor` from the previous page. Keep the same `query`, `index`, and `limit`. Not available on `web`, which returns every result in one page.
+     * @param IndexShape $index What to search: `web`, `news`, `scholar`, `people`, or `companies`, each with its own filters. Defaults to `web`.
      * @param int $limit results per page
-     * @param list<string> $policies Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
-     * @param list<string> $tags Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
-     * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts Request deadline. The request fails with 408 when it passes.
+     * @param list<string> $policies IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
+     * @param list<string> $tags Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
+     * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts Time limit for the request. It fails with 408 when time runs out.
      * @param Zdr|value-of<Zdr> $zdr `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
      * @param RequestOpts|null $requestOptions
      *

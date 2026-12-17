@@ -53,7 +53,7 @@ final class Metadata implements BaseModel
     use SdkModel;
 
     /**
-     * Other non-social meta tags that don't have their own field.
+     * Other meta tags that don't have their own field.
      *
      * @var array<string,AdditionalMetaVariants>|null $additionalMeta
      */
@@ -81,7 +81,7 @@ final class Metadata implements BaseModel
     public ?string $canonicalURL;
 
     /**
-     * Best available description, from standard, Open Graph, or Twitter meta tags.
+     * Best description found on the page.
      */
     #[Optional]
     public ?string $description;
@@ -93,7 +93,7 @@ final class Metadata implements BaseModel
     public ?string $favicon;
 
     /**
-     * Headings (`h1` to `h6`) in document order, from the full page before any filtering. Up to 500. Omitted when the page has none.
+     * Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
      *
      * @var list<Heading>|null $headings
      */
@@ -101,7 +101,7 @@ final class Metadata implements BaseModel
     public ?array $headings;
 
     /**
-     * Main preview image URL, from Open Graph, Twitter, or image meta tags.
+     * Main preview image URL.
      */
     #[Optional]
     public ?string $image;
@@ -129,7 +129,7 @@ final class Metadata implements BaseModel
     public ?string $language;
 
     /**
-     * Last-modified date or timestamp from page metadata, when present.
+     * When the page was last modified, when present.
      */
     #[Optional]
     public ?string $modifiedTime;
@@ -143,7 +143,7 @@ final class Metadata implements BaseModel
     public ?array $openGraph;
 
     /**
-     * Publish date or timestamp from page metadata, when present.
+     * When the page was published, when present.
      */
     #[Optional]
     public ?string $publishedTime;
@@ -155,13 +155,13 @@ final class Metadata implements BaseModel
     public ?string $robots;
 
     /**
-     * Site or app name from page metadata.
+     * Name of the site or app.
      */
     #[Optional]
     public ?string $siteName;
 
     /**
-     * Best available page title.
+     * Best title found on the page.
      */
     #[Optional]
     public ?string $title;
@@ -237,7 +237,7 @@ final class Metadata implements BaseModel
     }
 
     /**
-     * Other non-social meta tags that don't have their own field.
+     * Other meta tags that don't have their own field.
      *
      * @param array<string,AdditionalMetaShape> $additionalMeta
      */
@@ -285,7 +285,7 @@ final class Metadata implements BaseModel
     }
 
     /**
-     * Best available description, from standard, Open Graph, or Twitter meta tags.
+     * Best description found on the page.
      */
     public function withDescription(string $description): self
     {
@@ -307,7 +307,7 @@ final class Metadata implements BaseModel
     }
 
     /**
-     * Headings (`h1` to `h6`) in document order, from the full page before any filtering. Up to 500. Omitted when the page has none.
+     * Headings (`h1` to `h6`) in page order, before any filtering. Up to 500.
      *
      * @param list<Heading|HeadingShape> $headings
      */
@@ -320,7 +320,7 @@ final class Metadata implements BaseModel
     }
 
     /**
-     * Main preview image URL, from Open Graph, Twitter, or image meta tags.
+     * Main preview image URL.
      */
     public function withImage(string $image): self
     {
@@ -368,7 +368,7 @@ final class Metadata implements BaseModel
     }
 
     /**
-     * Last-modified date or timestamp from page metadata, when present.
+     * When the page was last modified, when present.
      */
     public function withModifiedTime(string $modifiedTime): self
     {
@@ -392,7 +392,7 @@ final class Metadata implements BaseModel
     }
 
     /**
-     * Publish date or timestamp from page metadata, when present.
+     * When the page was published, when present.
      */
     public function withPublishedTime(string $publishedTime): self
     {
@@ -414,7 +414,7 @@ final class Metadata implements BaseModel
     }
 
     /**
-     * Site or app name from page metadata.
+     * Name of the site or app.
      */
     public function withSiteName(string $siteName): self
     {
@@ -425,7 +425,7 @@ final class Metadata implements BaseModel
     }
 
     /**
-     * Best available page title.
+     * Best title found on the page.
      */
     public function withTitle(string $title): self
     {

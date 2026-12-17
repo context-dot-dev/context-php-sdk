@@ -35,7 +35,7 @@ final class Metadata implements BaseModel
     public int $numFailed;
 
     /**
-     * Number of URLs skipped: PDFs when `pdf.shouldParse` is `false`, URLs that do not match `urlRegex`, and URLs that match `excludeUrlRegex`.
+     * Number of URLs skipped by your PDF and regex settings.
      */
     #[Required]
     public int $numSkipped;
@@ -128,7 +128,7 @@ final class Metadata implements BaseModel
     }
 
     /**
-     * Number of URLs skipped: PDFs when `pdf.shouldParse` is `false`, URLs that do not match `urlRegex`, and URLs that match `excludeUrlRegex`.
+     * Number of URLs skipped by your PDF and regex settings.
      */
     public function withNumSkipped(int $numSkipped): self
     {

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Webhooks\Deliveries\Delivery;
 
 /**
- * Delivery state. `pending` is waiting for an attempt, `delivering` has an attempt in progress, `retrying` is waiting for an automatic retry, `delivered` was acknowledged with a 2xx, `failed` has no automatic retries left, and `cancelled` means the source or its webhook was removed.
+ * `pending` is waiting to send, `delivering` is in progress, `retrying` is waiting for an automatic retry, `delivered` got a 2xx, `failed` has no automatic retries left, and `cancelled` lost its source or webhook.
  */
 enum Status: string
 {

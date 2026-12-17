@@ -76,7 +76,7 @@ final class BatchGetResponse implements BaseModel
     public Credits $credits;
 
     /**
-     * Why the batch as a whole failed. Individual page failures are counted in `page_errors`.
+     * Why the whole batch failed. Single page failures are counted in `page_errors`.
      */
     #[Required]
     public ?Failure $failure;
@@ -130,13 +130,13 @@ final class BatchGetResponse implements BaseModel
     public string $requestID;
 
     /**
-     * Links to download the results. `null` until the batch finishes; the files are deleted 180 days after that.
+     * Links to download the results. `null` until the batch finishes. Files are deleted after 180 days.
      */
     #[Required]
     public ?Results $results;
 
     /**
-     * Current state. `pending` batches are being validated or are waiting for a slot under your plan's concurrent batch limit, `queued` batches are ready to start, and `running` batches are scraping. `completed`, `cancelled`, and `failed` are final.
+     * `pending` is being validated or waiting for a slot, `queued` is ready to start, and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
      *
      * @var value-of<Status> $status
      */
@@ -331,7 +331,7 @@ final class BatchGetResponse implements BaseModel
     }
 
     /**
-     * Why the batch as a whole failed. Individual page failures are counted in `page_errors`.
+     * Why the whole batch failed. Single page failures are counted in `page_errors`.
      *
      * @param Failure|FailureShape|null $failure
      */
@@ -433,7 +433,7 @@ final class BatchGetResponse implements BaseModel
     }
 
     /**
-     * Links to download the results. `null` until the batch finishes; the files are deleted 180 days after that.
+     * Links to download the results. `null` until the batch finishes. Files are deleted after 180 days.
      *
      * @param Results|ResultsShape|null $results
      */
@@ -446,7 +446,7 @@ final class BatchGetResponse implements BaseModel
     }
 
     /**
-     * Current state. `pending` batches are being validated or are waiting for a slot under your plan's concurrent batch limit, `queued` batches are ready to start, and `running` batches are scraping. `completed`, `cancelled`, and `failed` are final.
+     * `pending` is being validated or waiting for a slot, `queued` is ready to start, and `running` is scraping. `completed`, `cancelled`, and `failed` are final.
      *
      * @param Status|value-of<Status> $status
      */

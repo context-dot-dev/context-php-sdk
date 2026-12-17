@@ -19,7 +19,7 @@ final class Pdf implements BaseModel
     use SdkModel;
 
     /**
-     * Last page to parse. Defaults to the last page. Must be at least `start`.
+     * Last page to parse. Defaults to the end of the document.
      */
     #[Optional]
     public ?int $end;
@@ -51,7 +51,7 @@ final class Pdf implements BaseModel
     }
 
     /**
-     * Last page to parse. Defaults to the last page. Must be at least `start`.
+     * Last page to parse. Defaults to the end of the document.
      */
     public function withEnd(int $end): self
     {

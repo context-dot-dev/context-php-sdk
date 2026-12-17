@@ -17,7 +17,7 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Look up a brand by domain, company name, work email, stock ticker, page URL, or card transaction descriptor. Returns logos, colors, backdrops, description, industries, address, stock listing, and social links. A `by_direct_url` lookup reads only that page.
+ * Turn a domain, name, email, ticker, URL, or card transaction into a brand: logos, colors, backdrops, social links, and company details.
  *
  * @deprecated Use client.brand.lookup() instead.
  * @see ContextDev\Services\BrandService::retrieve()
@@ -80,19 +80,19 @@ final class BrandRetrieveParams implements BaseModel
     public ?string $forceLanguage;
 
     /**
-     * Maximum age of cached brand data, in milliseconds. `0` always fetches fresh. Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are capped at 1 year.
+     * Maximum age of cached brand data, in milliseconds. `0` always fetches fresh. Defaults to 90 days, capped at 1 year.
      */
     #[Optional]
     public ?int $maxAgeMs;
 
     /**
-     * Skip slower enrichment steps for a faster, less detailed response.
+     * Skip slower enrichment for a faster, less detailed response.
      */
     #[Optional]
     public ?bool $maxSpeed;
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @var list<string>|null $policies
      */
@@ -100,7 +100,7 @@ final class BrandRetrieveParams implements BaseModel
     public ?array $policies;
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
      */
@@ -108,13 +108,13 @@ final class BrandRetrieveParams implements BaseModel
     public ?array $tags;
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      */
     #[Optional]
     public ?TimeoutOpts $timeoutOpts;
 
     /**
-     * `enabled` turns off request logs and traces and keeps request and response content out of usage logs. Brand data and hosted assets may still be stored. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+     * `enabled` keeps this request out of logs and traces, and its content out of usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your organization, or returns 403 `ZDR_NOT_ENABLED`.
      *
      * @var value-of<Zdr>|null $zdr
      */
@@ -156,7 +156,7 @@ final class BrandRetrieveParams implements BaseModel
     public ?string $tickerExchange;
 
     /**
-     * Full `http` or `https` URL of the page to read, such as `https://stripe.com/enterprise`. Only this page is fetched.
+     * Full `http` or `https` URL of the page to read, such as `https://stripe.com/enterprise`.
      */
     #[Required('direct_url')]
     public string $directURL;
@@ -174,7 +174,7 @@ final class BrandRetrieveParams implements BaseModel
     public ?string $city;
 
     /**
-     * Run extra verification so the returned brand matches the transaction with high confidence.
+     * Run extra checks so you only get a brand that matches with high confidence.
      */
     #[Optional('high_confidence_only')]
     public ?bool $highConfidenceOnly;
@@ -333,7 +333,7 @@ final class BrandRetrieveParams implements BaseModel
     }
 
     /**
-     * Maximum age of cached brand data, in milliseconds. `0` always fetches fresh. Defaults to 90 days (7776000000 ms). Values above 1 year (31536000000 ms) are capped at 1 year.
+     * Maximum age of cached brand data, in milliseconds. `0` always fetches fresh. Defaults to 90 days, capped at 1 year.
      */
     public function withMaxAgeMs(int $maxAgeMs): self
     {
@@ -344,7 +344,7 @@ final class BrandRetrieveParams implements BaseModel
     }
 
     /**
-     * Skip slower enrichment steps for a faster, less detailed response.
+     * Skip slower enrichment for a faster, less detailed response.
      */
     public function withMaxSpeed(bool $maxSpeed): self
     {
@@ -355,7 +355,7 @@ final class BrandRetrieveParams implements BaseModel
     }
 
     /**
-     * Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
+     * IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
      *
      * @param list<string> $policies
      */
@@ -368,7 +368,7 @@ final class BrandRetrieveParams implements BaseModel
     }
 
     /**
-     * Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @param list<string> $tags
      */
@@ -381,7 +381,7 @@ final class BrandRetrieveParams implements BaseModel
     }
 
     /**
-     * Request deadline and what to return when it passes.
+     * How long to wait, and what to return when time runs out.
      *
      * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts
      */
@@ -394,7 +394,7 @@ final class BrandRetrieveParams implements BaseModel
     }
 
     /**
-     * `enabled` turns off request logs and traces and keeps request and response content out of usage logs. Brand data and hosted assets may still be stored. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
+     * `enabled` keeps this request out of logs and traces, and its content out of usage logs. Brand data and hosted assets may still be stored. Needs ZDR on your organization, or returns 403 `ZDR_NOT_ENABLED`.
      *
      * @param Zdr|value-of<Zdr> $zdr
      */
@@ -467,7 +467,7 @@ final class BrandRetrieveParams implements BaseModel
     }
 
     /**
-     * Full `http` or `https` URL of the page to read, such as `https://stripe.com/enterprise`. Only this page is fetched.
+     * Full `http` or `https` URL of the page to read, such as `https://stripe.com/enterprise`.
      */
     public function withDirectURL(string $directURL): self
     {
@@ -500,7 +500,7 @@ final class BrandRetrieveParams implements BaseModel
     }
 
     /**
-     * Run extra verification so the returned brand matches the transaction with high confidence.
+     * Run extra checks so you only get a brand that matches with high confidence.
      */
     public function withHighConfidenceOnly(bool $highConfidenceOnly): self
     {

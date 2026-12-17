@@ -38,7 +38,7 @@ final class PersonEnrichmentCandidateMatch implements BaseModel
     public Person $person;
 
     /**
-     * Identity-match score from 0 to 100. Higher is a stronger match; weak candidates are still returned.
+     * Match score from 0 to 100. Higher is stronger; weak candidates are still returned.
      */
     #[Required]
     public int $score;
@@ -93,7 +93,7 @@ final class PersonEnrichmentCandidateMatch implements BaseModel
     }
 
     /**
-     * Identity-match score from 0 to 100. Higher is a stronger match; weak candidates are still returned.
+     * Match score from 0 to 100. Higher is stronger; weak candidates are still returned.
      */
     public function withScore(int $score): self
     {

@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkParams;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Page through a finished batch's results as JSON. Each record's `result` has the same outputs and per-format errors as `POST /web/scrape`. Results are kept for 180 days after the batch finishes.
+ * Read a finished batch's results as JSON, page by page, in the same shape as `POST /web/scrape`. Results are kept for 180 days.
  *
  * @see ContextDev\Services\BatchService::getResults()
  *
@@ -31,7 +31,7 @@ final class BatchGetResultsParams implements BaseModel
     public ?string $cursor;
 
     /**
-     * Maximum number of results to return per page. A page can hold fewer to stay under about 8 MB, so page with `next_cursor` instead of counting records.
+     * Maximum number of results to return per page. Pages can hold fewer to stay under about 8 MB, so rely on `next_cursor`.
      */
     #[Optional]
     public ?int $limit;
@@ -68,7 +68,7 @@ final class BatchGetResultsParams implements BaseModel
     }
 
     /**
-     * Maximum number of results to return per page. A page can hold fewer to stay under about 8 MB, so page with `next_cursor` instead of counting records.
+     * Maximum number of results to return per page. Pages can hold fewer to stay under about 8 MB, so rely on `next_cursor`.
      */
     public function withLimit(int $limit): self
     {

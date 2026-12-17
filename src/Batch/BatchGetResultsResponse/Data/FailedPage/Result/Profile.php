@@ -19,7 +19,7 @@ final class Profile implements BaseModel
     use SdkModel;
 
     /**
-     * ID of the browser profile. After creating a profile, save it and pass it as `sharedParams.profile.profileId` with `type: "existing"`.
+     * ID of the browser profile. Save it, then pass it as `sharedParams.profile.profileId` to scrape as this user again.
      */
     #[Required]
     public string $id;
@@ -58,7 +58,7 @@ final class Profile implements BaseModel
     }
 
     /**
-     * ID of the browser profile. After creating a profile, save it and pass it as `sharedParams.profile.profileId` with `type: "existing"`.
+     * ID of the browser profile. Save it, then pass it as `sharedParams.profile.profileId` to scrape as this user again.
      */
     public function withID(string $id): self
     {

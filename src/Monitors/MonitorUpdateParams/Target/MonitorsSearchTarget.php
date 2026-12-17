@@ -10,7 +10,7 @@ use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
 
 /**
- * Search the web on every run and report results not seen before, listed in the change's `matched_urls` and `evidence`. `semantic` detection reports only results about a new development that matches `instructions`; `exact` detection reports every new result.
+ * Search the web on every run and report new results. `semantic` reports only new developments that match your `instructions`; `exact` reports every new result.
  *
  * @phpstan-type MonitorsSearchTargetShape = array{
  *   query: string, type: 'search', instructions?: string|null
@@ -36,7 +36,7 @@ final class MonitorsSearchTarget implements BaseModel
     public string $query;
 
     /**
-     * Plain-language description of the new results that matter. Defaults to `query`. Not allowed with `exact` detection.
+     * Describe the new results that matter, in plain language. Defaults to `query`. Can't be used with `exact` detection.
      */
     #[Optional]
     public ?string $instructions;
@@ -103,7 +103,7 @@ final class MonitorsSearchTarget implements BaseModel
     }
 
     /**
-     * Plain-language description of the new results that matter. Defaults to `query`. Not allowed with `exact` detection.
+     * Describe the new results that matter, in plain language. Defaults to `query`. Can't be used with `exact` detection.
      */
     public function withInstructions(string $instructions): self
     {

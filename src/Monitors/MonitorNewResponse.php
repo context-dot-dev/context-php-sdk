@@ -77,7 +77,7 @@ final class MonitorNewResponse implements BaseModel
     public string $id;
 
     /**
-     * How changes are judged. Defaults to `semantic` for extract and search targets and for page targets with `instructions`; otherwise `exact`. Sitemap targets support only `exact`, and extract targets only `semantic`.
+     * How changes are judged. Defaults to `semantic` for extract targets, search targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only `exact`, and extract targets only `semantic`.
      *
      * @var ChangeDetectionVariants $changeDetection
      */
@@ -91,7 +91,7 @@ final class MonitorNewResponse implements BaseModel
     public \DateTimeInterface $createdAt;
 
     /**
-     * ID of the baseline run queued at creation. `null` if the baseline runs at the next scheduled time instead.
+     * ID of the first run, which records the baseline. `null` if it waits for the next scheduled time.
      */
     #[Required('initial_run_id')]
     public ?string $initialRunID;
@@ -117,7 +117,7 @@ final class MonitorNewResponse implements BaseModel
     public string $requestID;
 
     /**
-     * `active` monitors run on schedule. `failed` monitors keep running after a failed run and return to `active` on the next success. `paused` monitors don't run until you set `status` to `active`; Context.dev also pauses monitors after repeated failures or credit shortfalls.
+     * `active` runs on schedule. `failed` keeps running and returns to `active` on the next success. `paused` waits until you set it to `active`; repeated failures or low credits also pause a monitor.
      *
      * @var value-of<Status> $status
      */
@@ -139,7 +139,7 @@ final class MonitorNewResponse implements BaseModel
     public \DateTimeInterface $updatedAt;
 
     /**
-     * What the next run compares against. Returned only by `GET /monitors/{monitor_id}`; `null` until the first capture finishes or after the target changes.
+     * What the next run compares against. Returned only by `GET /monitors/{monitor_id}`. `null` until the first capture, or after the target changes.
      *
      * @var BaselineVariants|null $baseline
      */
@@ -185,7 +185,7 @@ final class MonitorNewResponse implements BaseModel
     public ?array $policies;
 
     /**
-     * Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The interval must be between 10 minutes and 1 year.
+     * Run at a fixed interval, anywhere from every 10 minutes to once a year.
      */
     #[Optional]
     public ?Schedule $schedule;
@@ -205,7 +205,7 @@ final class MonitorNewResponse implements BaseModel
     public ?Webhook $webhook;
 
     /**
-     * Details of failing webhook deliveries. `null` when deliveries succeed or no webhook is configured; cleared by the next successful delivery or a new webhook URL.
+     * Details when webhook deliveries are failing. `null` when they succeed or no webhook is set.
      */
     #[Optional('webhook_failure', nullable: true)]
     public ?WebhookFailure $webhookFailure;
@@ -331,7 +331,7 @@ final class MonitorNewResponse implements BaseModel
     }
 
     /**
-     * How changes are judged. Defaults to `semantic` for extract and search targets and for page targets with `instructions`; otherwise `exact`. Sitemap targets support only `exact`, and extract targets only `semantic`.
+     * How changes are judged. Defaults to `semantic` for extract targets, search targets, and pages with `instructions`; otherwise `exact`. Sitemaps support only `exact`, and extract targets only `semantic`.
      *
      * @param ChangeDetectionShape $changeDetection
      */
@@ -356,7 +356,7 @@ final class MonitorNewResponse implements BaseModel
     }
 
     /**
-     * ID of the baseline run queued at creation. `null` if the baseline runs at the next scheduled time instead.
+     * ID of the first run, which records the baseline. `null` if it waits for the next scheduled time.
      */
     public function withInitialRunID(?string $initialRunID): self
     {
@@ -402,7 +402,7 @@ final class MonitorNewResponse implements BaseModel
     }
 
     /**
-     * `active` monitors run on schedule. `failed` monitors keep running after a failed run and return to `active` on the next success. `paused` monitors don't run until you set `status` to `active`; Context.dev also pauses monitors after repeated failures or credit shortfalls.
+     * `active` runs on schedule. `failed` keeps running and returns to `active` on the next success. `paused` waits until you set it to `active`; repeated failures or low credits also pause a monitor.
      *
      * @param Status|value-of<Status> $status
      */
@@ -440,7 +440,7 @@ final class MonitorNewResponse implements BaseModel
     }
 
     /**
-     * What the next run compares against. Returned only by `GET /monitors/{monitor_id}`; `null` until the first capture finishes or after the target changes.
+     * What the next run compares against. Returned only by `GET /monitors/{monitor_id}`. `null` until the first capture, or after the target changes.
      *
      * @param BaselineShape|null $baseline
      */
@@ -526,7 +526,7 @@ final class MonitorNewResponse implements BaseModel
     }
 
     /**
-     * Run the monitor at a fixed interval, such as every 6 hours or every 2 days. The interval must be between 10 minutes and 1 year.
+     * Run at a fixed interval, anywhere from every 10 minutes to once a year.
      *
      * @param Schedule|ScheduleShape $schedule
      */
@@ -565,7 +565,7 @@ final class MonitorNewResponse implements BaseModel
     }
 
     /**
-     * Details of failing webhook deliveries. `null` when deliveries succeed or no webhook is configured; cleared by the next successful delivery or a new webhook URL.
+     * Details when webhook deliveries are failing. `null` when they succeed or no webhook is set.
      *
      * @param WebhookFailure|WebhookFailureShape|null $webhookFailure
      */

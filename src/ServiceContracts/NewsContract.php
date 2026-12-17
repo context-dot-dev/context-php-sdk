@@ -23,13 +23,13 @@ interface NewsContract
     /**
      * @api
      *
-     * @param SearchByShape $searchBy what to search for: news about a specific company, or a natural-language query across all news
+     * @param SearchByShape $searchBy search for news about one company, or search all news in plain language
      * @param string|null $cursor Cursor from the previous page's `next_cursor`. Omit for the first page.
-     * @param FilterBy|FilterByShape $filterBy Filters for the results. Use at most one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, optionally combined with `date` (epoch milliseconds).
+     * @param FilterBy|FilterByShape $filterBy narrow results by one of `sourceDomain`, `sourceCountry`, `articleLanguage`, or `articleType`, plus an optional `date`
      * @param int $limit maximum number of articles to return per page
-     * @param list<string> $policies Access policy IDs to apply; each URL must pass all of them. Requires access policies enabled for your organization; otherwise returns `ACCESS_POLICIES_NOT_ENABLED`.
-     * @param SortBy|SortByShape $sortBy How to order results. Company searches default to `newest`; natural-language searches always use `relevance`.
-     * @param list<string> $tags Labels for this request. Filter usage and request logs by them in the dashboard or with `GET /org/logs`.
+     * @param list<string> $policies IDs of access policies to apply. A URL must pass all of them. Access policies must be enabled for your organization.
+     * @param SortBy|SortByShape $sortBy How to order results. Company searches default to `newest`; plain-language searches always use `relevance`.
+     * @param list<string> $tags Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

@@ -24,11 +24,11 @@ interface IndustryContract
      *
      * @api
      *
-     * @param string $input Brand domain or title to retrieve NAICS code for. If a valid domain is provided, it will be used for classification, otherwise, we will search for the brand using the provided title.
-     * @param int $maxResults Maximum number of NAICS codes to return. Must be between 1 and 10. Defaults to 5.
-     * @param int $minResults Minimum number of NAICS codes to return. Must be at least 1. Defaults to 1.
-     * @param list<string> $tags Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
-     * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts request deadline and what to return when it passes
+     * @param string $input domain or name of the company to classify
+     * @param int $maxResults Maximum number of codes to return, from 1 to 10. Defaults to 5.
+     * @param int $minResults Minimum number of codes to return. Defaults to 1.
+     * @param list<string> $tags Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
+     * @param TimeoutOpts|TimeoutOptsShape $timeoutOpts how long to wait, and what to return when time runs out
      * @param Zdr|value-of<Zdr> $zdr `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
      * @param RequestOpts|null $requestOptions
      *
@@ -49,12 +49,12 @@ interface IndustryContract
      *
      * @api
      *
-     * @param string $input Brand domain or title to retrieve SIC code for. If a valid domain is provided, it will be used for classification, otherwise, we will search for the brand using the provided title.
-     * @param int $maxResults Maximum number of SIC codes to return. Must be between 1 and 10. Defaults to 5.
-     * @param int $minResults Minimum number of SIC codes to return. Must be at least 1. Defaults to 1.
-     * @param list<string> $tags Comma-separated labels for this request, such as `production,team-alpha`. Filter usage and request logs by them.
-     * @param \ContextDev\Industry\IndustryRetrieveSicParams\TimeoutOpts|TimeoutOptsShape1 $timeoutOpts request deadline and what to return when it passes
-     * @param Type|value-of<Type> $type SIC dataset: `original_sic` (1987) or `latest_sec` (current SEC list)
+     * @param string $input domain or name of the company to classify
+     * @param int $maxResults Maximum number of codes to return, from 1 to 10. Defaults to 5.
+     * @param int $minResults Minimum number of codes to return. Defaults to 1.
+     * @param list<string> $tags Comma-separated labels, such as `production,team-alpha`. Filter usage and logs by them.
+     * @param \ContextDev\Industry\IndustryRetrieveSicParams\TimeoutOpts|TimeoutOptsShape1 $timeoutOpts how long to wait, and what to return when time runs out
+     * @param Type|value-of<Type> $type SIC list to use: `original_sic` (1987) or `latest_sec` (the current SEC list)
      * @param \ContextDev\Industry\IndustryRetrieveSicParams\Zdr|value-of<\ContextDev\Industry\IndustryRetrieveSicParams\Zdr> $zdr `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
      * @param RequestOpts|null $requestOptions
      *

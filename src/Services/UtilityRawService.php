@@ -15,7 +15,7 @@ use ContextDev\Utility\UtilityPrefetchParams\Type;
 use ContextDev\Utility\UtilityPrefetchResponse;
 
 /**
- * Prefetch brand and styleguide data so later lookups return sooner.
+ * Warm up brand data before you need it, so lookups return faster.
  *
  * @phpstan-import-type IdentifierShape from \ContextDev\Utility\UtilityPrefetchParams\Identifier
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Utility\UtilityPrefetchParams\TimeoutOpts
@@ -32,7 +32,7 @@ final class UtilityRawService implements UtilityRawContract
     /**
      * @api
      *
-     * Start fetching a domain's brand data in the background so a later lookup returns faster. Accepts a domain or a work email.
+     * Warm up a brand before you need it. Send a domain or work email, and the next lookup returns faster.
      *
      * @param array{
      *   identifier: IdentifierShape,
