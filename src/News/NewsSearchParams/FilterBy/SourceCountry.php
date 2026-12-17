@@ -12,6 +12,10 @@ enum SourceCountry: string
 
     case AU = 'au';
 
+    case BG = 'bg';
+
+    case BR = 'br';
+
     case CA = 'ca';
 
     case CG = 'cg';
@@ -19,6 +23,8 @@ enum SourceCountry: string
     case CH = 'ch';
 
     case CL = 'cl';
+
+    case CN = 'cn';
 
     case CZ = 'cz';
 
@@ -32,9 +38,13 @@ enum SourceCountry: string
 
     case HK = 'hk';
 
+    case IE = 'ie';
+
     case IL = 'il';
 
     case IN = 'in';
+
+    case IT = 'it';
 
     case JP = 'jp';
 
@@ -55,6 +65,10 @@ enum SourceCountry: string
     case SE = 'se';
 
     case SG = 'sg';
+
+    case TR = 'tr';
+
+    case UA = 'ua';
 
     case US = 'us';
 
