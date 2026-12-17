@@ -8,6 +8,7 @@ use ContextDev\Brand\BrandLookupResponse\Brand\Address;
 use ContextDev\Brand\BrandLookupResponse\Brand\Backdrop;
 use ContextDev\Brand\BrandLookupResponse\Brand\Colors;
 use ContextDev\Brand\BrandLookupResponse\Brand\Employees;
+use ContextDev\Brand\BrandLookupResponse\Brand\Favicon;
 use ContextDev\Brand\BrandLookupResponse\Brand\Font;
 use ContextDev\Brand\BrandLookupResponse\Brand\Icon;
 use ContextDev\Brand\BrandLookupResponse\Brand\Industry1 as Industry;
@@ -28,6 +29,7 @@ use ContextDev\Core\Contracts\BaseModel;
  * @phpstan-import-type BackdropShape from \ContextDev\Brand\BrandLookupResponse\Brand\Backdrop
  * @phpstan-import-type ColorsShape from \ContextDev\Brand\BrandLookupResponse\Brand\Colors
  * @phpstan-import-type EmployeesShape from \ContextDev\Brand\BrandLookupResponse\Brand\Employees
+ * @phpstan-import-type FaviconShape from \ContextDev\Brand\BrandLookupResponse\Brand\Favicon
  * @phpstan-import-type FontShape from \ContextDev\Brand\BrandLookupResponse\Brand\Font
  * @phpstan-import-type IconShape from \ContextDev\Brand\BrandLookupResponse\Brand\Icon
  * @phpstan-import-type Industry1Shape from \ContextDev\Brand\BrandLookupResponse\Brand\Industry1
@@ -46,6 +48,7 @@ use ContextDev\Core\Contracts\BaseModel;
  *   domain: string,
  *   email: string|null,
  *   employees: Employees|EmployeesShape,
+ *   favicon: null|Favicon|FaviconShape,
  *   fonts: list<Font|FontShape>,
  *   icon: Icon|IconShape,
  *   industries: list<Industry|Industry1Shape>,
@@ -110,6 +113,12 @@ final class Brand implements BaseModel
      */
     #[Required]
     public Employees $employees;
+
+    /**
+     * Icon browsers show in the tab of the brand's website. `null` when the website has none of its own.
+     */
+    #[Required]
+    public ?Favicon $favicon;
 
     /**
      * Fonts the website uses.
@@ -214,6 +223,7 @@ final class Brand implements BaseModel
      *   domain: ...,
      *   email: ...,
      *   employees: ...,
+     *   favicon: ...,
      *   fonts: ...,
      *   icon: ...,
      *   industries: ...,
@@ -242,6 +252,7 @@ final class Brand implements BaseModel
      *   ->withDomain(...)
      *   ->withEmail(...)
      *   ->withEmployees(...)
+     *   ->withFavicon(...)
      *   ->withFonts(...)
      *   ->withIcon(...)
      *   ->withIndustries(...)
@@ -272,6 +283,7 @@ final class Brand implements BaseModel
      * @param list<Backdrop|BackdropShape> $backdrops
      * @param Colors|ColorsShape $colors
      * @param Employees|EmployeesShape $employees
+     * @param Favicon|FaviconShape|null $favicon
      * @param list<Font|FontShape> $fonts
      * @param Icon|IconShape $icon
      * @param list<Industry|Industry1Shape> $industries
@@ -290,6 +302,7 @@ final class Brand implements BaseModel
         string $domain,
         ?string $email,
         Employees|array $employees,
+        Favicon|array|null $favicon,
         array $fonts,
         Icon|array $icon,
         array $industries,
@@ -314,6 +327,7 @@ final class Brand implements BaseModel
         $self['domain'] = $domain;
         $self['email'] = $email;
         $self['employees'] = $employees;
+        $self['favicon'] = $favicon;
         $self['fonts'] = $fonts;
         $self['icon'] = $icon;
         $self['industries'] = $industries;
@@ -413,6 +427,19 @@ final class Brand implements BaseModel
     {
         $self = clone $this;
         $self['employees'] = $employees;
+
+        return $self;
+    }
+
+    /**
+     * Icon browsers show in the tab of the brand's website. `null` when the website has none of its own.
+     *
+     * @param Favicon|FaviconShape|null $favicon
+     */
+    public function withFavicon(Favicon|array|null $favicon): self
+    {
+        $self = clone $this;
+        $self['favicon'] = $favicon;
 
         return $self;
     }
