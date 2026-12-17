@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.62.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.61.0...v2.62.0) (2026-12-17)
+
+
+### Features
+
+* **brand:** return the site's favicon from POST /v1/brand ([#4088](https://github.com/context-dot-dev/context-php-sdk/issues/4088)) ([ec6d819](https://github.com/context-dot-dev/context-php-sdk/commit/ec6d81997c7be7b4364b937bc54568b6baea8a94))
+
+
+### Documentation
+
+* **openapi:** rewrite public API descriptions for customers ([#4092](https://github.com/context-dot-dev/context-php-sdk/issues/4092)) ([f5db6bd](https://github.com/context-dot-dev/context-php-sdk/commit/f5db6bd4c4c8c0e0201f4a8fc85f9377dfdb0848))
+
 ## [2.61.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.60.0...v2.61.0) (2026-12-16)
 
 
