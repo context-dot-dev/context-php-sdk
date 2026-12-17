@@ -11,7 +11,7 @@ use ContextDev\Core\Contracts\BaseModel;
 use ContextDev\Web\WebScrapeResponse\Changes\Data;
 
 /**
- * Whether the page's content changed since your last scrape with the same content options.
+ * Whether the page's content changed since your last scrape with the same content options. If the page appears incomplete, `changes` can fail with `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is preserved. Retry the scrape.
  *
  * @phpstan-import-type DataShape from \ContextDev\Web\WebScrapeResponse\Changes\Data
  *

@@ -85,7 +85,7 @@ final class Result implements BaseModel
     public CacheMetadata $cacheMetadata;
 
     /**
-     * Whether the page's content changed since your last scrape with the same content options.
+     * Whether the page's content changed since your last scrape with the same content options. If the page appears incomplete, `changes` can fail with `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is preserved. Retry the scrape.
      */
     #[Required]
     public Changes $changes;
@@ -336,7 +336,7 @@ final class Result implements BaseModel
     }
 
     /**
-     * Whether the page's content changed since your last scrape with the same content options.
+     * Whether the page's content changed since your last scrape with the same content options. If the page appears incomplete, `changes` can fail with `INCOMPLETE_CONTENT` even when Markdown succeeds. The previous baseline is preserved. Retry the scrape.
      *
      * @param Changes|ChangesShape $changes
      */
