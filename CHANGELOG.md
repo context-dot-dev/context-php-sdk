@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.63.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.63.0...v2.63.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **scrape:** compare short Doxygen pages beside large menus ([#4126](https://github.com/context-dot-dev/context-php-sdk/issues/4126)) ([f63b035](https://github.com/context-dot-dev/context-php-sdk/commit/f63b035c9010cd2405ca419942cc7cb68c54efed))
+
 ## [2.63.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.62.0...v2.63.0) (2026-12-17)
 
 
