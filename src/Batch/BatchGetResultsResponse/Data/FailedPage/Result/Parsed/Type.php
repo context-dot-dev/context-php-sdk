@@ -59,6 +59,18 @@ enum Type: string
 
     case TRIPADVISOR_REVIEWS = 'tripadvisor-reviews';
 
+    case AMAZON_SEARCH = 'amazon-search';
+
+    case AMAZON_PRODUCT = 'amazon-product';
+
+    case AMAZON_PRICING = 'amazon-pricing';
+
+    case AMAZON_BESTSELLERS = 'amazon-bestsellers';
+
+    case AMAZON_SELLER = 'amazon-seller';
+
+    case AMAZON_REVIEWS = 'amazon-reviews';
+
     case EMAILS = 'emails';
 
     case PHONE_NUMBERS = 'phone-numbers';
