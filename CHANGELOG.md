@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.64.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.63.1...v2.64.0) (2026-12-17)
+
+
+### Features
+
+* **news:** allow seven more publisher countries in search ([#4134](https://github.com/context-dot-dev/context-php-sdk/issues/4134)) ([8698fd4](https://github.com/context-dot-dev/context-php-sdk/commit/8698fd437537e8df57ad81ff00ac304c2e73d086))
+
+
+### Chores
+
+* **ml:** merge main and use shared TEI authentication for Modal ingestion ([8698fd4](https://github.com/context-dot-dev/context-php-sdk/commit/8698fd437537e8df57ad81ff00ac304c2e73d086))
+
+
+### Refactors
+
+* **scholar:** keep the ingestion deployment separate in the shared Modal script ([8698fd4](https://github.com/context-dot-dev/context-php-sdk/commit/8698fd437537e8df57ad81ff00ac304c2e73d086))
+
 ## [2.63.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.63.0...v2.63.1) (2026-12-17)
 
 
