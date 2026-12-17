@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.63.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.62.0...v2.63.0) (2026-12-17)
+
+
+### Features
+
+* **scrape:** add amazon-bestsellers parser for ranked category lists ([#4108](https://github.com/context-dot-dev/context-php-sdk/issues/4108)) ([4e90520](https://github.com/context-dot-dev/context-php-sdk/commit/4e90520d86ac59aefecb49a54b004135c4a8a521))
+* **scrape:** add amazon-pricing parser for every seller offer on a product ([#4087](https://github.com/context-dot-dev/context-php-sdk/issues/4087)) ([4e90520](https://github.com/context-dot-dev/context-php-sdk/commit/4e90520d86ac59aefecb49a54b004135c4a8a521))
+* **scrape:** add amazon-product parser with ZIP-localized delivery ([#4084](https://github.com/context-dot-dev/context-php-sdk/issues/4084)) ([4e90520](https://github.com/context-dot-dev/context-php-sdk/commit/4e90520d86ac59aefecb49a54b004135c4a8a521))
+* **scrape:** add amazon-reviews parser for rating histogram and review insights ([#4110](https://github.com/context-dot-dev/context-php-sdk/issues/4110)) ([4e90520](https://github.com/context-dot-dev/context-php-sdk/commit/4e90520d86ac59aefecb49a54b004135c4a8a521))
+* **scrape:** add amazon-search parser with ZIP targeting and full sponsored results ([#4083](https://github.com/context-dot-dev/context-php-sdk/issues/4083)) ([4e90520](https://github.com/context-dot-dev/context-php-sdk/commit/4e90520d86ac59aefecb49a54b004135c4a8a521))
+* **scrape:** add amazon-seller parser for seller profiles ([#4109](https://github.com/context-dot-dev/context-php-sdk/issues/4109)) ([4e90520](https://github.com/context-dot-dev/context-php-sdk/commit/4e90520d86ac59aefecb49a54b004135c4a8a521))
+
 ## [2.62.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.61.0...v2.62.0) (2026-12-17)
 
 
