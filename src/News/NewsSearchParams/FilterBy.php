@@ -21,6 +21,7 @@ use ContextDev\News\NewsSearchParams\FilterBy\SourceCountry;
  *   articleLanguage?: list<ArticleLanguage|value-of<ArticleLanguage>>|null,
  *   articleType?: list<ArticleType|value-of<ArticleType>>|null,
  *   date?: null|Date|DateShape,
+ *   primaryOnly?: bool|null,
  *   sourceCountry?: list<SourceCountry|value-of<SourceCountry>>|null,
  *   sourceDomain?: list<string>|null,
  * }
@@ -51,6 +52,12 @@ final class FilterBy implements BaseModel
      */
     #[Optional]
     public ?Date $date;
+
+    /**
+     * For company searches, return only articles with `match.level` set to `primary`. Defaults to false.
+     */
+    #[Optional]
+    public ?bool $primaryOnly;
 
     /**
      * Only return articles from publishers in these countries, as ISO 3166-1 alpha-2 codes such as `us`.
@@ -88,6 +95,7 @@ final class FilterBy implements BaseModel
         ?array $articleLanguage = null,
         ?array $articleType = null,
         Date|array|null $date = null,
+        ?bool $primaryOnly = null,
         ?array $sourceCountry = null,
         ?array $sourceDomain = null,
     ): self {
@@ -96,6 +104,7 @@ final class FilterBy implements BaseModel
         null !== $articleLanguage && $self['articleLanguage'] = $articleLanguage;
         null !== $articleType && $self['articleType'] = $articleType;
         null !== $date && $self['date'] = $date;
+        null !== $primaryOnly && $self['primaryOnly'] = $primaryOnly;
         null !== $sourceCountry && $self['sourceCountry'] = $sourceCountry;
         null !== $sourceDomain && $self['sourceDomain'] = $sourceDomain;
 
@@ -137,6 +146,17 @@ final class FilterBy implements BaseModel
     {
         $self = clone $this;
         $self['date'] = $date;
+
+        return $self;
+    }
+
+    /**
+     * For company searches, return only articles with `match.level` set to `primary`. Defaults to false.
+     */
+    public function withPrimaryOnly(bool $primaryOnly): self
+    {
+        $self = clone $this;
+        $self['primaryOnly'] = $primaryOnly;
 
         return $self;
     }
