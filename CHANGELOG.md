@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.64.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.64.0...v2.64.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **search:** improve quoted and OR queries, publication dates and company news ([#4190](https://github.com/context-dot-dev/context-php-sdk/issues/4190)) ([04a7b74](https://github.com/context-dot-dev/context-php-sdk/commit/04a7b74f2a13bbc53c9a7df1725f247f51754e4d))
+
 ## [2.64.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.63.1...v2.64.0) (2026-12-17)
 
 
