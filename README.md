@@ -1,4 +1,4 @@
-# Context.dev PHP SDK API library
+# [![Context.dev PHP SDK](https://raw.githubusercontent.com/context-dot-dev/context-php-sdk/main/assets/context-dev-php-sdk.png)](https://www.context.dev/)
 
 Context.dev is a web scraping API for AI agents and LLMs. This SDK turns any URL into clean, LLM-ready markdown, crawls whole sites, searches the web, takes screenshots and extracts structured JSON against a schema you define, all with one API key. Proxies, JavaScript rendering and anti-bot handling run on Context.dev's side, so there is no headless browser to host.
 
