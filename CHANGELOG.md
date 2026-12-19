@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.66.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.66.0...v2.66.1) (2026-12-19)
+
+
+### Documentation
+
+* add Context.dev and social badges to the README ([4f03b22](https://github.com/context-dot-dev/context-php-sdk/commit/4f03b22267229f827af72f4f047efe9bac328471))
+* center README badges and reorder social links ([29a242a](https://github.com/context-dot-dev/context-php-sdk/commit/29a242a98fa3d29da14225eb2550339ba517ae7c))
+* fit all three README links on narrow mobile screens ([fc17886](https://github.com/context-dot-dev/context-php-sdk/commit/fc178865d2757cc56bf5644a648543578f4c3b02))
+
 ## [2.66.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.65.2...v2.66.0) (2026-12-19)
 
 
