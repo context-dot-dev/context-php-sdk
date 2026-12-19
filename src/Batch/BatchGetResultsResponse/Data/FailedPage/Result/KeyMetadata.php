@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ContextDev\Batch\BatchGetResultsResponse\Data\FailedPage\Result;
 
+use ContextDev\Core\Attributes\Optional;
 use ContextDev\Core\Attributes\Required;
 use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
@@ -12,7 +13,7 @@ use ContextDev\Core\Contracts\BaseModel;
  * Credits this request used and your remaining balance.
  *
  * @phpstan-type KeyMetadataShape = array{
- *   creditsConsumed: int, creditsRemaining: int
+ *   creditsConsumed: int, creditsRemaining: int, burst?: bool|null
  * }
  */
 final class KeyMetadata implements BaseModel
@@ -31,6 +32,12 @@ final class KeyMetadata implements BaseModel
      */
     #[Required('credits_remaining')]
     public int $creditsRemaining;
+
+    /**
+     * True when this request ran above the normal concurrency limit at 2× the usual credit cost.
+     */
+    #[Optional]
+    public ?bool $burst;
 
     /**
      * `new KeyMetadata()` is missing required properties by the API.
@@ -58,12 +65,15 @@ final class KeyMetadata implements BaseModel
      */
     public static function with(
         int $creditsConsumed,
-        int $creditsRemaining
+        int $creditsRemaining,
+        ?bool $burst = null
     ): self {
         $self = new self;
 
         $self['creditsConsumed'] = $creditsConsumed;
         $self['creditsRemaining'] = $creditsRemaining;
+
+        null !== $burst && $self['burst'] = $burst;
 
         return $self;
     }
@@ -86,6 +96,17 @@ final class KeyMetadata implements BaseModel
     {
         $self = clone $this;
         $self['creditsRemaining'] = $creditsRemaining;
+
+        return $self;
+    }
+
+    /**
+     * True when this request ran above the normal concurrency limit at 2× the usual credit cost.
+     */
+    public function withBurst(bool $burst): self
+    {
+        $self = clone $this;
+        $self['burst'] = $burst;
 
         return $self;
     }

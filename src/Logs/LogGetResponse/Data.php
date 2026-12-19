@@ -27,6 +27,7 @@ use ContextDev\Logs\LogGetResponse\Data\Input;
  *   timestamp: \DateTimeInterface,
  *   userAgent: string|null,
  *   zdr: bool,
+ *   burst?: bool|null,
  *   response?: mixed,
  * }
  */
@@ -116,6 +117,12 @@ final class Data implements BaseModel
     public bool $zdr;
 
     /**
+     * True when this request ran above the normal concurrency limit at 2× the usual credit cost.
+     */
+    #[Optional]
+    public ?bool $burst;
+
+    /**
      * Retained JSON response with credentials redacted. `null` when unavailable, such as under ZDR.
      */
     #[Optional]
@@ -189,6 +196,7 @@ final class Data implements BaseModel
         \DateTimeInterface $timestamp,
         ?string $userAgent,
         bool $zdr,
+        ?bool $burst = null,
         mixed $response = null,
     ): self {
         $self = new self;
@@ -207,6 +215,7 @@ final class Data implements BaseModel
         $self['userAgent'] = $userAgent;
         $self['zdr'] = $zdr;
 
+        null !== $burst && $self['burst'] = $burst;
         null !== $response && $self['response'] = $response;
 
         return $self;
@@ -355,6 +364,17 @@ final class Data implements BaseModel
     {
         $self = clone $this;
         $self['zdr'] = $zdr;
+
+        return $self;
+    }
+
+    /**
+     * True when this request ran above the normal concurrency limit at 2× the usual credit cost.
+     */
+    public function withBurst(bool $burst): self
+    {
+        $self = clone $this;
+        $self['burst'] = $burst;
 
         return $self;
     }

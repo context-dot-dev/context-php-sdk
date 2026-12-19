@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ContextDev\Logs\LogListResponse;
 
+use ContextDev\Core\Attributes\Optional;
 use ContextDev\Core\Attributes\Required;
 use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
@@ -21,6 +22,7 @@ use ContextDev\Core\Contracts\BaseModel;
  *   tags: list<string>,
  *   timestamp: \DateTimeInterface,
  *   zdr: bool,
+ *   burst?: bool|null,
  * }
  */
 final class Data implements BaseModel
@@ -97,6 +99,12 @@ final class Data implements BaseModel
     public bool $zdr;
 
     /**
+     * True when this request ran above the normal concurrency limit at 2× the usual credit cost.
+     */
+    #[Optional]
+    public ?bool $burst;
+
+    /**
      * `new Data()` is missing required properties by the API.
      *
      * To enforce required parameters use
@@ -157,6 +165,7 @@ final class Data implements BaseModel
         array $tags,
         \DateTimeInterface $timestamp,
         bool $zdr,
+        ?bool $burst = null,
     ): self {
         $self = new self;
 
@@ -171,6 +180,8 @@ final class Data implements BaseModel
         $self['tags'] = $tags;
         $self['timestamp'] = $timestamp;
         $self['zdr'] = $zdr;
+
+        null !== $burst && $self['burst'] = $burst;
 
         return $self;
     }
@@ -294,6 +305,17 @@ final class Data implements BaseModel
     {
         $self = clone $this;
         $self['zdr'] = $zdr;
+
+        return $self;
+    }
+
+    /**
+     * True when this request ran above the normal concurrency limit at 2× the usual credit cost.
+     */
+    public function withBurst(bool $burst): self
+    {
+        $self = clone $this;
+        $self['burst'] = $burst;
 
         return $self;
     }
