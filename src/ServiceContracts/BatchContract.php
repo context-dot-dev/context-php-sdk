@@ -5,22 +5,27 @@ declare(strict_types=1);
 namespace ContextDev\ServiceContracts;
 
 use ContextDev\Batch\BatchCancelResponse;
+use ContextDev\Batch\BatchClearStorageResponse;
 use ContextDev\Batch\BatchDeleteResponse;
 use ContextDev\Batch\BatchGetResponse;
 use ContextDev\Batch\BatchGetResultsResponse;
 use ContextDev\Batch\BatchListParams\SearchType;
 use ContextDev\Batch\BatchListParams\Status;
 use ContextDev\Batch\BatchListResponse;
+use ContextDev\Batch\BatchSetStorageParams\Type;
+use ContextDev\Batch\BatchSetStorageResponse;
 use ContextDev\Batch\BatchSubmitParams\Input\Crawl;
 use ContextDev\Batch\BatchSubmitParams\Input\Scrape;
 use ContextDev\Batch\BatchSubmitParams\Webhook;
 use ContextDev\Batch\BatchSubmitResponse;
+use ContextDev\Batch\Storage;
 use ContextDev\Core\Exceptions\APIException;
 use ContextDev\RequestOptions;
 
 /**
  * @phpstan-import-type TagsShape from \ContextDev\Batch\BatchListParams\Tags
  * @phpstan-import-type InputShape from \ContextDev\Batch\BatchSubmitParams\Input
+ * @phpstan-import-type StorageShape from \ContextDev\Batch\Storage
  * @phpstan-import-type WebhookShape from \ContextDev\Batch\BatchSubmitParams\Webhook
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
  */
@@ -91,6 +96,17 @@ interface BatchContract
     /**
      * @api
      *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function clearStorage(
+        RequestOptions|array|null $requestOptions = null
+    ): BatchClearStorageResponse;
+
+    /**
+     * @api
+     *
      * @param string $batchID ID of the batch
      * @param string $cursor Cursor from the previous page's `next_cursor`. Omit for the first page.
      * @param int $limit Maximum number of results to return per page. Pages can hold fewer to stay under about 8 MB, so rely on `next_cursor`.
@@ -108,8 +124,24 @@ interface BatchContract
     /**
      * @api
      *
+     * @param Type|value-of<Type> $type destination service for batch result files
+     * @param string $url S3 bucket and optional prefix. Each gzipped NDJSON file is written under the batch ID, for example `s3://my-bucket/context-dev/batch_9f2c8a/part-0.ndjson.gz`.
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function setStorage(
+        Type|string $type,
+        string $url,
+        RequestOptions|array|null $requestOptions = null,
+    ): BatchSetStorageResponse;
+
+    /**
+     * @api
+     *
      * @param InputShape $input body param: What to scrape: a list of URLs (`scrape`) or a site crawl (`crawl`)
      * @param list<string> $policies Body param: IDs of access policies to apply to every page. A URL must pass all of them. Access policies must be enabled for your organization.
+     * @param Storage|StorageShape $storage Body param: Amazon S3 destination for batch results. Allow the Context.dev delivery role to use `s3:PutObject` on the prefix only when `aws:PrincipalTag/organization_id` equals your Context.dev organization ID. Results remain available from `GET /batch/{batch_id}/results` even if an upload fails.
      * @param list<string> $tags Body param: Tags to store on the batch. Filter `GET /batch/list` by them later.
      * @param Webhook|WebhookShape $webhook Body param: Webhook to notify when the batch finishes. Pass `retry: {}` for automatic retries, or omit `retry` for a single attempt.
      * @param string $idempotencyKey Header param: Unique key for this submission. Retrying with the same key and body returns the original batch instead of a new one.
@@ -120,6 +152,7 @@ interface BatchContract
     public function submit(
         Scrape|array|Crawl $input,
         ?array $policies = null,
+        Storage|array|null $storage = null,
         ?array $tags = null,
         Webhook|array|null $webhook = null,
         ?string $idempotencyKey = null,

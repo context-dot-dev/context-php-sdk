@@ -3,10 +3,12 @@
 namespace Tests\Services;
 
 use ContextDev\Batch\BatchCancelResponse;
+use ContextDev\Batch\BatchClearStorageResponse;
 use ContextDev\Batch\BatchDeleteResponse;
 use ContextDev\Batch\BatchGetResponse;
 use ContextDev\Batch\BatchGetResultsResponse;
 use ContextDev\Batch\BatchListResponse;
+use ContextDev\Batch\BatchSetStorageResponse;
 use ContextDev\Batch\BatchSubmitResponse;
 use ContextDev\Client;
 use ContextDev\Core\Util;
@@ -86,6 +88,19 @@ final class BatchTest extends TestCase
     }
 
     #[Test]
+    public function testClearStorage(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->batch->clearStorage();
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(BatchClearStorageResponse::class, $result);
+    }
+
+    #[Test]
     public function testGetResults(): void
     {
         if (UnsupportedMockTests::$skip) {
@@ -96,6 +111,38 @@ final class BatchTest extends TestCase
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertInstanceOf(BatchGetResultsResponse::class, $result);
+    }
+
+    #[Test]
+    public function testSetStorage(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->batch->setStorage(
+            type: 's3',
+            url: 's3://my-bucket/context-dev/'
+        );
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(BatchSetStorageResponse::class, $result);
+    }
+
+    #[Test]
+    public function testSetStorageWithOptionalParams(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->batch->setStorage(
+            type: 's3',
+            url: 's3://my-bucket/context-dev/'
+        );
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertInstanceOf(BatchSetStorageResponse::class, $result);
     }
 
     #[Test]
@@ -232,6 +279,7 @@ final class BatchTest extends TestCase
                 'mode' => 'scrape',
             ],
             policies: ['pol_3f9c2a7e5b8d4c1f9a6e0b2d7c4f8a1e'],
+            storage: ['type' => 's3', 'url' => 's3://my-bucket/context-dev/'],
             tags: ['docs', 'competitor'],
             webhook: [
                 'url' => 'https://example.com',

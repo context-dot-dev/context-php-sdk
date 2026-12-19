@@ -5,16 +5,20 @@ declare(strict_types=1);
 namespace ContextDev\Services;
 
 use ContextDev\Batch\BatchCancelResponse;
+use ContextDev\Batch\BatchClearStorageResponse;
 use ContextDev\Batch\BatchDeleteResponse;
 use ContextDev\Batch\BatchGetResponse;
 use ContextDev\Batch\BatchGetResultsResponse;
 use ContextDev\Batch\BatchListParams\SearchType;
 use ContextDev\Batch\BatchListParams\Status;
 use ContextDev\Batch\BatchListResponse;
+use ContextDev\Batch\BatchSetStorageParams\Type;
+use ContextDev\Batch\BatchSetStorageResponse;
 use ContextDev\Batch\BatchSubmitParams\Input\Crawl;
 use ContextDev\Batch\BatchSubmitParams\Input\Scrape;
 use ContextDev\Batch\BatchSubmitParams\Webhook;
 use ContextDev\Batch\BatchSubmitResponse;
+use ContextDev\Batch\Storage;
 use ContextDev\Client;
 use ContextDev\Core\Exceptions\APIException;
 use ContextDev\Core\Util;
@@ -26,6 +30,7 @@ use ContextDev\ServiceContracts\BatchContract;
  *
  * @phpstan-import-type TagsShape from \ContextDev\Batch\BatchListParams\Tags
  * @phpstan-import-type InputShape from \ContextDev\Batch\BatchSubmitParams\Input
+ * @phpstan-import-type StorageShape from \ContextDev\Batch\Storage
  * @phpstan-import-type WebhookShape from \ContextDev\Batch\BatchSubmitParams\Webhook
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
  */
@@ -148,6 +153,24 @@ final class BatchService implements BatchContract
     /**
      * @api
      *
+     * Remove the organization default. Batches can still specify their own `storage`. This leaves files in S3 and destinations for already prepared batches unchanged. Requires `batches:write`.
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function clearStorage(
+        RequestOptions|array|null $requestOptions = null
+    ): BatchClearStorageResponse {
+        // @phpstan-ignore-next-line argument.type
+        $response = $this->raw->clearStorage(requestOptions: $requestOptions);
+
+        return $response->parse();
+    }
+
+    /**
+     * @api
+     *
      * Read a finished batch's results as JSON, page by page, in the same shape as `POST /web/scrape`. Results are kept for 180 days.
      *
      * @param string $batchID ID of the batch
@@ -174,12 +197,39 @@ final class BatchService implements BatchContract
     /**
      * @api
      *
+     * Save or replace the S3 destination for batches in your organization. Context.dev writes `.context-dev-write-check` under the prefix before saving. Batches without an explicit `storage` use this default when prepared. Requires `batches:write`.
+     *
+     * @param Type|value-of<Type> $type destination service for batch result files
+     * @param string $url S3 bucket and optional prefix. Each gzipped NDJSON file is written under the batch ID, for example `s3://my-bucket/context-dev/batch_9f2c8a/part-0.ndjson.gz`.
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function setStorage(
+        Type|string $type,
+        string $url,
+        RequestOptions|array|null $requestOptions = null,
+    ): BatchSetStorageResponse {
+        $params = Util::removeNulls(['type' => $type, 'url' => $url]);
+
+        // @phpstan-ignore-next-line argument.type
+        $response = $this->raw->setStorage(params: $params, requestOptions: $requestOptions);
+
+        return $response->parse();
+    }
+
+    /**
+     * @api
+     *
      * Scrape up to 100,000 URLs or crawl a whole site in one request, with every Scrape Anything format. Get a webhook when it's done.
+     *
+     * Pass `storage` to send results to S3 for this batch only. It overrides the organization default set with `PUT /batch/storage`. If S3 refuses the test write, submission returns 400. Omit `storage` to use the default, if configured.
      *
      * Pass `webhook` to get notified, or track progress with `GET /batch/{batch_id}`. URLs and credits are checked after the batch is accepted, so a batch that fails those checks ends as `failed` with a `failure` code.
      *
      * @param InputShape $input body param: What to scrape: a list of URLs (`scrape`) or a site crawl (`crawl`)
      * @param list<string> $policies Body param: IDs of access policies to apply to every page. A URL must pass all of them. Access policies must be enabled for your organization.
+     * @param Storage|StorageShape $storage Body param: Amazon S3 destination for batch results. Allow the Context.dev delivery role to use `s3:PutObject` on the prefix only when `aws:PrincipalTag/organization_id` equals your Context.dev organization ID. Results remain available from `GET /batch/{batch_id}/results` even if an upload fails.
      * @param list<string> $tags Body param: Tags to store on the batch. Filter `GET /batch/list` by them later.
      * @param Webhook|WebhookShape $webhook Body param: Webhook to notify when the batch finishes. Pass `retry: {}` for automatic retries, or omit `retry` for a single attempt.
      * @param string $idempotencyKey Header param: Unique key for this submission. Retrying with the same key and body returns the original batch instead of a new one.
@@ -190,6 +240,7 @@ final class BatchService implements BatchContract
     public function submit(
         Scrape|array|Crawl $input,
         ?array $policies = null,
+        Storage|array|null $storage = null,
         ?array $tags = null,
         Webhook|array|null $webhook = null,
         ?string $idempotencyKey = null,
@@ -199,6 +250,7 @@ final class BatchService implements BatchContract
             [
                 'input' => $input,
                 'policies' => $policies,
+                'storage' => $storage,
                 'tags' => $tags,
                 'webhook' => $webhook,
                 'idempotencyKey' => $idempotencyKey,

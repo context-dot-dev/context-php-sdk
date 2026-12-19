@@ -17,17 +17,21 @@ use ContextDev\Core\Contracts\BaseModel;
 /**
  * Scrape up to 100,000 URLs or crawl a whole site in one request, with every Scrape Anything format. Get a webhook when it's done.
  *
+ * Pass `storage` to send results to S3 for this batch only. It overrides the organization default set with `PUT /batch/storage`. If S3 refuses the test write, submission returns 400. Omit `storage` to use the default, if configured.
+ *
  * Pass `webhook` to get notified, or track progress with `GET /batch/{batch_id}`. URLs and credits are checked after the batch is accepted, so a batch that fails those checks ends as `failed` with a `failure` code.
  *
  * @see ContextDev\Services\BatchService::submit()
  *
  * @phpstan-import-type InputVariants from \ContextDev\Batch\BatchSubmitParams\Input
  * @phpstan-import-type InputShape from \ContextDev\Batch\BatchSubmitParams\Input
+ * @phpstan-import-type StorageShape from \ContextDev\Batch\Storage
  * @phpstan-import-type WebhookShape from \ContextDev\Batch\BatchSubmitParams\Webhook
  *
  * @phpstan-type BatchSubmitParamsShape = array{
  *   input: InputShape,
  *   policies?: list<string>|null,
+ *   storage?: null|Storage|StorageShape,
  *   tags?: list<string>|null,
  *   webhook?: null|Webhook|WebhookShape,
  *   idempotencyKey?: string|null,
@@ -54,6 +58,12 @@ final class BatchSubmitParams implements BaseModel
      */
     #[Optional(list: 'string')]
     public ?array $policies;
+
+    /**
+     * Amazon S3 destination for batch results. Allow the Context.dev delivery role to use `s3:PutObject` on the prefix only when `aws:PrincipalTag/organization_id` equals your Context.dev organization ID. Results remain available from `GET /batch/{batch_id}/results` even if an upload fails.
+     */
+    #[Optional]
+    public ?Storage $storage;
 
     /**
      * Tags to store on the batch. Filter `GET /batch/list` by them later.
@@ -101,12 +111,14 @@ final class BatchSubmitParams implements BaseModel
      *
      * @param InputShape $input
      * @param list<string>|null $policies
+     * @param Storage|StorageShape|null $storage
      * @param list<string>|null $tags
      * @param Webhook|WebhookShape|null $webhook
      */
     public static function with(
         Scrape|array|Crawl $input,
         ?array $policies = null,
+        Storage|array|null $storage = null,
         ?array $tags = null,
         Webhook|array|null $webhook = null,
         ?string $idempotencyKey = null,
@@ -116,6 +128,7 @@ final class BatchSubmitParams implements BaseModel
         $self['input'] = $input;
 
         null !== $policies && $self['policies'] = $policies;
+        null !== $storage && $self['storage'] = $storage;
         null !== $tags && $self['tags'] = $tags;
         null !== $webhook && $self['webhook'] = $webhook;
         null !== $idempotencyKey && $self['idempotencyKey'] = $idempotencyKey;
@@ -145,6 +158,19 @@ final class BatchSubmitParams implements BaseModel
     {
         $self = clone $this;
         $self['policies'] = $policies;
+
+        return $self;
+    }
+
+    /**
+     * Amazon S3 destination for batch results. Allow the Context.dev delivery role to use `s3:PutObject` on the prefix only when `aws:PrincipalTag/organization_id` equals your Context.dev organization ID. Results remain available from `GET /batch/{batch_id}/results` even if an upload fails.
+     *
+     * @param Storage|StorageShape $storage
+     */
+    public function withStorage(Storage|array $storage): self
+    {
+        $self = clone $this;
+        $self['storage'] = $storage;
 
         return $self;
     }

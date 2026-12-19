@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ContextDev\Services;
 
 use ContextDev\Batch\BatchCancelResponse;
+use ContextDev\Batch\BatchClearStorageResponse;
 use ContextDev\Batch\BatchDeleteResponse;
 use ContextDev\Batch\BatchGetResponse;
 use ContextDev\Batch\BatchGetResultsParams;
@@ -13,9 +14,13 @@ use ContextDev\Batch\BatchListParams;
 use ContextDev\Batch\BatchListParams\SearchType;
 use ContextDev\Batch\BatchListParams\Status;
 use ContextDev\Batch\BatchListResponse;
+use ContextDev\Batch\BatchSetStorageParams;
+use ContextDev\Batch\BatchSetStorageParams\Type;
+use ContextDev\Batch\BatchSetStorageResponse;
 use ContextDev\Batch\BatchSubmitParams;
 use ContextDev\Batch\BatchSubmitParams\Webhook;
 use ContextDev\Batch\BatchSubmitResponse;
+use ContextDev\Batch\Storage;
 use ContextDev\Client;
 use ContextDev\Core\Contracts\BaseResponse;
 use ContextDev\Core\Exceptions\APIException;
@@ -28,6 +33,7 @@ use ContextDev\ServiceContracts\BatchRawContract;
  *
  * @phpstan-import-type TagsShape from \ContextDev\Batch\BatchListParams\Tags
  * @phpstan-import-type InputShape from \ContextDev\Batch\BatchSubmitParams\Input
+ * @phpstan-import-type StorageShape from \ContextDev\Batch\Storage
  * @phpstan-import-type WebhookShape from \ContextDev\Batch\BatchSubmitParams\Webhook
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
  */
@@ -158,6 +164,29 @@ final class BatchRawService implements BatchRawContract
     /**
      * @api
      *
+     * Remove the organization default. Batches can still specify their own `storage`. This leaves files in S3 and destinations for already prepared batches unchanged. Requires `batches:write`.
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<BatchClearStorageResponse>
+     *
+     * @throws APIException
+     */
+    public function clearStorage(
+        RequestOptions|array|null $requestOptions = null
+    ): BaseResponse {
+        // @phpstan-ignore-next-line return.type
+        return $this->client->request(
+            method: 'delete',
+            path: 'batch/storage',
+            options: $requestOptions,
+            convert: BatchClearStorageResponse::class,
+        );
+    }
+
+    /**
+     * @api
+     *
      * Read a finished batch's results as JSON, page by page, in the same shape as `POST /web/scrape`. Results are kept for 180 days.
      *
      * @param string $batchID ID of the batch
@@ -191,13 +220,49 @@ final class BatchRawService implements BatchRawContract
     /**
      * @api
      *
+     * Save or replace the S3 destination for batches in your organization. Context.dev writes `.context-dev-write-check` under the prefix before saving. Batches without an explicit `storage` use this default when prepared. Requires `batches:write`.
+     *
+     * @param array{
+     *   type: Type|value-of<Type>, url: string
+     * }|BatchSetStorageParams $params
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<BatchSetStorageResponse>
+     *
+     * @throws APIException
+     */
+    public function setStorage(
+        array|BatchSetStorageParams $params,
+        RequestOptions|array|null $requestOptions = null,
+    ): BaseResponse {
+        [$parsed, $options] = BatchSetStorageParams::parseRequest(
+            $params,
+            $requestOptions,
+        );
+
+        // @phpstan-ignore-next-line return.type
+        return $this->client->request(
+            method: 'put',
+            path: 'batch/storage',
+            body: (object) $parsed,
+            options: $options,
+            convert: BatchSetStorageResponse::class,
+        );
+    }
+
+    /**
+     * @api
+     *
      * Scrape up to 100,000 URLs or crawl a whole site in one request, with every Scrape Anything format. Get a webhook when it's done.
+     *
+     * Pass `storage` to send results to S3 for this batch only. It overrides the organization default set with `PUT /batch/storage`. If S3 refuses the test write, submission returns 400. Omit `storage` to use the default, if configured.
      *
      * Pass `webhook` to get notified, or track progress with `GET /batch/{batch_id}`. URLs and credits are checked after the batch is accepted, so a batch that fails those checks ends as `failed` with a `failure` code.
      *
      * @param array{
      *   input: InputShape,
      *   policies?: list<string>,
+     *   storage?: Storage|StorageShape,
      *   tags?: list<string>,
      *   webhook?: Webhook|WebhookShape,
      *   idempotencyKey?: string,
