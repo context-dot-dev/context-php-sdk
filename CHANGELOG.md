@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.65.2](https://github.com/context-dot-dev/context-php-sdk/compare/v2.65.1...v2.65.2) (2026-12-19)
+
+
+### Documentation
+
+* adopt the TypeScript README format and license the SDK under MIT ([3c963b3](https://github.com/context-dot-dev/context-php-sdk/commit/3c963b3a4fe26eda1e8a206690a9134a81fd3b69))
+* direct security reports to security@context.dev ([1342c4a](https://github.com/context-dot-dev/context-php-sdk/commit/1342c4acc5bd5fdb58d0f2f38a3ff65fda98e7a1))
+* show PHP value objects, PSR-7 responses and exceptions ([2a1c56a](https://github.com/context-dot-dev/context-php-sdk/commit/2a1c56a5322153d39cacfb1b977bca3bc537f16a))
+
 ## [2.65.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.65.0...v2.65.1) (2026-12-19)
 
 
