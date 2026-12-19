@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.65.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.64.1...v2.65.0) (2026-12-19)
+
+
+### Features
+
+* **api:** enable burst concurrency at signup and charge 2× for burst requests ([#4243](https://github.com/context-dot-dev/context-php-sdk/issues/4243)) ([8bdecd1](https://github.com/context-dot-dev/context-php-sdk/commit/8bdecd19d265750c755143a6e33ef9341a644d1b))
+* **scrape:** support amazon.ca, amazon.co.uk, and amazon.de on amazon-bestsellers ([#4170](https://github.com/context-dot-dev/context-php-sdk/issues/4170)) ([96e3d60](https://github.com/context-dot-dev/context-php-sdk/commit/96e3d60e40a01fe244232e0b160dd309be875af1))
+* **scrape:** support amazon.ca, amazon.co.uk, and amazon.de on amazon-pricing ([#4167](https://github.com/context-dot-dev/context-php-sdk/issues/4167)) ([96e3d60](https://github.com/context-dot-dev/context-php-sdk/commit/96e3d60e40a01fe244232e0b160dd309be875af1))
+* **scrape:** support amazon.ca, amazon.co.uk, and amazon.de on amazon-product ([#4161](https://github.com/context-dot-dev/context-php-sdk/issues/4161)) ([96e3d60](https://github.com/context-dot-dev/context-php-sdk/commit/96e3d60e40a01fe244232e0b160dd309be875af1))
+* **scrape:** support amazon.ca, amazon.co.uk, and amazon.de on amazon-reviews ([#4171](https://github.com/context-dot-dev/context-php-sdk/issues/4171)) ([96e3d60](https://github.com/context-dot-dev/context-php-sdk/commit/96e3d60e40a01fe244232e0b160dd309be875af1))
+* **scrape:** support amazon.ca, amazon.co.uk, and amazon.de on amazon-search ([#4160](https://github.com/context-dot-dev/context-php-sdk/issues/4160)) ([96e3d60](https://github.com/context-dot-dev/context-php-sdk/commit/96e3d60e40a01fe244232e0b160dd309be875af1))
+* **scrape:** support amazon.ca, amazon.co.uk, and amazon.de on amazon-seller ([#4172](https://github.com/context-dot-dev/context-php-sdk/issues/4172)) ([96e3d60](https://github.com/context-dot-dev/context-php-sdk/commit/96e3d60e40a01fe244232e0b160dd309be875af1))
+
+
+### Bug Fixes
+
+* **reddit:** build reddit-user profiles without the about endpoint Reddit now refuses ([#4155](https://github.com/context-dot-dev/context-php-sdk/issues/4155)) ([96e3d60](https://github.com/context-dot-dev/context-php-sdk/commit/96e3d60e40a01fe244232e0b160dd309be875af1))
+* **scrape:** read google play apps missing from the requested storefront from another one ([#4156](https://github.com/context-dot-dev/context-php-sdk/issues/4156)) ([96e3d60](https://github.com/context-dot-dev/context-php-sdk/commit/96e3d60e40a01fe244232e0b160dd309be875af1))
+* **scrape:** return amazon search html, report ads from paid results, and rotate checkpointed sessions ([#4148](https://github.com/context-dot-dev/context-php-sdk/issues/4148)) ([96e3d60](https://github.com/context-dot-dev/context-php-sdk/commit/96e3d60e40a01fe244232e0b160dd309be875af1))
+
 ## [2.64.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.64.0...v2.64.1) (2026-12-18)
 
 
