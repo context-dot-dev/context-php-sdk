@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.66.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.65.2...v2.66.0) (2026-12-19)
+
+
+### Features
+
+* **batch:** support S3 delivery and organization defaults ([3f86453](https://github.com/context-dot-dev/context-php-sdk/commit/3f8645307badbe9cfaa68fc2450023a2fd38af23))
+
 ## [2.65.2](https://github.com/context-dot-dev/context-php-sdk/compare/v2.65.1...v2.65.2) (2026-12-19)
 
 
