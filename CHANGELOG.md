@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.65.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.65.0...v2.65.1) (2026-12-19)
+
+
+### Documentation
+
+* update the Context.dev PHP SDK README banner ([cd879ea](https://github.com/context-dot-dev/context-php-sdk/commit/cd879ea900c8e03577c14919b571470ce55c0ec0))
+
 ## [2.65.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.64.1...v2.65.0) (2026-12-19)
 
 
