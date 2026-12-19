@@ -16,7 +16,9 @@ composer require "context-dev/context-dev-php:^2.65" guzzlehttp/guzzle
 
 You can try Scrape and Search without an API key. These requests are free and rate limited. For the other examples, [get an API key](https://www.context.dev/dashboard/api-keys) and set `CONTEXT_DEV_API_KEY` on your server. The SDK reads it automatically.
 
-Save any example as `example.php` next to the `vendor` directory and run `php example.php`. Guzzle provides the HTTP client and message factories.
+Save any example as `example.php` next to the `vendor` directory and run `php example.php`. Guzzle provides the HTTP client and message factories. If your project already provides a PSR-18 client and PSR-17 factories, you can omit `guzzlehttp/guzzle` from the install command.
+
+Use named arguments for optional parameters. Nested options accept associative arrays or typed SDK objects.
 
 ### Scrape
 
@@ -42,6 +44,50 @@ echo $page->markdown->data, PHP_EOL;
 ```
 
 `$page->url` is the final URL after redirects. Each requested format has its own `success` flag. If `$page->isPartial` is true, check each format’s `errorCode` and `message` before using its data.
+
+<details>
+<summary>Typed value objects, HTTP headers, and exceptions</summary>
+
+Use `Formats::with(markdown: true)` for a typed value object. Builder methods such as `$formats->withHTML(true)` return a new object. The `raw` service accepts a parameter array and gives you a PSR-7 response. Call `parse()` for the typed result.
+
+```php
+<?php
+
+require __DIR__ . '/vendor/autoload.php';
+
+use ContextDev\Client;
+use ContextDev\Core\Exceptions\APIConnectionException;
+use ContextDev\Core\Exceptions\APIStatusException;
+use ContextDev\Web\WebScrapeParams\Formats;
+
+$client = new Client();
+
+try {
+    $response = $client->web->raw->scrape(
+        params: [
+            'url' => 'https://example.com',
+            'formats' => Formats::with(markdown: true),
+        ],
+        requestOptions: ['timeout' => 30, 'maxRetries' => 0],
+    );
+    $page = $response->parse();
+    if (!$page->markdown->success) {
+        throw new RuntimeException($page->markdown->message ?? 'Markdown unavailable');
+    }
+    echo $response->getHeaderLine('X-Request-Id'), PHP_EOL;
+    echo $page->markdown->data, PHP_EOL;
+} catch (APIStatusException $error) {
+    error_log("HTTP {$error->status}");
+    throw $error;
+} catch (APIConnectionException $error) {
+    error_log('Could not reach Context.dev');
+    throw $error;
+}
+```
+
+Timeouts use seconds. The defaults are 120 seconds and two retries for transient failures. Pass `requestOptions` to `new Client()` for all calls or to the method for one request. Catch `ContextDev\Core\Exceptions\RateLimitException` before `APIStatusException` to handle HTTP 429 separately.
+
+</details>
 
 ### Search
 
