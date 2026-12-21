@@ -55,7 +55,7 @@ final class ModelOf implements Converter
         ++$state->yes;
 
         $val = [...$value];
-        $acc = [];
+        $instance = $this->class->newInstanceWithoutConstructor();
 
         foreach ($this->properties as $name => $info) {
             $srcName = $state->translateNames ? $info->apiName : $name;
@@ -80,19 +80,23 @@ final class ModelOf implements Converter
                 } elseif ($info->optional) {
                     ++$state->maybe;
                 }
-                $acc[$name] = null;
+                $coerced = null;
             } else {
                 $coerced = Conversion::coerce($info->type, value: $item, state: $state);
-                $acc[$name] = $coerced;
+            }
+
+            if (method_exists($instance, 'setCoercedValue')) {
+                $instance->setCoercedValue($name, $coerced);
+            } else {
+                $instance->offsetSet($name, $coerced);
             }
         }
 
         foreach ($val as $name => $item) {
-            $acc[$name] = $item;
+            $instance->offsetSet($name, $item);
         }
 
-        // @phpstan-ignore-next-line return.type
-        return $this->from($acc);
+        return $instance;
     }
 
     public function dump(mixed $value, DumpState $state): mixed

@@ -201,7 +201,14 @@ trait SdkModel
             : 'mixed';
 
         $coerced = Conversion::coerce($type, value: $value, state: new CoerceState(translateNames: false));
+        $this->setCoercedValue($offset, $coerced);
+    }
 
+    /**
+     * @internal
+     */
+    public function setCoercedValue(string $offset, mixed $coerced): void
+    {
         // @phpstan-ignore-next-line function.alreadyNarrowedType
         if (property_exists($this, property: $offset)) {
             try {
