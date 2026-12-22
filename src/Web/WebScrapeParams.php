@@ -47,6 +47,7 @@ use ContextDev\Web\WebScrapeParams\Zdr;
  *
  * @phpstan-type WebScrapeParamsShape = array{
  *   url: string,
+ *   allowPartialFormats?: bool|null,
  *   changesParams?: null|ChangesParams|ChangesParamsShape,
  *   formats?: null|Formats|FormatsShape,
  *   highlightsParams?: null|HighlightsParams|HighlightsParamsShape,
@@ -76,6 +77,12 @@ final class WebScrapeParams implements BaseModel
      */
     #[Required]
     public string $url;
+
+    /**
+     * When keyless, return requested Markdown, HTML or custom parse results and report a per-output error for screenshots, images, bytes, JSON, highlights or product data. Requires at least one supported output. Other restrictions and authenticated requests are unchanged.
+     */
+    #[Optional]
+    public ?bool $allowPartialFormats;
 
     /**
      * Options for the `changes` output. Use with `formats.changes: true`.
@@ -223,6 +230,7 @@ final class WebScrapeParams implements BaseModel
      */
     public static function with(
         string $url,
+        ?bool $allowPartialFormats = null,
         ChangesParams|array|null $changesParams = null,
         Formats|array|null $formats = null,
         HighlightsParams|array|null $highlightsParams = null,
@@ -244,6 +252,7 @@ final class WebScrapeParams implements BaseModel
 
         $self['url'] = $url;
 
+        null !== $allowPartialFormats && $self['allowPartialFormats'] = $allowPartialFormats;
         null !== $changesParams && $self['changesParams'] = $changesParams;
         null !== $formats && $self['formats'] = $formats;
         null !== $highlightsParams && $self['highlightsParams'] = $highlightsParams;
@@ -271,6 +280,17 @@ final class WebScrapeParams implements BaseModel
     {
         $self = clone $this;
         $self['url'] = $url;
+
+        return $self;
+    }
+
+    /**
+     * When keyless, return requested Markdown, HTML or custom parse results and report a per-output error for screenshots, images, bytes, JSON, highlights or product data. Requires at least one supported output. Other restrictions and authenticated requests are unchanged.
+     */
+    public function withAllowPartialFormats(bool $allowPartialFormats): self
+    {
+        $self = clone $this;
+        $self['allowPartialFormats'] = $allowPartialFormats;
 
         return $self;
     }

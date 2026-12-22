@@ -300,6 +300,7 @@ final class WebService implements WebContract
      * Basic HTML and Markdown scrapes work without an API key, with rate limits.
      *
      * @param string $url public HTTP or HTTPS URL to scrape
+     * @param bool $allowPartialFormats When keyless, return requested Markdown, HTML or custom parse results and report a per-output error for screenshots, images, bytes, JSON, highlights or product data. Requires at least one supported output. Other restrictions and authenticated requests are unchanged.
      * @param ChangesParams|ChangesParamsShape $changesParams Options for the `changes` output. Use with `formats.changes: true`.
      * @param Formats|FormatsShape $formats Outputs to return. Turn on as many as you need in one request. Defaults to Markdown (`{ "markdown": true }`).
      * @param HighlightsParams|HighlightsParamsShape $highlightsParams Query for the `highlights` output. Required with `formats.highlights: true`.
@@ -322,6 +323,7 @@ final class WebService implements WebContract
      */
     public function scrape(
         string $url,
+        bool $allowPartialFormats = false,
         ChangesParams|array|null $changesParams = null,
         Formats|array $formats = ['markdown' => true],
         HighlightsParams|array|null $highlightsParams = null,
@@ -343,6 +345,7 @@ final class WebService implements WebContract
         $params = Util::removeNulls(
             [
                 'url' => $url,
+                'allowPartialFormats' => $allowPartialFormats,
                 'changesParams' => $changesParams,
                 'formats' => $formats,
                 'highlightsParams' => $highlightsParams,

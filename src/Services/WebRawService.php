@@ -270,6 +270,7 @@ final class WebRawService implements WebRawContract
      *
      * @param array{
      *   url: string,
+     *   allowPartialFormats?: bool,
      *   changesParams?: ChangesParams|ChangesParamsShape,
      *   formats?: Formats|FormatsShape,
      *   highlightsParams?: HighlightsParams|HighlightsParamsShape,
