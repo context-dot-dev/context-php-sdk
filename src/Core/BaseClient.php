@@ -184,6 +184,10 @@ abstract class BaseClient
             return false;
         }
 
+        if ('false' === strtolower(trim($rsp?->getHeaderLine('X-Should-Retry') ?? ''))) {
+            return false;
+        }
+
         $code = $rsp?->getStatusCode();
         if (408 == $code || 409 == $code || 429 == $code || $code >= 500) {
             return true;
@@ -200,17 +204,15 @@ abstract class BaseClient
         int $retryCount,
         ?ResponseInterface $rsp
     ): float {
-        if (!empty($header = $rsp?->getHeaderLine('retry-after'))) {
+        $header = trim($rsp?->getHeaderLine('Retry-After') ?? '');
+        if ('' !== $header) {
             if (is_numeric($header)) {
-                return floatval($header);
+                return max(0.0, (float) $header);
             }
 
-            try {
-                $date = new \DateTimeImmutable($header);
-                $span = time() - $date->getTimestamp();
-
-                return max(0.0, $span);
-            } catch (\DateMalformedStringException) {
+            $reset = strtotime($header);
+            if (false !== $reset) {
+                return max(0.0, $reset - time());
             }
         }
 
@@ -250,7 +252,7 @@ abstract class BaseClient
             if ($transporter instanceof StreamingHttpClient) {
                 $rsp = $transporter->sendRequest($req, timeout: $opts->timeout);
             } elseif (is_a($transporter, '\GuzzleHttp\Client')) {
-                $rsp = $transporter->send($req, ['timeout' => $opts->timeout]);
+                $rsp = $transporter->send($req, ['timeout' => $opts->timeout, 'http_errors' => false]);
             } else {
                 $rsp = $transporter->sendRequest($req);
             }
@@ -273,15 +275,18 @@ abstract class BaseClient
         }
 
         if ($code >= 400 || is_null($rsp)) {
-            if (!$this->shouldRetry($opts, retryCount: $retryCount, rsp: $rsp)) {
+            $seconds = $this->shouldRetry($opts, retryCount: $retryCount, rsp: $rsp)
+                ? $this->retryDelay($opts, retryCount: $retryCount, rsp: $rsp)
+                : null;
+
+            if (null === $seconds || $seconds > $opts->maxRetryDelay) {
                 $exn = is_null($rsp) ? new APIConnectionException($req, previous: $err) : APIStatusException::from(request: $req, response: $rsp);
 
                 throw $exn;
             }
 
-            $seconds = $this->retryDelay($opts, retryCount: $retryCount, rsp: $rsp);
             $floor = floor($seconds);
-            time_nanosleep((int) $floor, nanoseconds: (int) ($seconds - $floor) * 10 ** 9);
+            time_nanosleep((int) $floor, nanoseconds: (int) (($seconds - $floor) * 10 ** 9));
 
             return $this->sendRequest($opts, req: $req, data: $data, retryCount: ++$retryCount, redirectCount: $redirectCount);
         }

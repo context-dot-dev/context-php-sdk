@@ -16,18 +16,19 @@ trait SdkParams
     /**
      * @param array<string, mixed>|RequestOptions|null $options
      *
-     * @return array{array<string, mixed>, RequestOptions}
+     * @return array{array<string, mixed>, array<string, mixed>}
      */
     public static function parseRequest(mixed $params, array|RequestOptions|null $options): array
     {
         $converter = self::converter();
         $state = new DumpState;
         $dumped = (array) Conversion::dump($converter, value: $params, state: $state);
-        // @phpstan-ignore-next-line argument.type
-        $opts = RequestOptions::parse($options);
+
+        // Only BaseClient has the client defaults to merge with request overrides.
+        $opts = $options instanceof RequestOptions ? $options->toProperties() : ($options ?? []);
 
         if (!$state->canRetry) {
-            $opts->maxRetries = 0;
+            $opts['maxRetries'] = 0;
         }
 
         // @phpstan-ignore-next-line return.type
