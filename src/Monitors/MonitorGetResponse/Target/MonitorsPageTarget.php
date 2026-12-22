@@ -46,7 +46,7 @@ final class MonitorsPageTarget implements BaseModel
     public string $url;
 
     /**
-     * Browser actions to run, in order, before each check. Requires a paid plan. Changing it resets the baseline.
+     * Browser actions to run, in order, before each check. Requires pay as you go or a subscription. Changing it resets the baseline.
      *
      * @var list<ActionVariants>|null $actions
      */
@@ -155,7 +155,7 @@ final class MonitorsPageTarget implements BaseModel
     }
 
     /**
-     * Browser actions to run, in order, before each check. Requires a paid plan. Changing it resets the baseline.
+     * Browser actions to run, in order, before each check. Requires pay as you go or a subscription. Changing it resets the baseline.
      *
      * @param list<ActionShape>|null $actions
      */

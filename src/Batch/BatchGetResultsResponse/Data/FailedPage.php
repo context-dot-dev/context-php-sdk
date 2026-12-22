@@ -25,6 +25,7 @@ use ContextDev\Core\Contracts\BaseModel;
  *   meta?: array<string,mixed>|null,
  *   ocrPages?: int|null,
  *   result?: null|Result|ResultShape,
+ *   scrapedAt?: \DateTimeInterface|null,
  * }
  */
 final class FailedPage implements BaseModel
@@ -91,6 +92,12 @@ final class FailedPage implements BaseModel
     public ?Result $result;
 
     /**
+     * When the page was fetched, in UTC. For a cache hit, when the cached copy was fetched; otherwise, when this batch finished fetching the page, including attempts that failed. Omitted when the batch never attempted the page, such as when it ran out of time or browser capacity first.
+     */
+    #[Optional('scraped_at')]
+    public ?\DateTimeInterface $scrapedAt;
+
+    /**
      * `new FailedPage()` is missing required properties by the API.
      *
      * To enforce required parameters use
@@ -126,6 +133,7 @@ final class FailedPage implements BaseModel
         ?array $meta = null,
         ?int $ocrPages = null,
         Result|array|null $result = null,
+        ?\DateTimeInterface $scrapedAt = null,
     ): self {
         $self = new self;
 
@@ -138,6 +146,7 @@ final class FailedPage implements BaseModel
         null !== $meta && $self['meta'] = $meta;
         null !== $ocrPages && $self['ocrPages'] = $ocrPages;
         null !== $result && $self['result'] = $result;
+        null !== $scrapedAt && $self['scrapedAt'] = $scrapedAt;
 
         return $self;
     }
@@ -243,6 +252,17 @@ final class FailedPage implements BaseModel
     {
         $self = clone $this;
         $self['result'] = $result;
+
+        return $self;
+    }
+
+    /**
+     * When the page was fetched, in UTC. For a cache hit, when the cached copy was fetched; otherwise, when this batch finished fetching the page, including attempts that failed. Omitted when the batch never attempted the page, such as when it ran out of time or browser capacity first.
+     */
+    public function withScrapedAt(\DateTimeInterface $scrapedAt): self
+    {
+        $self = clone $this;
+        $self['scrapedAt'] = $scrapedAt;
 
         return $self;
     }

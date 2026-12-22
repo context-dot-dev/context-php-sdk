@@ -11,7 +11,7 @@ use ContextDev\Web\WebScrapeParams\SharedParams\Profile\Existing;
 use ContextDev\Web\WebScrapeParams\SharedParams\Profile\New_;
 
 /**
- * Scrape as a signed-in user. Create a profile with `type: "new"` and your credentials, then reuse it with `type: "existing"`. Requires a paid plan and an HTTPS URL. Can't be combined with ZDR, custom headers, `formats.bytes`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+ * Scrape as a signed-in user. Create a profile with `type: "new"` and your credentials, then reuse it with `type: "existing"`. Requires an HTTPS URL and either pay as you go or a subscription. Can't be combined with ZDR, custom headers, `formats.bytes`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
  *
  * @phpstan-import-type ExistingShape from \ContextDev\Web\WebScrapeParams\SharedParams\Profile\Existing
  * @phpstan-import-type NewShape from \ContextDev\Web\WebScrapeParams\SharedParams\Profile\New_
