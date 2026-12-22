@@ -107,6 +107,26 @@ final class RetryTest extends TestCase
         $client->request('GET', '/');
     }
 
+    /**
+     * @param array{maxRetries?:int,timeout?:float}|null $overrides
+     */
+    #[TestWith([1, null, 2])]
+    #[TestWith([0, ['timeout' => 1.0], 1])]
+    #[TestWith([0, ['maxRetries' => 1], 2])]
+    public function testScrapeHonorsTheClientRetryBudgetUnlessOverridden(int $retries, ?array $overrides, int $requests): void
+    {
+        $mock = new MockClient;
+        $mock->setDefaultResponse(new Response(429, ['Retry-After' => '0'], '{}'));
+        $client = new Client(apiKey: '', baseUrl: 'http://localhost', requestOptions: ['transporter' => $mock, 'maxRetries' => $retries]);
+
+        try {
+            $client->web->scrape(url: 'https://example.com', requestOptions: $overrides);
+            self::fail('Expected a rate limit after the allowed retries');
+        } catch (RateLimitException $e) {
+            self::assertCount($requests, $mock->getRequests());
+        }
+    }
+
     public function testTemporaryLimitStillRetries(): void
     {
         $mock = new MockClient;
