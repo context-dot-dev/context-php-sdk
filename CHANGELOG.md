@@ -1,5 +1,34 @@
 # Changelog
 
+## [2.67.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.66.1...v2.67.0) (2026-12-22)
+
+
+### Features
+
+* **api:** allow browser actions, login profiles and prefetch on PAYG ([#4349](https://github.com/context-dot-dev/context-php-sdk/issues/4349)) ([e6a402c](https://github.com/context-dot-dev/context-php-sdk/commit/e6a402c8c411bc7eb05cdd676c17746d148d9ce5))
+* **batch:** add scraped_at to every batch result row ([#4388](https://github.com/context-dot-dev/context-php-sdk/issues/4388)) ([e6a402c](https://github.com/context-dot-dev/context-php-sdk/commit/e6a402c8c411bc7eb05cdd676c17746d148d9ce5))
+* **scrape:** return supported keyless formats on opt-in mixed requests ([a6c11fe](https://github.com/context-dot-dev/context-php-sdk/commit/a6c11fe14f73eca834fd7a89322541e7adca1c00))
+
+
+### Bug Fixes
+
+* **api:** keep keyless guidance additive for existing error clients ([a6c11fe](https://github.com/context-dot-dev/context-php-sdk/commit/a6c11fe14f73eca834fd7a89322541e7adca1c00))
+* **client:** honor non-retryable responses and preserve rate limit errors ([419763c](https://github.com/context-dot-dev/context-php-sdk/commit/419763c2553b3ef6dcfcedebbbb490a85e62331b))
+* **client:** honor retry instructions and preserve rate limit errors ([333a4d0](https://github.com/context-dot-dev/context-php-sdk/commit/333a4d0adebb7c1183930da97c37c2c9296ac925))
+* **client:** preserve retry limits across generated service calls ([e6490c9](https://github.com/context-dot-dev/context-php-sdk/commit/e6490c90884bc474846cc9ee27276a00e5b4188f))
+* **keyless:** distinguish daily exhaustion from temporary 429s across the API and edge ([a6c11fe](https://github.com/context-dot-dev/context-php-sdk/commit/a6c11fe14f73eca834fd7a89322541e7adca1c00))
+
+
+### Chores
+
+* **crawler:** reconcile worker writes with shared Parquet rules ([e6a402c](https://github.com/context-dot-dev/context-php-sdk/commit/e6a402c8c411bc7eb05cdd676c17746d148d9ce5))
+* **php:** sync production retry handling into SDK staging ([189143c](https://github.com/context-dot-dev/context-php-sdk/commit/189143c46a920c9126cb08f2cf12a6be58c8e2bb))
+
+
+### Refactors
+
+* preserve gateway errors and respect the retry delay budget ([90d5a39](https://github.com/context-dot-dev/context-php-sdk/commit/90d5a3977984b0b30c06ade1f2a8e6dc5a0d09f2))
+
 ## [2.66.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.66.0...v2.66.1) (2026-12-19)
 
 
