@@ -275,13 +275,16 @@ abstract class BaseClient
         }
 
         if ($code >= 400 || is_null($rsp)) {
-            if (!$this->shouldRetry($opts, retryCount: $retryCount, rsp: $rsp)) {
+            $seconds = $this->shouldRetry($opts, retryCount: $retryCount, rsp: $rsp)
+                ? $this->retryDelay($opts, retryCount: $retryCount, rsp: $rsp)
+                : null;
+
+            if (null === $seconds || $seconds > $opts->maxRetryDelay) {
                 $exn = is_null($rsp) ? new APIConnectionException($req, previous: $err) : APIStatusException::from(request: $req, response: $rsp);
 
                 throw $exn;
             }
 
-            $seconds = $this->retryDelay($opts, retryCount: $retryCount, rsp: $rsp);
             $floor = floor($seconds);
             time_nanosleep((int) $floor, nanoseconds: (int) (($seconds - $floor) * 10 ** 9));
 

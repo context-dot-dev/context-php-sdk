@@ -68,6 +68,34 @@ final class RetryTest extends TestCase
         self::assertEqualsWithDelta(60.0, $client->delay(gmdate($httpDate, time() + 60)), 1.0);
     }
 
+    #[TestWith([''])]
+    #[TestWith(['<html>Rate limited</html>'])]
+    public function testGatewayLimitKeepsItsStatusAndHeaders(string $body): void
+    {
+        $mock = new MockHandler([new Response(429, ['X-Should-Retry' => 'false', 'Retry-After' => '500'], $body)]);
+        $guzzle = new GuzzleClient(['handler' => HandlerStack::create($mock)]);
+        $client = new Client(apiKey: '', baseUrl: 'http://localhost', requestOptions: ['transporter' => $guzzle]);
+
+        try {
+            $client->request('GET', '/');
+            self::fail('Expected a rate limit even without a JSON body');
+        } catch (RateLimitException $e) {
+            self::assertSame(429, $e->status);
+            self::assertSame('500', $e->response?->getHeaderLine('Retry-After'));
+        }
+    }
+
+    public function testDelayAboveTheBudgetReturnsTheOriginalLimit(): void
+    {
+        $mock = new MockClient;
+        $mock->addResponse(new Response(429, ['Retry-After' => '1'], '{}'));
+        $mock->addResponse(new Response(200));
+        $client = new Client(apiKey: '', baseUrl: 'http://localhost', requestOptions: ['transporter' => $mock, 'maxRetryDelay' => 0.5]);
+
+        $this->expectException(RateLimitException::class);
+        $client->request('GET', '/');
+    }
+
     public function testDisabledRetriesStillTakePrecedence(): void
     {
         $mock = new MockClient;
