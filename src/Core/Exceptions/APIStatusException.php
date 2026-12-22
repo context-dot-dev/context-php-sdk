@@ -22,7 +22,11 @@ class APIStatusException extends APIException
         $this->response = $response;
         $this->status = $response->getStatusCode();
 
-        $summary = Util::prettyEncodeJson(['status' => $this->status, 'body' => Util::decodeJson($response->getBody())]);
+        try {
+            $summary = Util::prettyEncodeJson(['status' => $this->status, 'body' => Util::decodeJson($response->getBody())]);
+        } catch (\JsonException) {
+            $summary = Util::prettyEncodeJson(['status' => $this->status]);
+        }
 
         if ('' != $message) {
             $summary .= $message.PHP_EOL.$summary;
