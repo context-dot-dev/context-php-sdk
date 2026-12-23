@@ -6,14 +6,34 @@ use ContextDev\Core\Attributes\Optional;
 use ContextDev\Core\Attributes\Required;
 use ContextDev\Core\Concerns\SdkModel;
 use ContextDev\Core\Contracts\BaseModel;
+use ContextDev\Core\Conversion;
+use ContextDev\Core\Conversion\CoerceState;
+use ContextDev\Core\Conversion\Contracts\Converter;
+use ContextDev\Core\Conversion\DumpState;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+
+class PrefixConverter implements Converter
+{
+    public function coerce(mixed $value, CoerceState $state): mixed
+    {
+        return is_string($value) ? 'prefix-'.$value : $value;
+    }
+
+    public function dump(mixed $value, DumpState $state): mixed
+    {
+        return $value;
+    }
+}
 
 class Dog implements BaseModel
 {
     /** @use SdkModel<array<string, mixed>> */
     use SdkModel;
+
+    #[Optional(type: new PrefixConverter)]
+    public ?string $tag;
 
     #[Required]
     public string $name;
@@ -55,6 +75,30 @@ class Dog implements BaseModel
 #[CoversNothing]
 class ModelTest extends TestCase
 {
+    #[Test]
+    public function testCoercesEachFieldOnce(): void
+    {
+        $dog = Conversion::coerce(Dog::class, ['tag' => 'one', 'age_years' => '12']);
+        $this->assertInstanceOf(Dog::class, $dog);
+        $this->assertSame('prefix-one', $dog->tag);
+        $this->assertSame(12, $dog->ageYears);
+
+        $dog['tag'] = 'two';
+        $this->assertSame('prefix-two', $dog->tag);
+        $this->assertSame('prefix-three', Dog::fromArray(['tag' => 'three'])->tag);
+    }
+
+    #[Test]
+    public function testPreservesUnknownAndIncompatibleFields(): void
+    {
+        $dog = Conversion::coerce(Dog::class, ['age_years' => 'unknown', 'owner' => null, 'extra' => true]);
+        $this->assertInstanceOf(Dog::class, $dog);
+        $this->assertSame('unknown', $dog['ageYears']);
+        $this->assertTrue($dog['extra']);
+        $this->assertTrue($dog->offsetExists('owner'));
+        $this->assertFalse($dog->offsetExists('friends'));
+    }
+
     #[Test]
     public function testBasicGetAndSet(): void
     {
