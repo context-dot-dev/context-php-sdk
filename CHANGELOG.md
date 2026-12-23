@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.68.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.67.0...v2.68.0) (2026-12-23)
+
+
+### Features
+
+* **swarm:** distribute search results and reuse equivalent scrapes across agents ([#4245](https://github.com/context-dot-dev/context-php-sdk/issues/4245)) ([9df6b5b](https://github.com/context-dot-dev/context-php-sdk/commit/9df6b5b5a3c5acf6b3ff94282b497952552074aa))
+
 ## [2.67.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.66.1...v2.67.0) (2026-12-22)
 
 
