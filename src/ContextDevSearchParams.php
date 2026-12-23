@@ -10,6 +10,7 @@ use ContextDev\ContextDevSearchParams\Index\SearchNewsIndex;
 use ContextDev\ContextDevSearchParams\Index\SearchPeopleIndex;
 use ContextDev\ContextDevSearchParams\Index\SearchScholarIndex;
 use ContextDev\ContextDevSearchParams\Index\SearchWebIndex;
+use ContextDev\ContextDevSearchParams\Swarm;
 use ContextDev\ContextDevSearchParams\TimeoutOpts;
 use ContextDev\ContextDevSearchParams\Zdr;
 use ContextDev\Core\Attributes\Optional;
@@ -27,6 +28,7 @@ use ContextDev\Core\Contracts\BaseModel;
  *
  * @phpstan-import-type IndexVariants from \ContextDev\ContextDevSearchParams\Index
  * @phpstan-import-type IndexShape from \ContextDev\ContextDevSearchParams\Index
+ * @phpstan-import-type SwarmShape from \ContextDev\ContextDevSearchParams\Swarm
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\ContextDevSearchParams\TimeoutOpts
  *
  * @phpstan-type ContextDevSearchParamsShape = array{
@@ -35,6 +37,7 @@ use ContextDev\Core\Contracts\BaseModel;
  *   index?: IndexShape|null,
  *   limit?: int|null,
  *   policies?: list<string>|null,
+ *   swarm?: null|Swarm|SwarmShape,
  *   tags?: list<string>|null,
  *   timeoutOpts?: null|TimeoutOpts|TimeoutOptsShape,
  *   zdr?: null|Zdr|value-of<Zdr>,
@@ -79,6 +82,12 @@ final class ContextDevSearchParams implements BaseModel
      */
     #[Optional(list: 'string')]
     public ?array $policies;
+
+    /**
+     * Return only results not yet claimed by this swarm in the last 24 hours. Requires authentication and is unavailable with zero data retention.
+     */
+    #[Optional]
+    public ?Swarm $swarm;
 
     /**
      * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
@@ -128,6 +137,7 @@ final class ContextDevSearchParams implements BaseModel
      *
      * @param IndexShape|null $index
      * @param list<string>|null $policies
+     * @param Swarm|SwarmShape|null $swarm
      * @param list<string>|null $tags
      * @param TimeoutOpts|TimeoutOptsShape|null $timeoutOpts
      * @param Zdr|value-of<Zdr>|null $zdr
@@ -138,6 +148,7 @@ final class ContextDevSearchParams implements BaseModel
         SearchWebIndex|array|SearchNewsIndex|SearchScholarIndex|SearchPeopleIndex|SearchCompaniesIndex|null $index = null,
         ?int $limit = null,
         ?array $policies = null,
+        Swarm|array|null $swarm = null,
         ?array $tags = null,
         TimeoutOpts|array|null $timeoutOpts = null,
         Zdr|string|null $zdr = null,
@@ -150,6 +161,7 @@ final class ContextDevSearchParams implements BaseModel
         null !== $index && $self['index'] = $index;
         null !== $limit && $self['limit'] = $limit;
         null !== $policies && $self['policies'] = $policies;
+        null !== $swarm && $self['swarm'] = $swarm;
         null !== $tags && $self['tags'] = $tags;
         null !== $timeoutOpts && $self['timeoutOpts'] = $timeoutOpts;
         null !== $zdr && $self['zdr'] = $zdr;
@@ -213,6 +225,19 @@ final class ContextDevSearchParams implements BaseModel
     {
         $self = clone $this;
         $self['policies'] = $policies;
+
+        return $self;
+    }
+
+    /**
+     * Return only results not yet claimed by this swarm in the last 24 hours. Requires authentication and is unavailable with zero data retention.
+     *
+     * @param Swarm|SwarmShape $swarm
+     */
+    public function withSwarm(Swarm|array $swarm): self
+    {
+        $self = clone $this;
+        $self['swarm'] = $swarm;
 
         return $self;
     }

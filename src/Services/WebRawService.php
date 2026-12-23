@@ -35,6 +35,7 @@ use ContextDev\Web\WebScrapeParams\NetworkParams;
 use ContextDev\Web\WebScrapeParams\ProductParams;
 use ContextDev\Web\WebScrapeParams\ScreenshotParams;
 use ContextDev\Web\WebScrapeParams\SharedParams;
+use ContextDev\Web\WebScrapeParams\Swarm;
 use ContextDev\Web\WebScrapeResponse;
 use ContextDev\Web\WebScreenshotParams;
 use ContextDev\Web\WebScreenshotParams\Country;
@@ -70,6 +71,7 @@ use ContextDev\Web\WebWebCrawlMdResponse;
  * @phpstan-import-type ProductParamsShape from \ContextDev\Web\WebScrapeParams\ProductParams
  * @phpstan-import-type ScreenshotParamsShape from \ContextDev\Web\WebScrapeParams\ScreenshotParams
  * @phpstan-import-type SharedParamsShape from \ContextDev\Web\WebScrapeParams\SharedParams
+ * @phpstan-import-type SwarmShape from \ContextDev\Web\WebScrapeParams\Swarm
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Web\WebScrapeParams\TimeoutOpts as TimeoutOptsShape4
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Web\WebScreenshotParams\TimeoutOpts as TimeoutOptsShape5
  * @phpstan-import-type ViewportShape from \ContextDev\Web\WebScreenshotParams\Viewport
@@ -284,6 +286,7 @@ final class WebRawService implements WebRawContract
      *   productParams?: ProductParams|ProductParamsShape,
      *   screenshotParams?: ScreenshotParams|ScreenshotParamsShape,
      *   sharedParams?: SharedParams|SharedParamsShape,
+     *   swarm?: Swarm|SwarmShape,
      *   tags?: list<string>,
      *   timeoutOpts?: WebScrapeParams\TimeoutOpts|TimeoutOptsShape4,
      *   zdr?: WebScrapeParams\Zdr|value-of<WebScrapeParams\Zdr>,

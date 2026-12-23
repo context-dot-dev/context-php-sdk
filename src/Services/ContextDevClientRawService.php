@@ -7,6 +7,7 @@ namespace ContextDev\Services;
 use ContextDev\Client;
 use ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse;
 use ContextDev\ContextDevSearchParams;
+use ContextDev\ContextDevSearchParams\Swarm;
 use ContextDev\ContextDevSearchParams\TimeoutOpts;
 use ContextDev\ContextDevSearchParams\Zdr;
 use ContextDev\Core\Contracts\BaseResponse;
@@ -16,6 +17,7 @@ use ContextDev\ServiceContracts\ContextDevClientRawContract;
 
 /**
  * @phpstan-import-type IndexShape from \ContextDev\ContextDevSearchParams\Index
+ * @phpstan-import-type SwarmShape from \ContextDev\ContextDevSearchParams\Swarm
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\ContextDevSearchParams\TimeoutOpts
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
  */
@@ -40,6 +42,7 @@ final class ContextDevClientRawService implements ContextDevClientRawContract
      *   index?: IndexShape,
      *   limit?: int,
      *   policies?: list<string>,
+     *   swarm?: Swarm|SwarmShape,
      *   tags?: list<string>,
      *   timeoutOpts?: TimeoutOpts|TimeoutOptsShape,
      *   zdr?: Zdr|value-of<Zdr>,

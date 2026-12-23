@@ -31,6 +31,7 @@ use ContextDev\Web\WebScrapeParams\ParseParams\UnionMember1;
 use ContextDev\Web\WebScrapeParams\ProductParams;
 use ContextDev\Web\WebScrapeParams\ScreenshotParams;
 use ContextDev\Web\WebScrapeParams\SharedParams;
+use ContextDev\Web\WebScrapeParams\Swarm;
 use ContextDev\Web\WebScrapeResponse;
 use ContextDev\Web\WebScreenshotParams\Country;
 use ContextDev\Web\WebScreenshotParams\FullScreenshot;
@@ -63,6 +64,7 @@ use ContextDev\Web\WebWebCrawlMdResponse;
  * @phpstan-import-type ProductParamsShape from \ContextDev\Web\WebScrapeParams\ProductParams
  * @phpstan-import-type ScreenshotParamsShape from \ContextDev\Web\WebScrapeParams\ScreenshotParams
  * @phpstan-import-type SharedParamsShape from \ContextDev\Web\WebScrapeParams\SharedParams
+ * @phpstan-import-type SwarmShape from \ContextDev\Web\WebScrapeParams\Swarm
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Web\WebScrapeParams\TimeoutOpts as TimeoutOptsShape4
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Web\WebScreenshotParams\TimeoutOpts as TimeoutOptsShape5
  * @phpstan-import-type ViewportShape from \ContextDev\Web\WebScreenshotParams\Viewport
@@ -314,6 +316,7 @@ final class WebService implements WebContract
      * @param ProductParams|ProductParamsShape $productParams Options for the `product` output. Use with `formats.product: true`.
      * @param ScreenshotParams|ScreenshotParamsShape $screenshotParams Options for the `screenshot` output. Use with `formats.screenshot: true`.
      * @param SharedParams|SharedParamsShape $sharedParams browser and content settings for every output
+     * @param Swarm|SwarmShape $swarm Reuse equivalent successful public scrapes at no additional charge for up to 24 hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR, credentials, custom proxies, actions, network capture or change detection.
      * @param list<string> $tags Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      * @param \ContextDev\Web\WebScrapeParams\TimeoutOpts|TimeoutOptsShape4 $timeoutOpts how long to wait, and what to return when time runs out
      * @param \ContextDev\Web\WebScrapeParams\Zdr|value-of<\ContextDev\Web\WebScrapeParams\Zdr> $zdr `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
@@ -337,6 +340,7 @@ final class WebService implements WebContract
         ProductParams|array|null $productParams = null,
         ScreenshotParams|array|null $screenshotParams = null,
         SharedParams|array|null $sharedParams = null,
+        Swarm|array|null $swarm = null,
         ?array $tags = null,
         \ContextDev\Web\WebScrapeParams\TimeoutOpts|array|null $timeoutOpts = null,
         \ContextDev\Web\WebScrapeParams\Zdr|string $zdr = 'disabled',
@@ -359,6 +363,7 @@ final class WebService implements WebContract
                 'productParams' => $productParams,
                 'screenshotParams' => $screenshotParams,
                 'sharedParams' => $sharedParams,
+                'swarm' => $swarm,
                 'tags' => $tags,
                 'timeoutOpts' => $timeoutOpts,
                 'zdr' => $zdr,

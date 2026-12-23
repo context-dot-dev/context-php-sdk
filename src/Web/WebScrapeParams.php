@@ -21,6 +21,7 @@ use ContextDev\Web\WebScrapeParams\ParseParams\UnionMember1;
 use ContextDev\Web\WebScrapeParams\ProductParams;
 use ContextDev\Web\WebScrapeParams\ScreenshotParams;
 use ContextDev\Web\WebScrapeParams\SharedParams;
+use ContextDev\Web\WebScrapeParams\Swarm;
 use ContextDev\Web\WebScrapeParams\TimeoutOpts;
 use ContextDev\Web\WebScrapeParams\Zdr;
 
@@ -43,6 +44,7 @@ use ContextDev\Web\WebScrapeParams\Zdr;
  * @phpstan-import-type ProductParamsShape from \ContextDev\Web\WebScrapeParams\ProductParams
  * @phpstan-import-type ScreenshotParamsShape from \ContextDev\Web\WebScrapeParams\ScreenshotParams
  * @phpstan-import-type SharedParamsShape from \ContextDev\Web\WebScrapeParams\SharedParams
+ * @phpstan-import-type SwarmShape from \ContextDev\Web\WebScrapeParams\Swarm
  * @phpstan-import-type TimeoutOptsShape from \ContextDev\Web\WebScrapeParams\TimeoutOpts
  *
  * @phpstan-type WebScrapeParamsShape = array{
@@ -61,6 +63,7 @@ use ContextDev\Web\WebScrapeParams\Zdr;
  *   productParams?: null|ProductParams|ProductParamsShape,
  *   screenshotParams?: null|ScreenshotParams|ScreenshotParamsShape,
  *   sharedParams?: null|SharedParams|SharedParamsShape,
+ *   swarm?: null|Swarm|SwarmShape,
  *   tags?: list<string>|null,
  *   timeoutOpts?: null|TimeoutOpts|TimeoutOptsShape,
  *   zdr?: null|Zdr|value-of<Zdr>,
@@ -167,6 +170,12 @@ final class WebScrapeParams implements BaseModel
     public ?SharedParams $sharedParams;
 
     /**
+     * Reuse equivalent successful public scrapes at no additional charge for up to 24 hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR, credentials, custom proxies, actions, network capture or change detection.
+     */
+    #[Optional]
+    public ?Swarm $swarm;
+
+    /**
      * Labels for this request. Filter usage and logs by them in the dashboard or with `GET /org/logs`.
      *
      * @var list<string>|null $tags
@@ -224,6 +233,7 @@ final class WebScrapeParams implements BaseModel
      * @param ProductParams|ProductParamsShape|null $productParams
      * @param ScreenshotParams|ScreenshotParamsShape|null $screenshotParams
      * @param SharedParams|SharedParamsShape|null $sharedParams
+     * @param Swarm|SwarmShape|null $swarm
      * @param list<string>|null $tags
      * @param TimeoutOpts|TimeoutOptsShape|null $timeoutOpts
      * @param Zdr|value-of<Zdr>|null $zdr
@@ -244,6 +254,7 @@ final class WebScrapeParams implements BaseModel
         ProductParams|array|null $productParams = null,
         ScreenshotParams|array|null $screenshotParams = null,
         SharedParams|array|null $sharedParams = null,
+        Swarm|array|null $swarm = null,
         ?array $tags = null,
         TimeoutOpts|array|null $timeoutOpts = null,
         Zdr|string|null $zdr = null,
@@ -266,6 +277,7 @@ final class WebScrapeParams implements BaseModel
         null !== $productParams && $self['productParams'] = $productParams;
         null !== $screenshotParams && $self['screenshotParams'] = $screenshotParams;
         null !== $sharedParams && $self['sharedParams'] = $sharedParams;
+        null !== $swarm && $self['swarm'] = $swarm;
         null !== $tags && $self['tags'] = $tags;
         null !== $timeoutOpts && $self['timeoutOpts'] = $timeoutOpts;
         null !== $zdr && $self['zdr'] = $zdr;
@@ -462,6 +474,19 @@ final class WebScrapeParams implements BaseModel
     {
         $self = clone $this;
         $self['sharedParams'] = $sharedParams;
+
+        return $self;
+    }
+
+    /**
+     * Reuse equivalent successful public scrapes at no additional charge for up to 24 hours, subject to maxAgeMs. Requires authentication. Unavailable with ZDR, credentials, custom proxies, actions, network capture or change detection.
+     *
+     * @param Swarm|SwarmShape $swarm
+     */
+    public function withSwarm(Swarm|array $swarm): self
+    {
+        $self = clone $this;
+        $self['swarm'] = $swarm;
 
         return $self;
     }

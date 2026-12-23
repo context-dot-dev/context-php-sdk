@@ -6,6 +6,7 @@ namespace ContextDev\ContextDevClientService;
 
 use ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\KeyMetadata;
 use ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\Result;
+use ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\Swarm;
 use ContextDev\Core\Attributes\Optional;
 use ContextDev\Core\Attributes\Required;
 use ContextDev\Core\Concerns\SdkModel;
@@ -14,12 +15,14 @@ use ContextDev\Core\Contracts\BaseModel;
 /**
  * @phpstan-import-type ResultShape from \ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\Result
  * @phpstan-import-type KeyMetadataShape from \ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\KeyMetadata
+ * @phpstan-import-type SwarmShape from \ContextDev\ContextDevClientService\ContextDevClientServiceSearchResponse\Swarm
  *
  * @phpstan-type ContextDevClientServiceSearchResponseShape = array{
  *   nextCursor: string|null,
  *   requestID: string,
  *   results: list<Result|ResultShape>,
  *   keyMetadata?: null|KeyMetadata|KeyMetadataShape,
+ *   swarm?: null|Swarm|SwarmShape,
  * }
  */
 final class ContextDevClientServiceSearchResponse implements BaseModel
@@ -53,6 +56,9 @@ final class ContextDevClientServiceSearchResponse implements BaseModel
     #[Optional('key_metadata')]
     public ?KeyMetadata $keyMetadata;
 
+    #[Optional]
+    public ?Swarm $swarm;
+
     /**
      * `new ContextDevClientServiceSearchResponse()` is missing required properties by the API.
      *
@@ -84,12 +90,14 @@ final class ContextDevClientServiceSearchResponse implements BaseModel
      *
      * @param list<Result|ResultShape> $results
      * @param KeyMetadata|KeyMetadataShape|null $keyMetadata
+     * @param Swarm|SwarmShape|null $swarm
      */
     public static function with(
         ?string $nextCursor,
         string $requestID,
         array $results,
         KeyMetadata|array|null $keyMetadata = null,
+        Swarm|array|null $swarm = null,
     ): self {
         $self = new self;
 
@@ -98,6 +106,7 @@ final class ContextDevClientServiceSearchResponse implements BaseModel
         $self['results'] = $results;
 
         null !== $keyMetadata && $self['keyMetadata'] = $keyMetadata;
+        null !== $swarm && $self['swarm'] = $swarm;
 
         return $self;
     }
@@ -146,6 +155,17 @@ final class ContextDevClientServiceSearchResponse implements BaseModel
     {
         $self = clone $this;
         $self['keyMetadata'] = $keyMetadata;
+
+        return $self;
+    }
+
+    /**
+     * @param Swarm|SwarmShape $swarm
+     */
+    public function withSwarm(Swarm|array $swarm): self
+    {
+        $self = clone $this;
+        $self['swarm'] = $swarm;
 
         return $self;
     }
