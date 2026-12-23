@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.68.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.68.0...v2.68.1) (2026-12-23)
+
+
+### Performance Improvements
+
+* avoid coercing model properties twice during hydration ([#99](https://github.com/context-dot-dev/context-php-sdk/issues/99)) ([0afea08](https://github.com/context-dot-dev/context-php-sdk/commit/0afea089701dd79c5e484fcc5a72d2ddd3446271))
+
 ## [2.68.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.67.0...v2.68.0) (2026-12-23)
 
 
