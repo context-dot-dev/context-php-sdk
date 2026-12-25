@@ -19,6 +19,7 @@ use ContextDev\Web\WebSearchResponse\Result\Relevance;
  *   description: string,
  *   highlights: Highlights|HighlightsShape,
  *   markdown: Markdown|MarkdownShape,
+ *   publishedAt: \DateTimeInterface|null,
  *   relevance: Relevance|value-of<Relevance>,
  *   title: string,
  *   url: string,
@@ -46,6 +47,12 @@ final class Result implements BaseModel
      */
     #[Required]
     public Markdown $markdown;
+
+    /**
+     * Publish date, in ISO 8601. `null` when unknown.
+     */
+    #[Required('published_at')]
+    public ?\DateTimeInterface $publishedAt;
 
     /**
      * How relevant the result is to the query.
@@ -76,6 +83,7 @@ final class Result implements BaseModel
      *   description: ...,
      *   highlights: ...,
      *   markdown: ...,
+     *   publishedAt: ...,
      *   relevance: ...,
      *   title: ...,
      *   url: ...,
@@ -89,6 +97,7 @@ final class Result implements BaseModel
      *   ->withDescription(...)
      *   ->withHighlights(...)
      *   ->withMarkdown(...)
+     *   ->withPublishedAt(...)
      *   ->withRelevance(...)
      *   ->withTitle(...)
      *   ->withURL(...)
@@ -112,6 +121,7 @@ final class Result implements BaseModel
         string $description,
         Highlights|array $highlights,
         Markdown|array $markdown,
+        ?\DateTimeInterface $publishedAt,
         Relevance|string $relevance,
         string $title,
         string $url,
@@ -121,6 +131,7 @@ final class Result implements BaseModel
         $self['description'] = $description;
         $self['highlights'] = $highlights;
         $self['markdown'] = $markdown;
+        $self['publishedAt'] = $publishedAt;
         $self['relevance'] = $relevance;
         $self['title'] = $title;
         $self['url'] = $url;
@@ -161,6 +172,17 @@ final class Result implements BaseModel
     {
         $self = clone $this;
         $self['markdown'] = $markdown;
+
+        return $self;
+    }
+
+    /**
+     * Publish date, in ISO 8601. `null` when unknown.
+     */
+    public function withPublishedAt(?\DateTimeInterface $publishedAt): self
+    {
+        $self = clone $this;
+        $self['publishedAt'] = $publishedAt;
 
         return $self;
     }
