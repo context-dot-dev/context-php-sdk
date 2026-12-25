@@ -24,7 +24,7 @@ final class SearchScholarIndex implements BaseModel
     use SdkModel;
 
     /**
-     * Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results.
+     * Research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed. 1 credit per 10 results.
      *
      * @var 'scholar' $id
      */
@@ -71,7 +71,7 @@ final class SearchScholarIndex implements BaseModel
     }
 
     /**
-     * Full-text research papers from arXiv and Europe PMC. 1 credit per 10 results.
+     * Research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed. 1 credit per 10 results.
      *
      * @param 'scholar' $id
      */

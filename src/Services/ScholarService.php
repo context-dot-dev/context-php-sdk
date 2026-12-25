@@ -14,7 +14,7 @@ use ContextDev\Scholar\ScholarSearchResponse;
 use ContextDev\ServiceContracts\ScholarContract;
 
 /**
- * Search the full text of research papers from arXiv and Europe PMC.
+ * Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed.
  *
  * @phpstan-import-type FilterByShape from \ContextDev\Scholar\ScholarSearchParams\FilterBy
  * @phpstan-import-type RequestOpts from \ContextDev\RequestOptions
@@ -37,7 +37,7 @@ final class ScholarService implements ScholarContract
     /**
      * @api
      *
-     * Search the full text of research papers from arXiv and Europe PMC. Get the passage that matches your question and a direct link to the full paper.
+     * Search research papers from arXiv, Europe PMC, bioRxiv, medRxiv, ChemRxiv and PubMed. Search covers the full text when available and the abstract otherwise. Each result includes a matching passage and a link to the paper.
      *
      * @param string $query Topic or question to search for. Add an `arxiv:`, `pmcid:`, `pmid:`, or `doi:` ID to search inside one paper, such as `protein folding pmid:34265844`, or send just the ID.
      * @param string|null $cursor Cursor from the previous page's `next_cursor`. Omit for the first page.
