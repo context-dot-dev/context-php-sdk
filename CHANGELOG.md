@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.69.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.68.1...v2.69.0) (2026-12-25)
+
+
+### Features
+
+* **web-search:** return each result's publication date as published_at ([#4468](https://github.com/context-dot-dev/context-php-sdk/issues/4468)) ([07ac790](https://github.com/context-dot-dev/context-php-sdk/commit/07ac790eb6d6347950cdc03af47a1b78205f60dc))
+
+
+### Documentation
+
+* **scholar:** name the sources searched by abstract only ([#4031](https://github.com/context-dot-dev/context-php-sdk/issues/4031)) ([7434246](https://github.com/context-dot-dev/context-php-sdk/commit/743424679053b7d01979701f7814166002d9b6bc))
+
 ## [2.68.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.68.0...v2.68.1) (2026-12-23)
 
 
