@@ -1,5 +1,27 @@
 # Changelog
 
+## [2.70.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.69.0...v2.70.0) (2026-12-27)
+
+
+### Features
+
+* **scrape:** add farfetch-product and farfetch-search prebuilt parsers ([73af9f4](https://github.com/context-dot-dev/context-php-sdk/commit/73af9f4cdcb72a72aa8ba71511899c7cbb1eaaec))
+* **scrape:** add goat-product and goat-search prebuilt parsers ([0706e2d](https://github.com/context-dot-dev/context-php-sdk/commit/0706e2d3995e2e3e655b17a5c237e460ca01a3a0))
+* **scrape:** add poshmark-listing and poshmark-search prebuilt parsers ([62f1706](https://github.com/context-dot-dev/context-php-sdk/commit/62f17061dc422ca90b7e9cebc13db850d147d91e))
+* **scrape:** add shopgoodwill-item and shopgoodwill-search prebuilt parsers ([0706e2d](https://github.com/context-dot-dev/context-php-sdk/commit/0706e2d3995e2e3e655b17a5c237e460ca01a3a0))
+* **scrape:** add stockx-product and stockx-search prebuilt parsers ([73af9f4](https://github.com/context-dot-dev/context-php-sdk/commit/73af9f4cdcb72a72aa8ba71511899c7cbb1eaaec))
+* **scrape:** add the eBay listing parser after the other marketplace parsers ([73af9f4](https://github.com/context-dot-dev/context-php-sdk/commit/73af9f4cdcb72a72aa8ba71511899c7cbb1eaaec))
+* **scrape:** add the ebay-search parser for eBay result pages ([ec0f3d4](https://github.com/context-dot-dev/context-php-sdk/commit/ec0f3d456196ecf9ef4dbf7213dea98596a8da06))
+* **scrape:** support amazon.co.jp in the Amazon search and product parsers ([#4823](https://github.com/context-dot-dev/context-php-sdk/issues/4823)) ([ff87bce](https://github.com/context-dot-dev/context-php-sdk/commit/ff87bce39495e6a443f319768c80e6ff90fd97a3))
+
+
+### Refactors
+
+* **crawler:** preserve external link admission across scheduler partitions ([ff87bce](https://github.com/context-dot-dev/context-php-sdk/commit/ff87bce39495e6a443f319768c80e6ff90fd97a3))
+* **crawler:** retain scheduler limits with playback transitions ([ff87bce](https://github.com/context-dot-dev/context-php-sdk/commit/ff87bce39495e6a443f319768c80e6ff90fd97a3))
+* **infra:** integrate the crawler external link changes ([ff87bce](https://github.com/context-dot-dev/context-php-sdk/commit/ff87bce39495e6a443f319768c80e6ff90fd97a3))
+* **infra:** read scheduler runs from the selected workload ([ff87bce](https://github.com/context-dot-dev/context-php-sdk/commit/ff87bce39495e6a443f319768c80e6ff90fd97a3))
+
 ## [2.69.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.68.1...v2.69.0) (2026-12-25)
 
 
