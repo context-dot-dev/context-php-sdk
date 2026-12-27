@@ -75,6 +75,14 @@ enum Type: string
 
     case POSHMARK_SEARCH = 'poshmark-search';
 
+    case SHOPGOODWILL_ITEM = 'shopgoodwill-item';
+
+    case SHOPGOODWILL_SEARCH = 'shopgoodwill-search';
+
+    case GOAT_PRODUCT = 'goat-product';
+
+    case GOAT_SEARCH = 'goat-search';
+
     case EMAILS = 'emails';
 
     case PHONE_NUMBERS = 'phone-numbers';
