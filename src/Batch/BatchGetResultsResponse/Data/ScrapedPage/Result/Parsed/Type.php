@@ -83,6 +83,16 @@ enum Type: string
 
     case GOAT_SEARCH = 'goat-search';
 
+    case STOCKX_PRODUCT = 'stockx-product';
+
+    case STOCKX_SEARCH = 'stockx-search';
+
+    case FARFETCH_PRODUCT = 'farfetch-product';
+
+    case FARFETCH_SEARCH = 'farfetch-search';
+
+    case EBAY_LISTING = 'ebay-listing';
+
     case EMAILS = 'emails';
 
     case PHONE_NUMBERS = 'phone-numbers';
