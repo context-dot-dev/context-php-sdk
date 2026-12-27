@@ -71,6 +71,10 @@ enum Type: string
 
     case AMAZON_REVIEWS = 'amazon-reviews';
 
+    case POSHMARK_LISTING = 'poshmark-listing';
+
+    case POSHMARK_SEARCH = 'poshmark-search';
+
     case EMAILS = 'emails';
 
     case PHONE_NUMBERS = 'phone-numbers';

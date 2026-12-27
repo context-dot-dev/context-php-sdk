@@ -36,6 +36,8 @@ namespace ContextDev\Batch\BatchSubmitParams\Input\Scrape\Data\ParseParams\Union
  * - `amazon-bestsellers`: Amazon Best Sellers and New Releases category URLs on amazon.com, amazon.ca, amazon.co.uk, or amazon.de (`amazon.com/gp/bestsellers/{category}`, `amazon.com/gp/new-releases/{category}`, or `.../zgbs/{category}/{node}`); `?pg=2` reads ranks 51 to 100, and the optional `zip` localizes prices to a delivery ZIP or postal code in that marketplace. Prices come back in the marketplace's currency. Returns `category`, `page`, and the page's 50 ranked `results`, each with `pos`, `asin`, `title`, `url`, `price`, `currency`, `rating`, `reviews_count`, and `url_image`.
  * - `amazon-seller`: Amazon seller profile URLs on amazon.com, amazon.ca, amazon.co.uk, or amazon.de (`amazon.com/sp?seller={seller ID}`, or the `/gp/aag/main?seller=` links offers point to). Returns `seller_id`, `name`, `logo`, `storefront_url`, `rating`, `positive_percent`, `ratings_count` (last 12 months), `ratings_breakdown` (rating counts by star for `last_30_days`, `last_90_days`, `last_12_months`, and `lifetime`), `about`, `business_name`, `business_address`, `phone`, and `recent_feedback`, each with `rating`, `text`, `author`, and `date`.
  * - `amazon-reviews`: Amazon product URLs on amazon.com, amazon.ca, amazon.co.uk, or amazon.de (`amazon.com/dp/{ASIN}`); the summary and aspects come in the language of that marketplace. Returns `asin`, `url`, `rating`, `reviews_count`, `rating_distribution` (percent of ratings for `five_star` through `one_star`), `summary` (the "Customers say" overview), and `aspects`, each with `name`, `sentiment`, `summary`, `mentions`, `sentiment_mentions`, and `excerpts` (review quotes with `review_id` and `text`).
+ * - `poshmark-listing`: Poshmark listing URLs on poshmark.com or poshmark.ca (`poshmark.com/listing/{slug}-{listing ID}`). Returns `id`, `url`, `title`, `description`, `brand`, `department`, `category`, `subcategories`, `size`, `size_system`, `condition` (Poshmark's code, such as `nwt` or `ug`) and `condition_label`, `colors`, `style_tags`, `currency`, `price` (the current asking price, which for sold listings is the last asking price, not an accepted offer), `original_price`, `first_listed_price`, `price_drop_percent`, `status` (`available`, `sold_out`, or `not_for_sale`), `status_changed_at`, `sold_at`, `is_multi_item`, `quantity_available`, `quantity_sold`, `like_count`, `comment_count`, `share_count`, `has_offer`, `created_at`, `first_published_at`, `updated_at`, `images`, and `seller` (`username`, `display_handle`).
+ * - `poshmark-search`: Poshmark search URLs on poshmark.com or poshmark.ca (`poshmark.com/search?query={terms}`). Reads `query`, `availability` (`available` or `sold_out`), `sort_by` (such as `added_desc`, `price_asc`, or `price_desc`), and `brand`; other filters are ignored. Returns `query`, `total_count`, up to 48 `listings` with the same fields as `poshmark-listing` except `price_drop_percent`, and `next_page_url` for the next page.
  * - `emails`: Any page. Returns its email addresses in `data.emails` (`[{ email }]`), read from `mailto:` links, Cloudflare-protected addresses, and visible text.
  * - `phone-numbers`: Any page. Returns its valid phone numbers in E.164 format in `data.phone_numbers` (`[{ phone }]`), read from `tel:` links and visible text. Numbers without a country code are read for the country of the site TLD (US by default).
  * - `links`: Any page. Returns its unique HTTP and HTTPS links as absolute URLs in `data.links` (`[{ url, text }]`). `text` falls back to `aria-label` or image alt text and is `null` when a link has none.
@@ -101,6 +103,10 @@ enum Parser: string
     case AMAZON_SELLER = 'amazon-seller';
 
     case AMAZON_REVIEWS = 'amazon-reviews';
+
+    case POSHMARK_LISTING = 'poshmark-listing';
+
+    case POSHMARK_SEARCH = 'poshmark-search';
 
     case EMAILS = 'emails';
 
