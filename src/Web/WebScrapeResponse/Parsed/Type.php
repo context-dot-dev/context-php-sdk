@@ -93,6 +93,8 @@ enum Type: string
 
     case EBAY_LISTING = 'ebay-listing';
 
+    case EBAY_SEARCH = 'ebay-search';
+
     case EMAILS = 'emails';
 
     case PHONE_NUMBERS = 'phone-numbers';
