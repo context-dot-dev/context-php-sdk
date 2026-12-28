@@ -5,5 +5,5 @@ declare(strict_types=1);
 namespace ContextDev;
 
 // x-release-please-start-version
-const VERSION = '2.70.0';
+const VERSION = '2.71.0';
 // x-release-please-end

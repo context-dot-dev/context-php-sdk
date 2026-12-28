@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.71.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.70.0...v2.71.0) (2026-12-28)
+
+
+### Features
+
+* **scrape:** return and bill requested captures after failed actions ([#4862](https://github.com/context-dot-dev/context-php-sdk/issues/4862)) ([7d47f8b](https://github.com/context-dot-dev/context-php-sdk/commit/7d47f8bdc5b05cbc8361bcdf44d91a08a2e8ab14))
+
+
+### Bug Fixes
+
+* **crawler:** apply split bandwidth bounds only to parallel Dev releases ([2d8ff26](https://github.com/context-dot-dev/context-php-sdk/commit/2d8ff268ef6569e88ff256ebca04d957715894c3))
+
+
+### Chores
+
+* **crawler:** integrate playback state changes from main ([2d8ff26](https://github.com/context-dot-dev/context-php-sdk/commit/2d8ff268ef6569e88ff256ebca04d957715894c3))
+
 ## [2.70.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.69.0...v2.70.0) (2026-12-27)
 
 
