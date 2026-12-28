@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.71.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.71.0...v2.71.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **scrape:** report ShopGoodwill shipping quoted at checkout as null ([8574cea](https://github.com/context-dot-dev/context-php-sdk/commit/8574cea03a54bae638eff61b43aa0997c9b441ab))
+
+
+### Refactors
+
+* **scrape:** reuse positiveOrNull for ShopGoodwill shipping ([8574cea](https://github.com/context-dot-dev/context-php-sdk/commit/8574cea03a54bae638eff61b43aa0997c9b441ab))
+
 ## [2.71.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.70.0...v2.71.0) (2026-12-28)
 
 
