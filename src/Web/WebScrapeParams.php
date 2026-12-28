@@ -30,6 +30,8 @@ use ContextDev\Web\WebScrapeParams\Zdr;
  *
  * Basic HTML and Markdown scrapes work without an API key, with rate limits.
  *
+ * If a browser action fails or is skipped, the server still returns and bills for any requested `formats.html` or `formats.screenshot` capture it can deliver. Normal burst pricing applies. Check `isPartial` and `actionsApplied` to confirm what ran. Omit both formats to avoid receiving and paying for a partial capture.
+ *
  * @see ContextDev\Services\WebService::scrape()
  *
  * @phpstan-import-type ParseParamsVariants from \ContextDev\Web\WebScrapeParams\ParseParams

@@ -270,6 +270,8 @@ final class WebRawService implements WebRawContract
      *
      * Basic HTML and Markdown scrapes work without an API key, with rate limits.
      *
+     * If a browser action fails or is skipped, the server still returns and bills for any requested `formats.html` or `formats.screenshot` capture it can deliver. Normal burst pricing applies. Check `isPartial` and `actionsApplied` to confirm what ran. Omit both formats to avoid receiving and paying for a partial capture.
+     *
      * @param array{
      *   url: string,
      *   allowPartialFormats?: bool,

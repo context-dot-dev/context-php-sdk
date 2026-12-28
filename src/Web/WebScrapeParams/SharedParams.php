@@ -58,7 +58,7 @@ final class SharedParams implements BaseModel
     use SdkModel;
 
     /**
-     * Browser steps to run, in order, before capture. Requires pay as you go or a subscription. Skips the cache.
+     * Browser steps to run, in order, before capture. Requires pay as you go or a subscription. Skips the cache. On synchronous scrapes, returning requested HTML, a screenshot, or both after a failed or skipped step incurs a single 2-credit base charge. Normal burst pricing and exemptions apply.
      *
      * @var list<ActionVariants>|null $actions
      */
@@ -232,7 +232,7 @@ final class SharedParams implements BaseModel
     }
 
     /**
-     * Browser steps to run, in order, before capture. Requires pay as you go or a subscription. Skips the cache.
+     * Browser steps to run, in order, before capture. Requires pay as you go or a subscription. Skips the cache. On synchronous scrapes, returning requested HTML, a screenshot, or both after a failed or skipped step incurs a single 2-credit base charge. Normal burst pricing and exemptions apply.
      *
      * @param list<ActionShape> $actions
      */

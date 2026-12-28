@@ -301,6 +301,8 @@ final class WebService implements WebContract
      *
      * Basic HTML and Markdown scrapes work without an API key, with rate limits.
      *
+     * If a browser action fails or is skipped, the server still returns and bills for any requested `formats.html` or `formats.screenshot` capture it can deliver. Normal burst pricing applies. Check `isPartial` and `actionsApplied` to confirm what ran. Omit both formats to avoid receiving and paying for a partial capture.
+     *
      * @param string $url public HTTP or HTTPS URL to scrape
      * @param bool $allowPartialFormats When keyless, return requested Markdown, HTML or custom parse results and report a per-output error for screenshots, images, bytes, JSON, highlights or product data. Requires at least one supported output. Other restrictions and authenticated requests are unchanged.
      * @param ChangesParams|ChangesParamsShape $changesParams Options for the `changes` output. Use with `formats.changes: true`.
