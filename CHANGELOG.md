@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.71.2](https://github.com/context-dot-dev/context-php-sdk/compare/v2.71.1...v2.71.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **amazon:** fetch product pages on Amazon's mobile path and keep ZIP retries localized ([#4926](https://github.com/context-dot-dev/context-php-sdk/issues/4926)) ([dc418b6](https://github.com/context-dot-dev/context-php-sdk/commit/dc418b6207ec3203de405a2a2b13ff2b00d35043))
+
 ## [2.71.1](https://github.com/context-dot-dev/context-php-sdk/compare/v2.71.0...v2.71.1) (2026-12-28)
 
 
