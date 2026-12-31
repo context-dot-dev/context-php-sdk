@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.72.0](https://github.com/context-dot-dev/context-php-sdk/compare/v2.71.2...v2.72.0) (2026-12-31)
+
+
+### Features
+
+* **scrape:** add opt-in Amazon product ad retries and a search keyword ([#5138](https://github.com/context-dot-dev/context-php-sdk/issues/5138)) ([83a1fd7](https://github.com/context-dot-dev/context-php-sdk/commit/83a1fd7dd8140eafad112160078527993d6eebe3))
+
 ## [2.71.2](https://github.com/context-dot-dev/context-php-sdk/compare/v2.71.1...v2.71.2) (2026-12-29)
 
 
